@@ -92,8 +92,10 @@
 > **هیچ‌وقت داده را خودکار منتشر نکن.** پایپ‌لاین فقط «پیش‌نویس تغییرات» می‌سازد؛ ادمین (خودت) بررسی و تأیید می‌کند.
 
 ### ۴.۲ منابع
-1. **منبع خودکار اصلی:** ریپوی `ilyankou/passport-index-dataset` (لایسنس MIT، CSV). فایل tidy با ستون‌های `Passport, Destination, Requirement`. ردیف‌هایی که Passport = `IR` است را فیلتر کن.
+1. **منبع خودکار اصلی:** ریپوی `imorte/passport-index-data` (لایسنس MIT، CSV)، فایل `passport-index-tidy-iso2.csv` با ستون‌های `Passport, Destination, Requirement`. ردیف‌هایی که Passport = `IR` است را فیلتر کن.
    - مقادیر Requirement: عدد (= تعداد روز بدون ویزا)، `visa free`، `visa on arrival`، `e-visa`، `eta`، `visa required`، `no admission`، و `-1` برای خود کشور.
+   - منبع قبلی (`ilyankou/passport-index-dataset`) آرشیو شده و آخرین به‌روزرسانی آن ۱۲ ژانویه‌ی ۲۰۲۵ است.
+   - ⚠️ **این منبع هم ظاهراً ماهانه به‌روز نمی‌شود:** در بررسی دسامبر ۲۰۲۶، این فایل CSV فقط یک commit داشت (۱۸ فوریه‌ی ۲۰۲۶). پس «بدون تغییر» بودن import به معنی تغییر نکردن قوانین نیست. پیش از فاز ۵ باید یک منبع به‌روز یا روند بررسی دستی مشخص شود.
 2. **منبع دوم برای مقایسه:** یک منبع دیگر (مثلاً داده‌ی Henley یا هر API معتبر دیگر) — فقط برای علامت‌گذاری اختلاف‌ها.
 3. **تأیید دستی:** برای هر کشوری که بین دو منبع اختلاف دارد یا نسبت به ماه قبل تغییر کرده، لینک سایت رسمی سفارت/وزارت خارجه‌ی آن کشور در فیلد `sourceUrl` ثبت شود.
 
@@ -340,7 +342,7 @@ IRAN-PASS/
 | فاز | خروجی | معیار پذیرش |
 |---|---|---|
 | **۰. راه‌اندازی** | monorepo، lint، prettier، Tailwind، Vazirmatn + Inter، i18next، مسیرهای `/fa` و `/en`، docker-compose، CI | `pnpm dev` بالا می‌آید؛ `/fa` راست‌چین و `/en` چپ‌چین است و سوییچ زبان کار می‌کند |
-| **۱. داده** | schema دیتابیس، seed کشورها با نام فارسی و انگلیسی، اسکریپت import از passport-index-dataset، اولین snapshot | `GET /api/visa/current` حدود ۱۹۹ کشور برمی‌گرداند؛ هر کشور نقشه iso2 معتبر دارد |
+| **۱. داده** | schema دیتابیس، seed کشورها با نام فارسی و انگلیسی، اسکریپت import از passport-index-data، اولین snapshot | `GET /api/visa/current` حدود ۱۹۹ کشور برمی‌گرداند؛ هر کشور نقشه iso2 معتبر دارد |
 | **۲. نقشه** | نقشه‌ی دوبعدی d3 + کره‌ی سه‌بعدی + legend + پنل کشور + جستجو + فیلتر + نمای لیستی | همه‌ی کشورهای نقشه رنگ دارند (هیچ کشوری بی‌رنگ نماند)؛ موبایل روان |
 | **۳. موشن و طراحی** | هیرو، شمارنده‌ها، انتقال صفحات، reduced-motion، تم تیره/روشن | Lighthouse موبایل: Performance ≥ 85، Accessibility ≥ 95 |
 | **۴. SEO** | prerender صفحات کشور در هر دو زبان، hreflang، متا، sitemap.xml با alternateها، robots، schema، OG image هر کشور | همه‌ی صفحات کشور در هر دو زبان HTML کامل بدون JS دارند و hreflang دوطرفه درست است |
@@ -362,7 +364,7 @@ Read PLAN.md and CLAUDE.md. Implement Phase 0 only: set up the pnpm monorepo exa
 
 **فاز ۱**
 ```
-Implement Phase 1 from PLAN.md: the Drizzle schema in section 5, migrations, a seed of all countries with Persian and English names (i18n-iso-countries) and English slugs, and an importer service that downloads the tidy ISO-2 CSV from ilyankou/passport-index-dataset, filters Passport = IR, normalizes Requirement values to the VisaStatus enum (numbers mean VISA_FREE with maxStayDays), and creates a DRAFT snapshot. Add a script to publish the first snapshot. Implement GET /api/visa/current, /api/visa/:iso2 and /api/stats with a ?lang=fa|en parameter, zod validation and caching headers. Write unit tests for the normalizer and diff logic.
+Implement Phase 1 from PLAN.md: the Drizzle schema in section 5, migrations, a seed of all countries with Persian and English names (i18n-iso-countries) and English slugs, and an importer service that downloads the tidy ISO-2 CSV from imorte/passport-index-data, filters Passport = IR, normalizes Requirement values to the VisaStatus enum (numbers mean VISA_FREE with maxStayDays), and creates a DRAFT snapshot. Add a script to publish the first snapshot. Implement GET /api/visa/current, /api/visa/:iso2 and /api/stats with a ?lang=fa|en parameter, zod validation and caching headers. Write unit tests for the normalizer and diff logic.
 ```
 
 **فاز ۲**

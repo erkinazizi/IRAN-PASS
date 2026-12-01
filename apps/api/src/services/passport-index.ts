@@ -3,8 +3,12 @@ import { z } from "zod";
 
 import { normalizeRequirement } from "./normalize-requirement";
 
+/**
+ * As of December 2026 this file has not changed since February 2026, so an import without
+ * changes does not prove that visa rules are unchanged (PLAN.md section 4.2).
+ */
 export const PASSPORT_INDEX_CSV_URL =
-  "https://raw.githubusercontent.com/ilyankou/passport-index-dataset/master/passport-index-tidy-iso2.csv";
+  "https://raw.githubusercontent.com/imorte/passport-index-data/main/passport-index-tidy-iso2.csv";
 
 const HEADER = "Passport,Destination,Requirement";
 const DOWNLOAD_TIMEOUT_MS = 30_000;
