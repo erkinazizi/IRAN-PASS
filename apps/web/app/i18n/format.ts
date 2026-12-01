@@ -1,6 +1,6 @@
 import type { Locale, SnapshotInfo } from "@iran-pass/shared";
 import { format as formatGregorian } from "date-fns";
-import { format as formatJalali } from "date-fns-jalali";
+import { format as formatJalali, newDate } from "date-fns-jalali";
 
 const NUMBER_FORMAT: Record<Locale, Intl.NumberFormat> = {
   fa: new Intl.NumberFormat("fa-IR"),
@@ -42,6 +42,21 @@ export function formatNumber(locale: Locale, value: number): string {
 export function formatSnapshotYear(locale: Locale, snapshot: SnapshotInfo): string {
   if (locale === "en") return snapshot.periodGregorian.slice(0, 4);
   return toPersianDigits(snapshot.periodJalali.slice(0, 4));
+}
+
+/**
+ * A changes page's period: "آذر ۱۴۰۵" (fa, from "1405-09") or "December 2026" (en, from "2026-12").
+ * The number after a third part tells apart two publications in one month: "December 2026 (2)".
+ */
+export function formatPeriod(locale: Locale, slug: string): string {
+  const [year = "", month = "", number] = slug.split("-");
+  const suffix = number ? ` (${formatNumber(locale, Number(number))})` : "";
+  const monthIndex = Number(month) - 1;
+  if (locale === "en") {
+    return formatGregorian(new Date(Number(year), monthIndex, 1), "MMMM yyyy") + suffix;
+  }
+  const date = newDate(Number(year), monthIndex, 1);
+  return toPersianDigits(formatJalali(date, "MMMM yyyy")) + suffix;
 }
 
 /** "۱۰ آذر ۱۴۰۵" (fa, Jalali) or "Dec 1, 2026" (en, Gregorian) */

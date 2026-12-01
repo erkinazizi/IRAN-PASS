@@ -1,16 +1,23 @@
+import type { Locale } from "@iran-pass/shared";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { useLocale } from "~/i18n/use-locale";
 
-import { countriesPath } from "~/lib/site-paths";
+import { changesListPath, countriesPath } from "~/lib/site-paths";
 import { PageTransition } from "~/components/motion/PageTransition";
 
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
-export function SiteShell({ children }: { children: ReactNode }) {
+interface SiteShellProps {
+  /** See LanguageSwitcher. */
+  paths?: Record<Locale, string> | undefined;
+  children: ReactNode;
+}
+
+export function SiteShell({ paths, children }: SiteShellProps) {
   const { t } = useTranslation();
   const locale = useLocale();
 
@@ -23,7 +30,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </Link>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <LanguageSwitcher />
+          <LanguageSwitcher paths={paths} />
         </div>
       </header>
       <main className="grow py-6 sm:py-8">
@@ -31,9 +38,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </main>
       <footer className="border-t border-line/40 py-6 text-sm text-muted">
         <p>{t("site.disclaimer")}</p>
-        <p className="mt-3">
+        <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
           <Link to={countriesPath(locale)} className="underline underline-offset-4">
             {t("countries.title")}
+          </Link>
+          <Link to={changesListPath(locale)} className="underline underline-offset-4">
+            {t("changes.title")}
           </Link>
         </p>
       </footer>

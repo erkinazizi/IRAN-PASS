@@ -163,6 +163,25 @@
     "similar": "Nearest countries with a similar visa status",
     "withPassport": "With an Iranian passport"
   },
+  "changes": {
+    "metaTitle": "Monthly visa changes for Iranian passport holders | IRAN-PASS",
+    "metaDescription": "Changes in published visa requirements for Iranian passport holders, month by month.",
+    "title": "Monthly visa changes",
+    "intro": "Changes between each published update of our data and the one before it.",
+    "empty": "No monthly changes have been published yet.",
+    "pageMetaTitle": "Visa changes for Iranian passport holders: {{period}} | IRAN-PASS",
+    "pageMetaDescription": "{{changes}} in published visa requirements for Iranian passport holders. Published on {{date}}.",
+    "pageTitle": "Visa changes: {{period}}",
+    "published": "Published on {{date}}.",
+    "count_one": "{{formatted}} change",
+    "count_other": "{{formatted}} changes",
+    "none": "Nothing changed in our data. Requirements can still have changed, so check with the embassy before you travel.",
+    "from": "Before",
+    "to": "After",
+    "notListed": "Not listed",
+    "latest": "Latest changes",
+    "seeAll": "See all changes"
+  },
   "error": {
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you are looking for does not exist or has moved.",

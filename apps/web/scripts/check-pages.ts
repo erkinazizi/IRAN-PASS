@@ -4,10 +4,12 @@ import path from "node:path";
 import { DEFAULT_LOCALE, type Locale, LOCALES, type VisaExportResponse } from "@iran-pass/shared";
 import { JSDOM } from "jsdom";
 
+import { formatPeriod } from "../app/i18n/format";
 import { getI18n } from "../app/i18n/i18n";
 import { describeVerification, getFaq } from "../app/lib/country-content";
 import { getCountryPage } from "../app/lib/country-pages.server";
-import { absoluteUrl, countryPath } from "../app/lib/site-paths";
+import { getChangesPage } from "../app/lib/changes-pages.server";
+import { absoluteUrl, changesPath, countryPath } from "../app/lib/site-paths";
 import { listPages } from "./seo-files";
 
 interface ExpectedPage {
@@ -113,6 +115,9 @@ export function checkBuild(
   const slugByPath = new Map(
     siteData.countries.map(({ slug }) => [countryPath(DEFAULT_LOCALE, slug), slug]),
   );
+  const changesByPath = new Map(
+    siteData.changes.map(({ slugFa }) => [changesPath("fa", slugFa), slugFa]),
+  );
   let pages = 0;
   const problems: string[] = [];
 
@@ -136,6 +141,16 @@ export function checkBuild(
           describeVerification(t, locale, country),
         ];
         expected.faq = getFaq(t, locale, country);
+      }
+      const period = changesByPath.get(page("fa"));
+      const changes = period === undefined ? null : getChangesPage(siteData, locale, period);
+      if (changes) {
+        expected.text = [
+          t("changes.pageTitle", { period: formatPeriod(locale, changes.slug) }),
+          ...changes.items.map(({ name }) => name),
+          ...(changes.summary ? [changes.summary] : []),
+          ...(changes.items.length === 0 ? [t("changes.none")] : []),
+        ];
       }
       for (const problem of checkPage(readFileSync(file, "utf8"), expected, siteUrl, imageExists)) {
         problems.push(`${page(locale)}: ${problem}`);

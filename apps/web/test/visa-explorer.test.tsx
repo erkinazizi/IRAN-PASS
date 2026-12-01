@@ -26,7 +26,13 @@ import { DIMMED_OPACITY } from "~/lib/category-visuals";
 import { clearResources } from "~/lib/resource";
 
 import { stubMedia, stubVisibility } from "./browser-stubs";
-import { countryResponse, currentResponse, visaCountries } from "./fixtures/api";
+import {
+  changesList,
+  changesPage,
+  countryResponse,
+  currentResponse,
+  visaCountries,
+} from "./fixtures/api";
 import { topology } from "./fixtures/topology";
 
 // jsdom has no WebGL or canvas. Both of these have their own tests.
@@ -41,13 +47,17 @@ function respond(url: string): Response {
   const { pathname, searchParams } = new URL(url);
   const lang = searchParams.get("lang");
   if (!isLocale(lang)) return new Response(null, { status: 400 });
+  if (pathname === "/api/changes") return Response.json(changesList(lang));
+  if (pathname.startsWith("/api/changes/")) return Response.json(changesPage(lang));
   if (pathname === "/api/visa/current") return Response.json(currentResponse(lang));
   const country = countryResponse(pathname.replace("/api/visa/", ""), lang);
   return country ? Response.json(country) : new Response(null, { status: 404 });
 }
 
 const fetchMock = vi.fn<(url: string) => Promise<Response>>();
-const requested = () => fetchMock.mock.calls.map(([url]) => url);
+/** Requests for visa data. The latest changes are a separate part of the page. */
+const requested = () =>
+  fetchMock.mock.calls.map(([url]) => url).filter((url) => url.includes("/api/visa/"));
 
 function stubDevice({ reducedMotion = false, cores = 8 } = {}) {
   stubMedia({ reducedMotion });
@@ -334,6 +344,34 @@ it("keeps the selected country, view and filter when the language changes", asyn
   expect(pathname + search).toBe("/en?view=list&status=online&country=GE");
   expect(document.querySelector("main")?.textContent).not.toMatch(PERSIAN);
   expect(document.activeElement).toBe(english);
+});
+
+describe("latest changes", () => {
+  it.each([
+    ["/en?view=list", "Latest changes: December 2026", "Georgia", "/en/changes/2026-12/"],
+    ["/fa?view=list", "تازه‌ترین تغییرات: آذر ۱۴۰۵", "گرجستان", "/fa/changes/1405-09/"],
+  ])("are shown on %s with a link to their page", async (path, title, name, href) => {
+    open(path);
+    const section = (await screen.findByRole("heading", { name: title })).closest("section")!;
+    expect(section.textContent).toContain(name);
+    const hrefs = within(section)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain(href);
+  });
+
+  it("are left out if there are none or they fail, without an error", async () => {
+    fetchMock.mockImplementation(async (url) =>
+      url.includes("/api/changes") ? new Response(null, { status: 500 }) : respond(url),
+    );
+    open("/en?view=list");
+    await screen.findByRole("table");
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([url]) => url.includes("/api/changes"))).toBe(true),
+    );
+    expect(screen.queryByText(/Latest changes/)).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });
 
 describe("loading problems", () => {

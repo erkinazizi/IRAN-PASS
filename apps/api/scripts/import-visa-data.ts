@@ -1,14 +1,15 @@
 import { VisaStatus } from "@iran-pass/shared";
 
-import { downloadPassportIndexCsv, parsePassportIndexCsv } from "../src/services/passport-index";
+import { loadConfig } from "../src/config";
 import { createDraftSnapshot } from "../src/services/snapshots";
+import { downloadSources, getSourceUrls } from "../src/services/sync";
 import { withDatabase } from "./with-database";
 
 // Only ever creates a DRAFT. Publishing is a separate, manual step.
-const entries = parsePassportIndexCsv(await downloadPassportIndexCsv());
+const { primary: entries, secondary } = await downloadSources(getSourceUrls(loadConfig()));
 
 await withDatabase(async (db) => {
-  const draft = await createDraftSnapshot(db, entries);
+  const draft = await createDraftSnapshot(db, entries, secondary);
   console.log(
     `Created DRAFT snapshot ${draft.snapshotId} (${draft.periodJalali} / ${draft.periodGregorian}) with ${entries.length} countries.`,
   );

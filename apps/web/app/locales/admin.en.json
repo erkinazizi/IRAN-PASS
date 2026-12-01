@@ -1,0 +1,119 @@
+{
+  "title": "IRAN-PASS admin",
+  "loading": "Loading…",
+  "error": "Something went wrong. Please try again.",
+  "retry": "Try again",
+  "logout": "Log out",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "saving": "Saving…",
+  "login": {
+    "title": "Admin login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "wrong": "Wrong email or password.",
+    "tooMany": "Too many attempts. Try again in a minute."
+  },
+  "snapshots": {
+    "title": "Data snapshots",
+    "empty": "There are no snapshots yet.",
+    "period": "Period",
+    "status": "Status",
+    "created": "Created",
+    "published": "Published",
+    "open": "Open",
+    "back": "Back to the list"
+  },
+  "snapshotStatus": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived",
+    "DISCARDED": "Discarded"
+  },
+  "detail": {
+    "title": "Snapshot {{period}}",
+    "base": "Compared with snapshot {{period}}, published on {{date}}.",
+    "noBase": "This is the first snapshot, so there is nothing to compare it with.",
+    "readOnly": "This snapshot is not a draft, so it cannot be edited.",
+    "outdated": "Another snapshot was published after this draft was created. Publishing this draft would undo those changes. Discard it and sync again.",
+    "removed": "These countries are published but are not in this draft, so it cannot be published: {{countries}}",
+    "oneSource": "This snapshot has only one source, so disagreements between sources were not checked automatically.",
+    "sourceWarning": "No change in the source does not mean that the rules have not changed. Also check the countries that are unverified or out of date.",
+    "missingNotes": "{{formatted}} countries have a note in only one language. You can still publish, but the other language will show nothing.",
+    "noMatches": "There are no countries here.",
+    "filters": "Filter countries",
+    "leave": "Your unsaved changes will be lost. Leave this page?"
+  },
+  "filters": {
+    "review": "Needs review",
+    "changed": "Changed",
+    "conflict": "Sources disagree",
+    "stale": "Unverified or older than 60 days",
+    "all": "All"
+  },
+  "entry": {
+    "before": "Before",
+    "after": "After",
+    "new": "New country",
+    "sources": "Source values",
+    "sourceA": "Source 1",
+    "sourceB": "Source 2",
+    "missing": "None",
+    "conflict": "Sources disagree",
+    "needsReview": "Needs review",
+    "verifiedAt": "Verified on {{date}}",
+    "notVerified": "Not verified",
+    "stale": "Last verified more than 60 days ago",
+    "officialSource": "Official source",
+    "noStay": "Stay not specified",
+    "missingEn": "The English note is empty.",
+    "missingFa": "The Persian note is empty."
+  },
+  "form": {
+    "status": "Visa status",
+    "maxStay": "Maximum stay (days)",
+    "notesFa": "Persian note",
+    "notesEn": "English note",
+    "sourceUrl": "Official source URL",
+    "verified": "I have just checked these values against the official source.",
+    "invalid": "Some values are invalid. Check the maximum stay and the source URL."
+  },
+  "summary": {
+    "title": "Summary of changes",
+    "fa": "Persian summary",
+    "en": "English summary",
+    "missingEn": "The English summary is empty, so the English page will not show one.",
+    "saved": "Saved."
+  },
+  "publish": {
+    "title": "Publish",
+    "blocked": "Before you publish, check and verify {{formatted}} countries against an official source.",
+    "unsaved": "Save or cancel your unsaved changes before you publish.",
+    "button": "Publish this snapshot",
+    "confirm": "This snapshot will go live and can no longer be edited. Publish it?",
+    "confirmButton": "Yes, publish",
+    "discard": "Discard draft",
+    "discardConfirm": "You will no longer be able to edit or publish this draft. Discard it?",
+    "discardButton": "Yes, discard"
+  },
+  "rebuild": {
+    "triggered": "Published. The website rebuild has started.",
+    "failed": "Published, but the website rebuild request failed. The country pages are still out of date.",
+    "not-configured": "Published, but automatic website rebuilds are not set up. Rebuild the website yourself.",
+    "retry": "Try the rebuild again",
+    "button": "Request a website rebuild",
+    "requested": "The website rebuild has started.",
+    "requestFailed": "The website rebuild request failed.",
+    "requestNotConfigured": "Automatic website rebuilds are not set up."
+  },
+  "errors": {
+    "NOT_A_DRAFT": "This snapshot is no longer a draft. Reload the page.",
+    "OUTDATED": "Another snapshot was published after this draft was created.",
+    "NEEDS_REVIEW": "Some countries still need to be checked and verified.",
+    "COUNTRIES_REMOVED": "Some published countries are not in this draft.",
+    "EMPTY": "This draft has no countries.",
+    "NOT_FOUND": "Not found."
+  }
+}

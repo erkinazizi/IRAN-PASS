@@ -12,9 +12,11 @@
     "db:migrate": "tsx --env-file-if-exists=../../.env scripts/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=../../.env scripts/seed.ts",
     "visa:import": "tsx --env-file-if-exists=../../.env scripts/import-visa-data.ts",
-    "visa:publish-first": "tsx --env-file-if-exists=../../.env scripts/publish-first-snapshot.ts"
+    "visa:publish-first": "tsx --env-file-if-exists=../../.env scripts/publish-first-snapshot.ts",
+    "admin:save": "tsx --env-file-if-exists=../../.env scripts/save-admin.ts"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
     "@fastify/cors": "^11.4.3",
     "@fastify/etag": "^6.2.2",
     "@fastify/rate-limit": "^11.3.0",

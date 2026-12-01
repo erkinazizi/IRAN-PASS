@@ -16,6 +16,20 @@ function LocalizedPage({ children }: { children: ReactNode }) {
 
 afterEach(cleanup);
 
+it("uses a page's own address in each language when they differ", () => {
+  const paths = { fa: "/fa/changes/1405-09/", en: "/en/changes/2026-12/" };
+  const element = (
+    <LocalizedPage>
+      <LanguageSwitcher paths={paths} />
+    </LocalizedPage>
+  );
+  const router = createMemoryRouter([{ path: "*", element }], {
+    initialEntries: [paths.fa],
+  });
+  render(<RouterProvider router={router} />);
+  expect(screen.getByRole("link", { name: "English" }).getAttribute("href")).toBe(paths.en);
+});
+
 it("keeps the page, query and hash, updates the text and remembers the choice", async () => {
   const router = createMemoryRouter(
     [

@@ -1,22 +1,17 @@
 import etag from "@fastify/etag";
-import { langQuerySchema, visaCountryParamsSchema } from "@iran-pass/shared";
+import { changesParamsSchema, langQuerySchema, visaCountryParamsSchema } from "@iran-pass/shared";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
-import { z } from "zod";
 
+import { getChanges, listChanges } from "../../services/changes";
 import {
   getCurrentVisas,
   getStats,
   getVisaCountry,
   getVisaExport,
 } from "../../services/visa-queries";
+import { parse } from "../parse";
 
 const CACHE_CONTROL = "public, max-age=3600";
-
-function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
-  const result = schema.safeParse(input);
-  if (result.success) return result.data;
-  throw Object.assign(new Error(z.prettifyError(result.error)), { statusCode: 400 });
-}
 
 /** Only found data may be cached: a 404 can turn into data as soon as an admin publishes. */
 function sendCached(
@@ -53,6 +48,20 @@ export const visaRoutes: FastifyPluginAsync = async (app) => {
     const { iso2 } = parse(visaCountryParamsSchema, request.params);
     const country = await getVisaCountry(app.db, iso2, lang);
     return sendCached(reply, country, `No published visa data for ${iso2}`);
+  });
+
+  app.get("/changes", async (request, reply) => {
+    const { lang } = parse(langQuerySchema, request.query);
+    const list = await listChanges(app.db, lang);
+    // An empty list is replaced by the first publication, so do not let it be cached.
+    return sendCached(reply, list, "", list.changes.length > 0 ? CACHE_CONTROL : "no-store");
+  });
+
+  app.get("/changes/:period", async (request, reply) => {
+    const { lang } = parse(langQuerySchema, request.query);
+    const { period } = parse(changesParamsSchema, request.params);
+    const changes = await getChanges(app.db, period, lang);
+    return sendCached(reply, changes, `No changes were published for ${period}`);
   });
 
   app.get("/stats", async (request, reply) => {

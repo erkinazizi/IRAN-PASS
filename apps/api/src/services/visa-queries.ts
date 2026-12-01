@@ -7,13 +7,13 @@ import {
   type VisaCountryResponse,
   type VisaCurrentResponse,
   type VisaExportResponse,
-  type VisaHistoryItem,
   VisaStatus,
 } from "@iran-pass/shared";
-import { and, asc, count, eq, isNotNull, lte, ne } from "drizzle-orm";
+import { and, asc, count, eq } from "drizzle-orm";
 
 import type { Database } from "../db/client";
-import { countries, snapshots, visaEntries } from "../db/schema";
+import { countries, visaEntries } from "../db/schema";
+import { getPublishedChanges } from "./changes";
 import { type DatabaseOrTransaction, findLatestPublishedSnapshot } from "./snapshots";
 
 type CountryRow = typeof countries.$inferSelect;
@@ -106,45 +106,6 @@ export async function getVisaCountry(
   };
 }
 
-/**
- * When each country's status or maximum stay changed, oldest first. Archived snapshots count if
- * they were published. Drafts never do.
- */
-async function getHistory(
-  db: DatabaseOrTransaction,
-  currentPublishedAt: Date,
-): Promise<Map<string, VisaHistoryItem[]>> {
-  const rows = await db
-    .select({ entry: visaEntries, snapshot: snapshots })
-    .from(visaEntries)
-    .innerJoin(snapshots, eq(snapshots.id, visaEntries.snapshotId))
-    .where(
-      and(
-        ne(snapshots.status, "DRAFT"),
-        isNotNull(snapshots.publishedAt),
-        lte(snapshots.publishedAt, currentPublishedAt),
-      ),
-    )
-    .orderBy(asc(snapshots.publishedAt), asc(snapshots.id));
-
-  const history = new Map<string, VisaHistoryItem[]>();
-  for (const { entry, snapshot } of rows) {
-    if (!snapshot.publishedAt) continue;
-    const items = history.get(entry.countryIso2) ?? [];
-    history.set(entry.countryIso2, items);
-    const previous = items.at(-1);
-    if (previous?.status === entry.status && previous.maxStayDays === entry.maxStayDays) continue;
-    items.push({
-      periodJalali: snapshot.periodJalali,
-      periodGregorian: snapshot.periodGregorian,
-      publishedAt: snapshot.publishedAt.toISOString(),
-      status: entry.status,
-      maxStayDays: entry.maxStayDays,
-    });
-  }
-  return history;
-}
-
 /** The whole published snapshot in both languages, or null when nothing is published. */
 export async function getVisaExport(db: Database): Promise<VisaExportResponse | null> {
   // One consistent view, even if an admin publishes between the queries.
@@ -159,7 +120,7 @@ export async function getVisaExport(db: Database): Promise<VisaExportResponse | 
         .innerJoin(countries, eq(countries.iso2, visaEntries.countryIso2))
         .where(eq(visaEntries.snapshotId, published.id))
         .orderBy(asc(countries.iso2));
-      const history = await getHistory(tx, new Date(published.info.publishedAt));
+      const { changes, history } = await getPublishedChanges(tx);
 
       return {
         snapshot: published.info,
@@ -178,6 +139,7 @@ export async function getVisaExport(db: Database): Promise<VisaExportResponse | 
           verifiedAt: entry.verifiedAt?.toISOString() ?? null,
           history: history.get(country.iso2) ?? [],
         })),
+        changes,
       };
     },
     { isolationLevel: "repeatable read", accessMode: "read only" },

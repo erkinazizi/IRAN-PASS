@@ -3,6 +3,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import type { Database } from "../db/client";
 import { countries, snapshots, visaEntries } from "../db/schema";
 import { diffEntries, type VisaChange } from "./diff";
+import { buildDraftEntries } from "./draft-entries";
 import type { SourceEntry } from "./passport-index";
 import { getPeriods } from "./period";
 
@@ -19,6 +20,16 @@ export async function findLatestPublishedSnapshot(db: DatabaseOrTransaction) {
   return snapshot;
 }
 
+const toDiffable = ({
+  countryIso2,
+  status,
+  maxStayDays,
+}: Pick<typeof visaEntries.$inferInsert, "countryIso2" | "status" | "maxStayDays">) => ({
+  countryIso2,
+  status,
+  maxStayDays: maxStayDays ?? null,
+});
+
 export interface DraftResult {
   snapshotId: number;
   periodJalali: string;
@@ -27,10 +38,14 @@ export interface DraftResult {
   changes: VisaChange[] | null;
 }
 
-/** Saves imported entries as a new DRAFT and compares it with the published data. */
+/**
+ * Saves source data as a new DRAFT, keeping the published data that it does not change, and
+ * compares the two.
+ */
 export async function createDraftSnapshot(
-  db: Database,
+  db: DatabaseOrTransaction,
   entries: readonly SourceEntry[],
+  secondSource: readonly SourceEntry[] | null = null,
   now: Date = new Date(),
 ): Promise<DraftResult> {
   return db.transaction(async (tx) => {
@@ -46,29 +61,23 @@ export async function createDraftSnapshot(
     const periods = getPeriods(now);
     const [draft] = await tx
       .insert(snapshots)
-      .values({ ...periods, status: "DRAFT" })
+      .values({ ...periods, status: "DRAFT", createdAt: now })
       .returning({ id: snapshots.id });
     if (!draft) throw new Error("Creating the draft snapshot returned no row");
-
-    await tx.insert(visaEntries).values(
-      entries.map(({ countryIso2, status, maxStayDays, raw }) => ({
-        snapshotId: draft.id,
-        countryIso2,
-        status,
-        maxStayDays,
-        sourceA: raw,
-      })),
-    );
 
     const published = await findLatestPublishedSnapshot(tx);
     const previous =
       published &&
       (await tx.select().from(visaEntries).where(eq(visaEntries.snapshotId, published.id)));
+    const draftEntries = buildDraftEntries(entries, secondSource, previous ?? []);
+    await tx
+      .insert(visaEntries)
+      .values(draftEntries.map((entry) => ({ ...entry, snapshotId: draft.id })));
 
     return {
       snapshotId: draft.id,
       ...periods,
-      changes: previous ? diffEntries(previous, entries) : null,
+      changes: previous ? diffEntries(previous, draftEntries.map(toDiffable)) : null,
     };
   });
 }

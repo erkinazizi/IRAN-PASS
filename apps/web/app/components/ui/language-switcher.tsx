@@ -11,7 +11,12 @@ function rememberLocale(locale: Locale) {
   document.cookie = serializeLocaleCookie(locale, window.location.protocol === "https:");
 }
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  /** For pages whose address is not the same in both languages. */
+  paths?: Record<Locale, string> | undefined;
+}
+
+export function LanguageSwitcher({ paths }: LanguageSwitcherProps) {
   const { t } = useTranslation();
   const activeLocale = useLocale();
   const { pathname, search, hash } = useLocation();
@@ -23,7 +28,7 @@ export function LanguageSwitcher() {
       {LOCALES.map((locale) => (
         <Link
           key={locale}
-          to={switchLocalePath(pathname, locale) + suffix}
+          to={(paths?.[locale] ?? switchLocalePath(pathname, locale)) + suffix}
           lang={locale}
           hrefLang={locale}
           aria-current={locale === activeLocale ? "true" : undefined}

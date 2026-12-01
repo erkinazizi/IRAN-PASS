@@ -1,5 +1,5 @@
-// Zod lives only in this module so that browser code importing plain constants from the
-// package can tree-shake it away.
+// Zod is used only in the *schemas.ts modules, so that browser code importing plain constants
+// from the package can tree-shake it away.
 import { z } from "zod";
 
 import { DEFAULT_LOCALE, LOCALES } from "./locale";
@@ -12,6 +12,16 @@ export const iso2Schema = z.string().regex(/^[A-Z]{2}$/, "Expected an ISO 3166-1
 
 /** "2026-12" (Gregorian) or "1405-09" (Jalali) */
 export const periodSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Expected YYYY-MM");
+
+/**
+ * A changes page: a period, plus "-2", "-3", ... if more than one snapshot was published in it.
+ * Each snapshot has one page per language, so the two languages always match one to one.
+ */
+export const changesSlugSchema = z
+  .string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])(-([2-9]|[1-9]\d+))?$/, "Expected YYYY-MM or YYYY-MM-N");
+
+export const changesParamsSchema = z.object({ period: changesSlugSchema });
 
 // Public API: requests
 
@@ -73,6 +83,59 @@ export const visaHistoryItemSchema = snapshotInfoSchema.extend({
   maxStayDays: z.int().positive().nullable(),
 });
 
+const visaStateSchema = z.object({
+  status: visaStatusSchema,
+  maxStayDays: z.int().positive().nullable(),
+});
+
+const changesInfoSchema = z.object({
+  /** In the requested language's calendar. */
+  slug: changesSlugSchema,
+  publishedAt: z.iso.datetime(),
+  changeCount: z.int().nonnegative(),
+});
+
+export const changesListResponseSchema = z.object({
+  lang: localeSchema,
+  /** Newest first. */
+  changes: z.array(changesInfoSchema),
+});
+
+export const changesResponseSchema = changesInfoSchema.extend({
+  lang: localeSchema,
+  summary: z.string().min(1).nullable(),
+  items: z.array(
+    z.object({
+      iso2: iso2Schema,
+      slug: z.string(),
+      name: z.string().min(1),
+      /** Null if the country is new. */
+      before: visaStateSchema.nullable(),
+      /** Null if the country was removed. */
+      after: visaStateSchema.nullable(),
+    }),
+  ),
+});
+
+/** One changes page in both languages, for website builds. */
+export const visaExportChangesSchema = z.object({
+  slugFa: changesSlugSchema,
+  slugEn: changesSlugSchema,
+  publishedAt: z.iso.datetime(),
+  summaryFa: z.string().min(1).nullable(),
+  summaryEn: z.string().min(1).nullable(),
+  items: z.array(
+    z.object({
+      iso2: iso2Schema,
+      slug: z.string(),
+      nameFa: z.string().min(1),
+      nameEn: z.string().min(1),
+      before: visaStateSchema.nullable(),
+      after: visaStateSchema.nullable(),
+    }),
+  ),
+});
+
 const visaNameSchema = z.string().min(1);
 const visaNotesSchema = z.string().min(1).nullable();
 
@@ -94,6 +157,8 @@ export const visaExportResponseSchema = z.object({
       history: z.array(visaHistoryItemSchema),
     }),
   ),
+  /** Every published snapshot except the first, which changed nothing. Newest first. */
+  changes: z.array(visaExportChangesSchema),
 });
 
 export type SnapshotInfo = z.infer<typeof snapshotInfoSchema>;
@@ -103,4 +168,8 @@ export type VisaCountryResponse = z.infer<typeof visaCountryResponseSchema>;
 export type VisaHistoryItem = z.infer<typeof visaHistoryItemSchema>;
 export type VisaExportResponse = z.infer<typeof visaExportResponseSchema>;
 export type VisaExportCountry = VisaExportResponse["countries"][number];
+export type VisaState = z.infer<typeof visaStateSchema>;
+export type VisaExportChanges = z.infer<typeof visaExportChangesSchema>;
+export type ChangesListResponse = z.infer<typeof changesListResponseSchema>;
+export type ChangesResponse = z.infer<typeof changesResponseSchema>;
 export type StatsResponse = z.infer<typeof statsResponseSchema>;

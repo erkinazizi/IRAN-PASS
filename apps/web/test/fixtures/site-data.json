@@ -242,5 +242,49 @@
         }
       ]
     }
+  ],
+  "changes": [
+    {
+      "slugFa": "1405-09-2",
+      "slugEn": "2026-12",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "summaryFa": "خلاصه‌ی آزمایشی",
+      "summaryEn": null,
+      "items": [
+        {
+          "iso2": "GE",
+          "slug": "georgia",
+          "nameFa": "گرجستان",
+          "nameEn": "Georgia",
+          "before": {
+            "status": "E_VISA",
+            "maxStayDays": null
+          },
+          "after": {
+            "status": "VISA_FREE",
+            "maxStayDays": 45
+          }
+        },
+        {
+          "iso2": "LY",
+          "slug": "libya",
+          "nameFa": "لیبی",
+          "nameEn": "Libya",
+          "before": null,
+          "after": {
+            "status": "NO_ADMISSION",
+            "maxStayDays": null
+          }
+        }
+      ]
+    },
+    {
+      "slugFa": "1405-09",
+      "slugEn": "2026-11",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "summaryFa": null,
+      "summaryEn": "Test summary",
+      "items": []
+    }
   ]
 }

@@ -72,6 +72,23 @@ export const users = pgTable("users", {
   createdAt: createdAt(),
 });
 
+export const sessions = pgTable(
+  "sessions",
+  {
+    /** SHA-256 of the cookie's random token. The token itself is never stored. */
+    tokenHash: text("token_hash").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+    expiresAt: timestamptz("expires_at").notNull(),
+  },
+  (table) => [
+    index("sessions_user_id_idx").on(table.userId),
+    index("sessions_expires_at_idx").on(table.expiresAt),
+  ],
+);
+
 export const snapshots = pgTable(
   "snapshots",
   {

@@ -6,7 +6,7 @@ import { loadImage } from "@napi-rs/canvas";
 import { JSDOM } from "jsdom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { formatSnapshotYear } from "~/i18n/format";
+import { formatPeriod, formatSnapshotYear } from "~/i18n/format";
 import { getI18n } from "~/i18n/i18n";
 import { STATUS_GROUPS } from "~/lib/categories";
 import {
@@ -15,6 +15,7 @@ import {
   describeVerification,
   getFaq,
 } from "~/lib/country-content";
+import { getChangesPage, listChanges } from "~/lib/changes-pages.server";
 import { getCoordinates, getCountryGroups, getCountryPage } from "~/lib/country-pages.server";
 import { absoluteUrl, countryPath, parseSiteUrl, SHARE_IMAGE_SIZE } from "~/lib/site-paths";
 
@@ -124,6 +125,46 @@ describe("country page text", () => {
   });
 });
 
+describe("changes pages", () => {
+  it("have one language only, and an address in each calendar", () => {
+    const persian = getChangesPage(siteData, "fa", "1405-09-2");
+    expect(persian).toMatchObject({
+      slug: "1405-09-2",
+      summary: "خلاصه‌ی آزمایشی",
+      paths: { fa: "/fa/changes/1405-09-2/", en: "/en/changes/2026-12/" },
+    });
+    // The other calendar finds the same page. It has no English summary, and none is borrowed.
+    const english = getChangesPage(siteData, "en", "1405-09-2");
+    expect(english).toMatchObject({ slug: "2026-12", summary: null, paths: persian?.paths });
+    expect(JSON.stringify(english)).not.toMatch(PERSIAN);
+    expect(getChangesPage(siteData, "en", "2026-10")).toBeNull();
+  });
+
+  it("are listed newest first", () => {
+    expect(listChanges(siteData, "en")).toMatchObject([
+      { slug: "2026-12", changeCount: 2 },
+      { slug: "2026-11", changeCount: 0 },
+    ]);
+  });
+
+  it("name every month in both calendars", () => {
+    const names = (locale: "fa" | "en", year: number) =>
+      Array.from({ length: 12 }, (_, index) =>
+        formatPeriod(locale, `${year}-${String(index + 1).padStart(2, "0")}`),
+      );
+    expect(names("en", 2026)).toEqual(
+      Array.from({ length: 12 }, (_, index) =>
+        new Date(2026, index, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+      ),
+    );
+    expect(names("fa", 1405)[0]).toBe("فروردین ۱۴۰۵");
+    expect(names("fa", 1405)[8]).toBe("آذر ۱۴۰۵");
+    expect(new Set(names("fa", 1405)).size).toBe(12);
+    expect(formatPeriod("fa", "1405-12-2")).toBe("اسفند ۱۴۰۵ (۲)");
+    expect(formatPeriod("en", "2026-12-2")).toBe("December 2026 (2)");
+  });
+});
+
 describe("site URL", () => {
   it("keeps only the origin, and rejects anything that is not a website", () => {
     expect(parseSiteUrl("https://example.com/path/")).toBe(SITE);
@@ -140,7 +181,8 @@ describe("sitemap and robots.txt", () => {
       contentType: "application/xml",
     }).window;
     const urls = [...document.getElementsByTagName("url")];
-    expect(urls).toHaveLength((siteData.countries.length + 2) * 2);
+    const pages = 3 + siteData.changes.length + siteData.countries.length;
+    expect(urls).toHaveLength(pages * 2);
 
     for (const url of urls) {
       const links = [...url.getElementsByTagName("xhtml:link")];
@@ -150,12 +192,16 @@ describe("sitemap and robots.txt", () => {
       expect(href("x-default")).toBe(href("fa"));
       expect([href("fa"), href("en")]).toContain(url.querySelector("loc")?.textContent);
     }
-    expect(document.documentElement.textContent).toContain(`${SITE}/en/country/cote-divoire/`);
+    const text = document.documentElement.textContent;
+    expect(text).toContain(`${SITE}/en/country/cote-divoire/`);
+    // The same page, in each calendar.
+    expect(text).toContain(`${SITE}/fa/changes/1405-09-2/`);
+    expect(text).toContain(`${SITE}/en/changes/2026-12/`);
   });
 
   it("only lets search engines in once there is a real site URL", () => {
     expect(buildRobots(SITE)).toContain(`Sitemap: ${SITE}/sitemap.xml`);
-    expect(buildRobots(SITE)).not.toContain("Disallow");
+    expect(buildRobots(SITE).match(/Disallow.*/g)).toEqual(["Disallow: /admin"]);
     expect(buildRobots(null)).toBe("User-agent: *\nDisallow: /\n");
   });
 });

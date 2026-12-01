@@ -1,12 +1,32 @@
 import { z } from "zod";
 
+/** Copying .env.example leaves unused settings empty, which means not set. */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+const httpsUrl = z.url({ protocol: /^https$/ });
+/** Plain http is fine only on this machine, e.g. for tests. */
+const sourceUrl = z.union([
+  httpsUrl,
+  z.url({ protocol: /^http$/, hostname: /^(127\.0\.0\.1|localhost)$/ }),
+]);
+
 const configSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   API_HOST: z.string().min(1).default("127.0.0.1"),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
-  WEB_ORIGIN: z.url().default("http://localhost:5173"),
+  /** Must be on the same site as the API (e.g. example.com), or admins cannot log in. */
+  WEB_ORIGIN: z
+    .url({ protocol: /^https?$/ })
+    .default("http://localhost:5173")
+    .transform((url) => new URL(url).origin),
+  /** Without it, the monthly sync endpoint does not exist. */
+  SYNC_TOKEN: optional(z.string().min(32)),
+  PRIMARY_SOURCE_CSV_URL: optional(sourceUrl),
+  SECONDARY_SOURCE_CSV_URL: optional(sourceUrl),
+  REBUILD_WEBHOOK_URL: optional(sourceUrl),
+  REBUILD_WEBHOOK_TOKEN: optional(z.string()),
 });
 
 export type Config = z.infer<typeof configSchema>;

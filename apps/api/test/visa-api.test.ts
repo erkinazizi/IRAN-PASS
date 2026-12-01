@@ -95,7 +95,7 @@ describe("after the first snapshot is published", () => {
     const entries = parsePassportIndexCsv(
       buildCsv({ AM: "90", AL: "e-visa", AE: "visa on arrival", AU: "covid ban" }),
     );
-    const draft = await createDraftSnapshot(testDb.db, entries, publishedAt);
+    const draft = await createDraftSnapshot(testDb.db, entries, null, publishedAt);
     expect(draft.changes).toBeNull();
     snapshotId = draft.snapshotId;
 

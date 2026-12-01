@@ -5,8 +5,11 @@ import { corsPlugin } from "./plugins/cors";
 import { dbPlugin } from "./plugins/db";
 import { errorHandlerPlugin } from "./plugins/error-handler";
 import { rateLimitPlugin } from "./plugins/rate-limit";
+import { adminRoutes } from "./routes/admin/admin";
+import { syncRoutes } from "./routes/internal/sync";
 import { healthRoutes } from "./routes/public/health";
 import { visaRoutes } from "./routes/public/visa";
+import { getSourceUrls } from "./services/sync";
 
 type LoggerStream = { write(message: string): void };
 
@@ -28,6 +31,20 @@ export async function buildApp(config: Config, logStream?: LoggerStream): Promis
   await app.register(rateLimitPlugin);
   await app.register(healthRoutes, { prefix: "/api" });
   await app.register(visaRoutes, { prefix: "/api" });
+  await app.register(adminRoutes, {
+    prefix: "/api/admin",
+    webOrigin: config.WEB_ORIGIN,
+    webhook: config.REBUILD_WEBHOOK_URL
+      ? { url: config.REBUILD_WEBHOOK_URL, token: config.REBUILD_WEBHOOK_TOKEN ?? null }
+      : null,
+  });
+  if (config.SYNC_TOKEN) {
+    await app.register(syncRoutes, {
+      prefix: "/api/internal",
+      token: config.SYNC_TOKEN,
+      sources: getSourceUrls(config),
+    });
+  }
 
   return app;
 }

@@ -15,6 +15,15 @@ export function countryPath(locale: Locale, slug: string): string {
   return `/${locale}/country/${slug}/`;
 }
 
+export function changesListPath(locale: Locale): string {
+  return `/${locale}/changes/`;
+}
+
+/** The slug is different in each language: "1405-09" (fa) and "2026-12" (en). */
+export function changesPath(locale: Locale, slug: string): string {
+  return `/${locale}/changes/${slug}/`;
+}
+
 /** Share image for a country, or for every other page. */
 export function shareImagePath(locale: Locale, slug?: string): string {
   return slug ? `/og/${locale}/country/${slug}.png` : `/og/${locale}/site.png`;

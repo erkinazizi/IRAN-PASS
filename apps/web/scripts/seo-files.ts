@@ -1,14 +1,27 @@
 import { DEFAULT_LOCALE, type Locale, LOCALES, type VisaExportResponse } from "@iran-pass/shared";
 
-import { absoluteUrl, countriesPath, countryPath, homePath } from "../app/lib/site-paths";
+import {
+  absoluteUrl,
+  changesListPath,
+  changesPath,
+  countriesPath,
+  countryPath,
+  homePath,
+} from "../app/lib/site-paths";
 
 type PagePath = (locale: Locale) => string;
 
 /** Every page for search engines, as a function that gives its path in each language. */
-export function listPages({ countries }: VisaExportResponse): PagePath[] {
+export function listPages({ countries, changes }: VisaExportResponse): PagePath[] {
   return [
     homePath,
     countriesPath,
+    changesListPath,
+    ...changes.map(
+      ({ slugFa, slugEn }): PagePath =>
+        (locale) =>
+          changesPath(locale, locale === "fa" ? slugFa : slugEn),
+    ),
     ...countries.map(
       ({ slug }): PagePath =>
         (locale) =>
@@ -59,5 +72,5 @@ export function buildSitemap(siteData: VisaExportResponse, siteUrl: string | nul
 /** Without a real site URL, every canonical URL would be wrong, so nothing may be crawled. */
 export function buildRobots(siteUrl: string | null): string {
   if (!siteUrl) return "User-agent: *\nDisallow: /\n";
-  return `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\n`;
 }

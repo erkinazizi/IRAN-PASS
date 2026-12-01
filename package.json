@@ -20,7 +20,8 @@
     "visa:publish-first": "pnpm --filter @iran-pass/api visa:publish-first",
     "i18n:check": "pnpm --filter @iran-pass/web i18n:check",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "admin:save": "pnpm --filter @iran-pass/api admin:save"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

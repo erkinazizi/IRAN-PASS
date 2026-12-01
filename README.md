@@ -26,8 +26,43 @@ pnpm visa:publish-first <id>     # publish a reviewed draft; works only for the 
 ```
 
 Importing never publishes anything. Review the draft against official sources before publishing
-it. Later snapshots will be published from the admin panel (Phase 5). Iran itself is not a
-destination, so it is not part of a snapshot.
+it. Later snapshots are published from the admin panel. Iran itself is not a destination, so it is
+not part of a snapshot.
+
+### Monthly updates
+
+1. On the first day of each Jalali month, `.github/workflows/monthly-sync.yml` calls
+   `POST /api/internal/sync`, which creates at most one DRAFT a month. It **never publishes**. To
+   turn it on, set `SYNC_TOKEN` in the API's environment. On GitHub, set the repository variable
+   `SYNC_URL` and the secret `SYNC_TOKEN`. You can also start the workflow by hand, or run
+   `pnpm visa:import`, which always creates a new draft.
+2. Review the draft at `/admin/snapshots`. Every country that changed, or that the sources disagree
+   on, needs an official source and an admin's confirmation before the draft can be published.
+   Also check the countries that are unverified or were last verified more than 60 days ago: no
+   change in the source does not mean that the rules have not changed.
+3. Publish. The API then calls `REBUILD_WEBHOOK_URL`. Without it, rebuild the website by hand,
+   because its prerendered pages only change when it is built again.
+
+How drafts treat published data:
+
+- **Corrections are kept.** A published entry stays the same until the source's own value changes,
+  so an import cannot undo an admin's correction.
+- **A real change starts again.** It keeps the official source, but drops the notes and the
+  verification, because they were about the old rules.
+- **Countries do not disappear.** A country missing from the source is kept and flagged.
+- **Old drafts cannot be published.** If another snapshot was published after a draft was created,
+  discard the draft and sync again.
+
+To create an admin, or change an admin's password, run this in a terminal. It asks for the password,
+so the password is not saved in your shell's history:
+
+```bash
+pnpm db:migrate
+pnpm admin:save you@example.com
+```
+
+In development, open the website at `http://localhost:5173`, not `127.0.0.1`, or logging in will not
+work. The admin panel needs the web app's server (`pnpm start`), not only static hosting.
 
 The public endpoints take `?lang=fa|en` (default `fa`) and return 404 until a snapshot is
 published:
@@ -36,6 +71,8 @@ published:
 - `GET /api/visa/export`: the whole published snapshot in both languages, for website builds
   (no `lang`)
 - `GET /api/visa/:iso2`: one country (`UNKNOWN` if the snapshot does not cover it)
+- `GET /api/changes` and `GET /api/changes/:period`: monthly changes. A period can be in either
+  calendar (`1405-09` or `2026-12`). Further publications in the same month end in `-2`, `-3`, ...
 - `GET /api/stats`: the number of countries with each status
 
 After changing `apps/api/src/db/schema.ts`, run `pnpm db:generate` and commit the new migration.
@@ -45,8 +82,8 @@ After changing `apps/api/src/db/schema.ts`, run `pnpm db:generate` and commit th
 The web app calls the API at `http://127.0.0.1:3001` in development. A production build calls its
 own origin unless `VITE_API_URL` is set at build time (see `apps/web/.env.example`).
 
-`pnpm build` prerenders the home page, the country list and a page for every published country, in
-both languages. It also creates the sitemap, `robots.txt` and share images, and then checks every
+`pnpm build` prerenders the home page, the country list, the monthly changes and a page for every
+published country, in both languages. It also creates the sitemap, `robots.txt` and share images, and then checks every
 page without JavaScript. It needs the published visa data, so start the API first, or set
 `SITE_DATA_SOURCE`. Without data the build fails, because it would remove every country page.
 Rebuild after publishing new data. For production, set `VITE_SITE_URL`: until you do, `robots.txt`

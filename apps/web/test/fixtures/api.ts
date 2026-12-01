@@ -1,4 +1,6 @@
 import {
+  type ChangesListResponse,
+  type ChangesResponse,
   type Locale,
   type VisaCountry,
   type VisaCountryResponse,
@@ -46,5 +48,32 @@ export function countryResponse(iso2: string, lang: Locale): VisaCountryResponse
       sourceUrl: isGeorgia ? "https://example.com/georgia" : null,
       verifiedAt: isGeorgia ? "2026-11-30T08:00:00.000Z" : null,
     },
+  };
+}
+
+const changesInfo = (lang: Locale) => ({
+  slug: lang === "fa" ? "1405-09" : "2026-12",
+  publishedAt: snapshot.publishedAt,
+  changeCount: 1,
+});
+
+export function changesList(lang: Locale): ChangesListResponse {
+  return { lang, changes: [changesInfo(lang)] };
+}
+
+export function changesPage(lang: Locale): ChangesResponse {
+  return {
+    ...changesInfo(lang),
+    lang,
+    summary: null,
+    items: [
+      {
+        iso2: "GE",
+        slug: "georgia",
+        name: lang === "fa" ? "گرجستان" : "Georgia",
+        before: { status: VisaStatus.E_VISA, maxStayDays: null },
+        after: { status: VisaStatus.VISA_FREE, maxStayDays: 45 },
+      },
+    ],
   };
 }

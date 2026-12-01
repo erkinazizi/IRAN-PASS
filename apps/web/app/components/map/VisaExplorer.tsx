@@ -23,6 +23,7 @@ import { StatsSummary } from "./StatsSummary";
 import { StatusFilter } from "./StatusFilter";
 import { isView, type View, ViewSwitch } from "./ViewSwitch";
 
+const LatestChanges = lazy(() => import("./LatestChanges"));
 const MapStage = lazy(() => import("./MapStage"));
 
 const OTHER_LOCALE = Object.fromEntries(
@@ -178,6 +179,14 @@ export function VisaExplorer({ children }: { children?: ReactNode }) {
       {places && (
         <div className="lg:col-span-full xl:col-span-1 xl:col-start-1 xl:row-start-2">
           <StatsSummary counts={countByGroup(places)} />
+        </div>
+      )}
+
+      {places && (
+        <div className="col-span-full empty:hidden">
+          <Suspense>
+            <LatestChanges />
+          </Suspense>
         </div>
       )}
 
