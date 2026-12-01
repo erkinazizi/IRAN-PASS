@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { VisaExplorer } from "~/components/map/VisaExplorer";
 import { getI18n } from "~/i18n/i18n";
 import { localeFromPathname } from "~/i18n/locale-path";
 
@@ -20,6 +21,9 @@ export default function Home() {
     <>
       <h1 className="text-3xl font-bold sm:text-5xl">{t("home.title")}</h1>
       <p className="mt-4 max-w-2xl text-lg text-slate-300">{t("home.intro")}</p>
+      <div className="mt-8">
+        <VisaExplorer />
+      </div>
     </>
   );
 }

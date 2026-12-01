@@ -1,6 +1,7 @@
 {
   "site": {
-    "name": "IRAN-PASS"
+    "name": "IRAN-PASS",
+    "disclaimer": "The information on this site is a guide only. Before you travel, check with the embassy or foreign ministry of the country you are visiting."
   },
   "languageSwitcher": {
     "label": "Choose language",
@@ -11,7 +12,92 @@
     "metaTitle": "Where can you go with an Iranian passport? | IRAN-PASS",
     "metaDescription": "Visa requirements around the world for Iranian passport holders.",
     "title": "Where can you go with an Iranian passport?",
-    "intro": "A world map of visa requirements for Iranian passport holders is coming here soon."
+    "intro": "Explore visa requirements around the world. Choose a country on the map, find it by name, or browse the full list.",
+    "country": "Iran"
+  },
+  "data": {
+    "loading": "Loading visa information…",
+    "error": "The visa information could not be loaded.",
+    "retry": "Try again",
+    "empty": "No visa information has been published yet. Please check back soon.",
+    "lastUpdated": "Last updated: {{date}}"
+  },
+  "view": {
+    "label": "Choose view",
+    "globe": "Globe",
+    "map": "Flat map",
+    "list": "List"
+  },
+  "filter": {
+    "label": "Filter by visa status",
+    "all": "All"
+  },
+  "legend": {
+    "title": "Map legend"
+  },
+  "search": {
+    "label": "Search for a country",
+    "placeholder": "Country name…",
+    "results": "Search results",
+    "noResults": "No country found."
+  },
+  "map": {
+    "label": "World map of visa requirements for Iranian passport holders. The List view has the same information in a table.",
+    "hint": "Select a country to see its details.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "stopRotation": "Stop rotation",
+    "startRotation": "Start rotation",
+    "globeUnavailable": "The 3D globe is not available in this browser, so the flat map is shown instead."
+  },
+  "list": {
+    "caption": "Visa requirements by country for Iranian passport holders",
+    "count_one": "{{formatted}} country or territory",
+    "count_other": "{{formatted}} countries and territories",
+    "country": "Country",
+    "status": "Visa status",
+    "notSpecified": "Not specified"
+  },
+  "panel": {
+    "close": "Close",
+    "maxStay": "Maximum stay",
+    "days_one": "{{formatted}} day",
+    "days_other": "{{formatted}} days",
+    "notes": "Notes",
+    "source": "Official source",
+    "sourceLink": "Open the official source",
+    "verifiedAt": "Verified on",
+    "loadingSource": "Loading source details…",
+    "sourceError": "The source details could not be loaded."
+  },
+  "status": {
+    "VISA_FREE": "Visa-free",
+    "VISA_ON_ARRIVAL": "Visa on arrival",
+    "E_VISA": "E-visa",
+    "ETA": "Electronic travel authorization (ETA)",
+    "VISA_REQUIRED": "Visa required",
+    "NO_ADMISSION": "Entry not allowed",
+    "UNKNOWN": "No data"
+  },
+  "categories": {
+    "visa-free": "Visa-free",
+    "on-arrival": "Visa on arrival",
+    "online": "Online (e-visa or ETA)",
+    "required": "Visa required",
+    "no-admission": "Entry not allowed",
+    "unknown": "No data",
+    "home": "Passport's home country"
+  },
+  "territories": {
+    "AQ": "Antarctica",
+    "EH": "Western Sahara",
+    "FK": "Falkland Islands (Malvinas)",
+    "GL": "Greenland",
+    "NC": "New Caledonia",
+    "PR": "Puerto Rico",
+    "TF": "French Southern Territories",
+    "northern-cyprus": "Northern Cyprus",
+    "somaliland": "Somaliland"
   },
   "error": {
     "notFoundTitle": "Page not found",

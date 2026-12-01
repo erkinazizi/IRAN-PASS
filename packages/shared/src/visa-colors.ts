@@ -13,3 +13,6 @@ export const VISA_COLORS: Record<VisaStatus, string> = {
   NO_ADMISSION: "#374151",
   UNKNOWN: "#9CA3AF",
 };
+
+/** Marks the passport's own country on the map. It is not a visa status. */
+export const HOME_COUNTRY_COLOR = "#FACC15";

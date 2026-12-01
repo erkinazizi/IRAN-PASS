@@ -1,0 +1,1586 @@
+[
+  {
+    "iso2": "AD",
+    "iso3": "AND",
+    "isoNumeric": "020",
+    "slug": "andorra",
+    "nameEn": "Andorra",
+    "nameFa": "آندورا"
+  },
+  {
+    "iso2": "AE",
+    "iso3": "ARE",
+    "isoNumeric": "784",
+    "slug": "united-arab-emirates",
+    "nameEn": "United Arab Emirates",
+    "nameFa": "امارات متحدهٔ عربی"
+  },
+  {
+    "iso2": "AF",
+    "iso3": "AFG",
+    "isoNumeric": "004",
+    "slug": "afghanistan",
+    "nameEn": "Afghanistan",
+    "nameFa": "افغانستان"
+  },
+  {
+    "iso2": "AG",
+    "iso3": "ATG",
+    "isoNumeric": "028",
+    "slug": "antigua-and-barbuda",
+    "nameEn": "Antigua and Barbuda",
+    "nameFa": "آنتیگوا و باربودا"
+  },
+  {
+    "iso2": "AL",
+    "iso3": "ALB",
+    "isoNumeric": "008",
+    "slug": "albania",
+    "nameEn": "Albania",
+    "nameFa": "آلبانی"
+  },
+  {
+    "iso2": "AM",
+    "iso3": "ARM",
+    "isoNumeric": "051",
+    "slug": "armenia",
+    "nameEn": "Armenia",
+    "nameFa": "ارمنستان"
+  },
+  {
+    "iso2": "AO",
+    "iso3": "AGO",
+    "isoNumeric": "024",
+    "slug": "angola",
+    "nameEn": "Angola",
+    "nameFa": "آنگولا"
+  },
+  {
+    "iso2": "AR",
+    "iso3": "ARG",
+    "isoNumeric": "032",
+    "slug": "argentina",
+    "nameEn": "Argentina",
+    "nameFa": "آرژانتین"
+  },
+  {
+    "iso2": "AT",
+    "iso3": "AUT",
+    "isoNumeric": "040",
+    "slug": "austria",
+    "nameEn": "Austria",
+    "nameFa": "اتریش"
+  },
+  {
+    "iso2": "AU",
+    "iso3": "AUS",
+    "isoNumeric": "036",
+    "slug": "australia",
+    "nameEn": "Australia",
+    "nameFa": "استرالیا"
+  },
+  {
+    "iso2": "AZ",
+    "iso3": "AZE",
+    "isoNumeric": "031",
+    "slug": "azerbaijan",
+    "nameEn": "Azerbaijan",
+    "nameFa": "جمهوری آذربایجان"
+  },
+  {
+    "iso2": "BA",
+    "iso3": "BIH",
+    "isoNumeric": "070",
+    "slug": "bosnia-and-herzegovina",
+    "nameEn": "Bosnia and Herzegovina",
+    "nameFa": "بوسنی و هرزگوین"
+  },
+  {
+    "iso2": "BB",
+    "iso3": "BRB",
+    "isoNumeric": "052",
+    "slug": "barbados",
+    "nameEn": "Barbados",
+    "nameFa": "باربادوس"
+  },
+  {
+    "iso2": "BD",
+    "iso3": "BGD",
+    "isoNumeric": "050",
+    "slug": "bangladesh",
+    "nameEn": "Bangladesh",
+    "nameFa": "بنگلادش"
+  },
+  {
+    "iso2": "BE",
+    "iso3": "BEL",
+    "isoNumeric": "056",
+    "slug": "belgium",
+    "nameEn": "Belgium",
+    "nameFa": "بلژیک"
+  },
+  {
+    "iso2": "BF",
+    "iso3": "BFA",
+    "isoNumeric": "854",
+    "slug": "burkina-faso",
+    "nameEn": "Burkina Faso",
+    "nameFa": "بورکینافاسو"
+  },
+  {
+    "iso2": "BG",
+    "iso3": "BGR",
+    "isoNumeric": "100",
+    "slug": "bulgaria",
+    "nameEn": "Bulgaria",
+    "nameFa": "بلغارستان"
+  },
+  {
+    "iso2": "BH",
+    "iso3": "BHR",
+    "isoNumeric": "048",
+    "slug": "bahrain",
+    "nameEn": "Bahrain",
+    "nameFa": "بحرین"
+  },
+  {
+    "iso2": "BI",
+    "iso3": "BDI",
+    "isoNumeric": "108",
+    "slug": "burundi",
+    "nameEn": "Burundi",
+    "nameFa": "بوروندی"
+  },
+  {
+    "iso2": "BJ",
+    "iso3": "BEN",
+    "isoNumeric": "204",
+    "slug": "benin",
+    "nameEn": "Benin",
+    "nameFa": "بنین"
+  },
+  {
+    "iso2": "BN",
+    "iso3": "BRN",
+    "isoNumeric": "096",
+    "slug": "brunei",
+    "nameEn": "Brunei",
+    "nameFa": "برونئی"
+  },
+  {
+    "iso2": "BO",
+    "iso3": "BOL",
+    "isoNumeric": "068",
+    "slug": "bolivia",
+    "nameEn": "Bolivia",
+    "nameFa": "بولیوی"
+  },
+  {
+    "iso2": "BR",
+    "iso3": "BRA",
+    "isoNumeric": "076",
+    "slug": "brazil",
+    "nameEn": "Brazil",
+    "nameFa": "برزیل"
+  },
+  {
+    "iso2": "BS",
+    "iso3": "BHS",
+    "isoNumeric": "044",
+    "slug": "bahamas",
+    "nameEn": "Bahamas",
+    "nameFa": "باهاما"
+  },
+  {
+    "iso2": "BT",
+    "iso3": "BTN",
+    "isoNumeric": "064",
+    "slug": "bhutan",
+    "nameEn": "Bhutan",
+    "nameFa": "بوتان"
+  },
+  {
+    "iso2": "BW",
+    "iso3": "BWA",
+    "isoNumeric": "072",
+    "slug": "botswana",
+    "nameEn": "Botswana",
+    "nameFa": "بوتسوانا"
+  },
+  {
+    "iso2": "BY",
+    "iso3": "BLR",
+    "isoNumeric": "112",
+    "slug": "belarus",
+    "nameEn": "Belarus",
+    "nameFa": "بلاروس"
+  },
+  {
+    "iso2": "BZ",
+    "iso3": "BLZ",
+    "isoNumeric": "084",
+    "slug": "belize",
+    "nameEn": "Belize",
+    "nameFa": "بلیز"
+  },
+  {
+    "iso2": "CA",
+    "iso3": "CAN",
+    "isoNumeric": "124",
+    "slug": "canada",
+    "nameEn": "Canada",
+    "nameFa": "کانادا"
+  },
+  {
+    "iso2": "CD",
+    "iso3": "COD",
+    "isoNumeric": "180",
+    "slug": "democratic-republic-of-the-congo",
+    "nameEn": "Democratic Republic of the Congo",
+    "nameFa": "جمهوری دموکراتیک کنگو"
+  },
+  {
+    "iso2": "CF",
+    "iso3": "CAF",
+    "isoNumeric": "140",
+    "slug": "central-african-republic",
+    "nameEn": "Central African Republic",
+    "nameFa": "جمهوری آفریقای مرکزی"
+  },
+  {
+    "iso2": "CG",
+    "iso3": "COG",
+    "isoNumeric": "178",
+    "slug": "republic-of-the-congo",
+    "nameEn": "Republic of the Congo",
+    "nameFa": "جمهوری کنگو"
+  },
+  {
+    "iso2": "CH",
+    "iso3": "CHE",
+    "isoNumeric": "756",
+    "slug": "switzerland",
+    "nameEn": "Switzerland",
+    "nameFa": "سوئیس"
+  },
+  {
+    "iso2": "CI",
+    "iso3": "CIV",
+    "isoNumeric": "384",
+    "slug": "cote-divoire",
+    "nameEn": "Côte d'Ivoire",
+    "nameFa": "ساحل عاج"
+  },
+  {
+    "iso2": "CL",
+    "iso3": "CHL",
+    "isoNumeric": "152",
+    "slug": "chile",
+    "nameEn": "Chile",
+    "nameFa": "شیلی"
+  },
+  {
+    "iso2": "CM",
+    "iso3": "CMR",
+    "isoNumeric": "120",
+    "slug": "cameroon",
+    "nameEn": "Cameroon",
+    "nameFa": "کامرون"
+  },
+  {
+    "iso2": "CN",
+    "iso3": "CHN",
+    "isoNumeric": "156",
+    "slug": "china",
+    "nameEn": "China",
+    "nameFa": "چین"
+  },
+  {
+    "iso2": "CO",
+    "iso3": "COL",
+    "isoNumeric": "170",
+    "slug": "colombia",
+    "nameEn": "Colombia",
+    "nameFa": "کلمبیا"
+  },
+  {
+    "iso2": "CR",
+    "iso3": "CRI",
+    "isoNumeric": "188",
+    "slug": "costa-rica",
+    "nameEn": "Costa Rica",
+    "nameFa": "کاستاریکا"
+  },
+  {
+    "iso2": "CU",
+    "iso3": "CUB",
+    "isoNumeric": "192",
+    "slug": "cuba",
+    "nameEn": "Cuba",
+    "nameFa": "کوبا"
+  },
+  {
+    "iso2": "CV",
+    "iso3": "CPV",
+    "isoNumeric": "132",
+    "slug": "cape-verde",
+    "nameEn": "Cape Verde",
+    "nameFa": "کیپ‌ورد"
+  },
+  {
+    "iso2": "CY",
+    "iso3": "CYP",
+    "isoNumeric": "196",
+    "slug": "cyprus",
+    "nameEn": "Cyprus",
+    "nameFa": "قبرس"
+  },
+  {
+    "iso2": "CZ",
+    "iso3": "CZE",
+    "isoNumeric": "203",
+    "slug": "czechia",
+    "nameEn": "Czechia",
+    "nameFa": "جمهوری چک"
+  },
+  {
+    "iso2": "DE",
+    "iso3": "DEU",
+    "isoNumeric": "276",
+    "slug": "germany",
+    "nameEn": "Germany",
+    "nameFa": "آلمان"
+  },
+  {
+    "iso2": "DJ",
+    "iso3": "DJI",
+    "isoNumeric": "262",
+    "slug": "djibouti",
+    "nameEn": "Djibouti",
+    "nameFa": "جیبوتی"
+  },
+  {
+    "iso2": "DK",
+    "iso3": "DNK",
+    "isoNumeric": "208",
+    "slug": "denmark",
+    "nameEn": "Denmark",
+    "nameFa": "دانمارک"
+  },
+  {
+    "iso2": "DM",
+    "iso3": "DMA",
+    "isoNumeric": "212",
+    "slug": "dominica",
+    "nameEn": "Dominica",
+    "nameFa": "دومینیکا"
+  },
+  {
+    "iso2": "DO",
+    "iso3": "DOM",
+    "isoNumeric": "214",
+    "slug": "dominican-republic",
+    "nameEn": "Dominican Republic",
+    "nameFa": "جمهوری دومینیکن"
+  },
+  {
+    "iso2": "DZ",
+    "iso3": "DZA",
+    "isoNumeric": "012",
+    "slug": "algeria",
+    "nameEn": "Algeria",
+    "nameFa": "الجزایر"
+  },
+  {
+    "iso2": "EC",
+    "iso3": "ECU",
+    "isoNumeric": "218",
+    "slug": "ecuador",
+    "nameEn": "Ecuador",
+    "nameFa": "اکوادور"
+  },
+  {
+    "iso2": "EE",
+    "iso3": "EST",
+    "isoNumeric": "233",
+    "slug": "estonia",
+    "nameEn": "Estonia",
+    "nameFa": "استونی"
+  },
+  {
+    "iso2": "EG",
+    "iso3": "EGY",
+    "isoNumeric": "818",
+    "slug": "egypt",
+    "nameEn": "Egypt",
+    "nameFa": "مصر"
+  },
+  {
+    "iso2": "ER",
+    "iso3": "ERI",
+    "isoNumeric": "232",
+    "slug": "eritrea",
+    "nameEn": "Eritrea",
+    "nameFa": "اریتره"
+  },
+  {
+    "iso2": "ES",
+    "iso3": "ESP",
+    "isoNumeric": "724",
+    "slug": "spain",
+    "nameEn": "Spain",
+    "nameFa": "اسپانیا"
+  },
+  {
+    "iso2": "ET",
+    "iso3": "ETH",
+    "isoNumeric": "231",
+    "slug": "ethiopia",
+    "nameEn": "Ethiopia",
+    "nameFa": "اتیوپی"
+  },
+  {
+    "iso2": "FI",
+    "iso3": "FIN",
+    "isoNumeric": "246",
+    "slug": "finland",
+    "nameEn": "Finland",
+    "nameFa": "فنلاند"
+  },
+  {
+    "iso2": "FJ",
+    "iso3": "FJI",
+    "isoNumeric": "242",
+    "slug": "fiji",
+    "nameEn": "Fiji",
+    "nameFa": "فیجی"
+  },
+  {
+    "iso2": "FM",
+    "iso3": "FSM",
+    "isoNumeric": "583",
+    "slug": "micronesia",
+    "nameEn": "Micronesia",
+    "nameFa": "میکرونزی"
+  },
+  {
+    "iso2": "FR",
+    "iso3": "FRA",
+    "isoNumeric": "250",
+    "slug": "france",
+    "nameEn": "France",
+    "nameFa": "فرانسه"
+  },
+  {
+    "iso2": "GA",
+    "iso3": "GAB",
+    "isoNumeric": "266",
+    "slug": "gabon",
+    "nameEn": "Gabon",
+    "nameFa": "گابن"
+  },
+  {
+    "iso2": "GB",
+    "iso3": "GBR",
+    "isoNumeric": "826",
+    "slug": "united-kingdom",
+    "nameEn": "United Kingdom",
+    "nameFa": "بریتانیا"
+  },
+  {
+    "iso2": "GD",
+    "iso3": "GRD",
+    "isoNumeric": "308",
+    "slug": "grenada",
+    "nameEn": "Grenada",
+    "nameFa": "گرنادا"
+  },
+  {
+    "iso2": "GE",
+    "iso3": "GEO",
+    "isoNumeric": "268",
+    "slug": "georgia",
+    "nameEn": "Georgia",
+    "nameFa": "گرجستان"
+  },
+  {
+    "iso2": "GH",
+    "iso3": "GHA",
+    "isoNumeric": "288",
+    "slug": "ghana",
+    "nameEn": "Ghana",
+    "nameFa": "غنا"
+  },
+  {
+    "iso2": "GM",
+    "iso3": "GMB",
+    "isoNumeric": "270",
+    "slug": "gambia",
+    "nameEn": "Gambia",
+    "nameFa": "گامبیا"
+  },
+  {
+    "iso2": "GN",
+    "iso3": "GIN",
+    "isoNumeric": "324",
+    "slug": "guinea",
+    "nameEn": "Guinea",
+    "nameFa": "گینه"
+  },
+  {
+    "iso2": "GQ",
+    "iso3": "GNQ",
+    "isoNumeric": "226",
+    "slug": "equatorial-guinea",
+    "nameEn": "Equatorial Guinea",
+    "nameFa": "گینهٔ استوایی"
+  },
+  {
+    "iso2": "GR",
+    "iso3": "GRC",
+    "isoNumeric": "300",
+    "slug": "greece",
+    "nameEn": "Greece",
+    "nameFa": "یونان"
+  },
+  {
+    "iso2": "GT",
+    "iso3": "GTM",
+    "isoNumeric": "320",
+    "slug": "guatemala",
+    "nameEn": "Guatemala",
+    "nameFa": "گواتمالا"
+  },
+  {
+    "iso2": "GW",
+    "iso3": "GNB",
+    "isoNumeric": "624",
+    "slug": "guinea-bissau",
+    "nameEn": "Guinea-Bissau",
+    "nameFa": "گینهٔ بیسائو"
+  },
+  {
+    "iso2": "GY",
+    "iso3": "GUY",
+    "isoNumeric": "328",
+    "slug": "guyana",
+    "nameEn": "Guyana",
+    "nameFa": "گویان"
+  },
+  {
+    "iso2": "HK",
+    "iso3": "HKG",
+    "isoNumeric": "344",
+    "slug": "hong-kong",
+    "nameEn": "Hong Kong",
+    "nameFa": "هنگ‌کنگ"
+  },
+  {
+    "iso2": "HN",
+    "iso3": "HND",
+    "isoNumeric": "340",
+    "slug": "honduras",
+    "nameEn": "Honduras",
+    "nameFa": "هندوراس"
+  },
+  {
+    "iso2": "HR",
+    "iso3": "HRV",
+    "isoNumeric": "191",
+    "slug": "croatia",
+    "nameEn": "Croatia",
+    "nameFa": "کرواسی"
+  },
+  {
+    "iso2": "HT",
+    "iso3": "HTI",
+    "isoNumeric": "332",
+    "slug": "haiti",
+    "nameEn": "Haiti",
+    "nameFa": "هائیتی"
+  },
+  {
+    "iso2": "HU",
+    "iso3": "HUN",
+    "isoNumeric": "348",
+    "slug": "hungary",
+    "nameEn": "Hungary",
+    "nameFa": "مجارستان"
+  },
+  {
+    "iso2": "ID",
+    "iso3": "IDN",
+    "isoNumeric": "360",
+    "slug": "indonesia",
+    "nameEn": "Indonesia",
+    "nameFa": "اندونزی"
+  },
+  {
+    "iso2": "IE",
+    "iso3": "IRL",
+    "isoNumeric": "372",
+    "slug": "ireland",
+    "nameEn": "Ireland",
+    "nameFa": "ایرلند"
+  },
+  {
+    "iso2": "IL",
+    "iso3": "ISR",
+    "isoNumeric": "376",
+    "slug": "israel",
+    "nameEn": "Israel",
+    "nameFa": "اسرائیل"
+  },
+  {
+    "iso2": "IN",
+    "iso3": "IND",
+    "isoNumeric": "356",
+    "slug": "india",
+    "nameEn": "India",
+    "nameFa": "هند"
+  },
+  {
+    "iso2": "IQ",
+    "iso3": "IRQ",
+    "isoNumeric": "368",
+    "slug": "iraq",
+    "nameEn": "Iraq",
+    "nameFa": "عراق"
+  },
+  {
+    "iso2": "IS",
+    "iso3": "ISL",
+    "isoNumeric": "352",
+    "slug": "iceland",
+    "nameEn": "Iceland",
+    "nameFa": "ایسلند"
+  },
+  {
+    "iso2": "IT",
+    "iso3": "ITA",
+    "isoNumeric": "380",
+    "slug": "italy",
+    "nameEn": "Italy",
+    "nameFa": "ایتالیا"
+  },
+  {
+    "iso2": "JM",
+    "iso3": "JAM",
+    "isoNumeric": "388",
+    "slug": "jamaica",
+    "nameEn": "Jamaica",
+    "nameFa": "جامائیکا"
+  },
+  {
+    "iso2": "JO",
+    "iso3": "JOR",
+    "isoNumeric": "400",
+    "slug": "jordan",
+    "nameEn": "Jordan",
+    "nameFa": "اردن"
+  },
+  {
+    "iso2": "JP",
+    "iso3": "JPN",
+    "isoNumeric": "392",
+    "slug": "japan",
+    "nameEn": "Japan",
+    "nameFa": "ژاپن"
+  },
+  {
+    "iso2": "KE",
+    "iso3": "KEN",
+    "isoNumeric": "404",
+    "slug": "kenya",
+    "nameEn": "Kenya",
+    "nameFa": "کنیا"
+  },
+  {
+    "iso2": "KG",
+    "iso3": "KGZ",
+    "isoNumeric": "417",
+    "slug": "kyrgyzstan",
+    "nameEn": "Kyrgyzstan",
+    "nameFa": "قرقیزستان"
+  },
+  {
+    "iso2": "KH",
+    "iso3": "KHM",
+    "isoNumeric": "116",
+    "slug": "cambodia",
+    "nameEn": "Cambodia",
+    "nameFa": "کامبوج"
+  },
+  {
+    "iso2": "KI",
+    "iso3": "KIR",
+    "isoNumeric": "296",
+    "slug": "kiribati",
+    "nameEn": "Kiribati",
+    "nameFa": "کیریباتی"
+  },
+  {
+    "iso2": "KM",
+    "iso3": "COM",
+    "isoNumeric": "174",
+    "slug": "comoros",
+    "nameEn": "Comoros",
+    "nameFa": "کومورو"
+  },
+  {
+    "iso2": "KN",
+    "iso3": "KNA",
+    "isoNumeric": "659",
+    "slug": "saint-kitts-and-nevis",
+    "nameEn": "Saint Kitts and Nevis",
+    "nameFa": "سنت کیتس و نویس"
+  },
+  {
+    "iso2": "KP",
+    "iso3": "PRK",
+    "isoNumeric": "408",
+    "slug": "north-korea",
+    "nameEn": "North Korea",
+    "nameFa": "کرهٔ شمالی"
+  },
+  {
+    "iso2": "KR",
+    "iso3": "KOR",
+    "isoNumeric": "410",
+    "slug": "south-korea",
+    "nameEn": "South Korea",
+    "nameFa": "کرهٔ جنوبی"
+  },
+  {
+    "iso2": "KW",
+    "iso3": "KWT",
+    "isoNumeric": "414",
+    "slug": "kuwait",
+    "nameEn": "Kuwait",
+    "nameFa": "کویت"
+  },
+  {
+    "iso2": "KZ",
+    "iso3": "KAZ",
+    "isoNumeric": "398",
+    "slug": "kazakhstan",
+    "nameEn": "Kazakhstan",
+    "nameFa": "قزاقستان"
+  },
+  {
+    "iso2": "LA",
+    "iso3": "LAO",
+    "isoNumeric": "418",
+    "slug": "laos",
+    "nameEn": "Laos",
+    "nameFa": "لائوس"
+  },
+  {
+    "iso2": "LB",
+    "iso3": "LBN",
+    "isoNumeric": "422",
+    "slug": "lebanon",
+    "nameEn": "Lebanon",
+    "nameFa": "لبنان"
+  },
+  {
+    "iso2": "LC",
+    "iso3": "LCA",
+    "isoNumeric": "662",
+    "slug": "saint-lucia",
+    "nameEn": "Saint Lucia",
+    "nameFa": "سنت لوسیا"
+  },
+  {
+    "iso2": "LI",
+    "iso3": "LIE",
+    "isoNumeric": "438",
+    "slug": "liechtenstein",
+    "nameEn": "Liechtenstein",
+    "nameFa": "لیختن‌اشتاین"
+  },
+  {
+    "iso2": "LK",
+    "iso3": "LKA",
+    "isoNumeric": "144",
+    "slug": "sri-lanka",
+    "nameEn": "Sri Lanka",
+    "nameFa": "سری‌لانکا"
+  },
+  {
+    "iso2": "LR",
+    "iso3": "LBR",
+    "isoNumeric": "430",
+    "slug": "liberia",
+    "nameEn": "Liberia",
+    "nameFa": "لیبریا"
+  },
+  {
+    "iso2": "LS",
+    "iso3": "LSO",
+    "isoNumeric": "426",
+    "slug": "lesotho",
+    "nameEn": "Lesotho",
+    "nameFa": "لسوتو"
+  },
+  {
+    "iso2": "LT",
+    "iso3": "LTU",
+    "isoNumeric": "440",
+    "slug": "lithuania",
+    "nameEn": "Lithuania",
+    "nameFa": "لیتوانی"
+  },
+  {
+    "iso2": "LU",
+    "iso3": "LUX",
+    "isoNumeric": "442",
+    "slug": "luxembourg",
+    "nameEn": "Luxembourg",
+    "nameFa": "لوکزامبورگ"
+  },
+  {
+    "iso2": "LV",
+    "iso3": "LVA",
+    "isoNumeric": "428",
+    "slug": "latvia",
+    "nameEn": "Latvia",
+    "nameFa": "لتونی"
+  },
+  {
+    "iso2": "LY",
+    "iso3": "LBY",
+    "isoNumeric": "434",
+    "slug": "libya",
+    "nameEn": "Libya",
+    "nameFa": "لیبی"
+  },
+  {
+    "iso2": "MA",
+    "iso3": "MAR",
+    "isoNumeric": "504",
+    "slug": "morocco",
+    "nameEn": "Morocco",
+    "nameFa": "مراکش"
+  },
+  {
+    "iso2": "MC",
+    "iso3": "MCO",
+    "isoNumeric": "492",
+    "slug": "monaco",
+    "nameEn": "Monaco",
+    "nameFa": "موناکو"
+  },
+  {
+    "iso2": "MD",
+    "iso3": "MDA",
+    "isoNumeric": "498",
+    "slug": "moldova",
+    "nameEn": "Moldova",
+    "nameFa": "مولداوی"
+  },
+  {
+    "iso2": "ME",
+    "iso3": "MNE",
+    "isoNumeric": "499",
+    "slug": "montenegro",
+    "nameEn": "Montenegro",
+    "nameFa": "مونته‌نگرو"
+  },
+  {
+    "iso2": "MG",
+    "iso3": "MDG",
+    "isoNumeric": "450",
+    "slug": "madagascar",
+    "nameEn": "Madagascar",
+    "nameFa": "ماداگاسکار"
+  },
+  {
+    "iso2": "MH",
+    "iso3": "MHL",
+    "isoNumeric": "584",
+    "slug": "marshall-islands",
+    "nameEn": "Marshall Islands",
+    "nameFa": "جزایر مارشال"
+  },
+  {
+    "iso2": "MK",
+    "iso3": "MKD",
+    "isoNumeric": "807",
+    "slug": "north-macedonia",
+    "nameEn": "North Macedonia",
+    "nameFa": "مقدونیه شمالی"
+  },
+  {
+    "iso2": "ML",
+    "iso3": "MLI",
+    "isoNumeric": "466",
+    "slug": "mali",
+    "nameEn": "Mali",
+    "nameFa": "مالی"
+  },
+  {
+    "iso2": "MM",
+    "iso3": "MMR",
+    "isoNumeric": "104",
+    "slug": "myanmar",
+    "nameEn": "Myanmar",
+    "nameFa": "میانمار"
+  },
+  {
+    "iso2": "MN",
+    "iso3": "MNG",
+    "isoNumeric": "496",
+    "slug": "mongolia",
+    "nameEn": "Mongolia",
+    "nameFa": "مغولستان"
+  },
+  {
+    "iso2": "MO",
+    "iso3": "MAC",
+    "isoNumeric": "446",
+    "slug": "macao",
+    "nameEn": "Macao",
+    "nameFa": "ماکائو"
+  },
+  {
+    "iso2": "MR",
+    "iso3": "MRT",
+    "isoNumeric": "478",
+    "slug": "mauritania",
+    "nameEn": "Mauritania",
+    "nameFa": "موریتانی"
+  },
+  {
+    "iso2": "MT",
+    "iso3": "MLT",
+    "isoNumeric": "470",
+    "slug": "malta",
+    "nameEn": "Malta",
+    "nameFa": "مالت"
+  },
+  {
+    "iso2": "MU",
+    "iso3": "MUS",
+    "isoNumeric": "480",
+    "slug": "mauritius",
+    "nameEn": "Mauritius",
+    "nameFa": "موریس"
+  },
+  {
+    "iso2": "MV",
+    "iso3": "MDV",
+    "isoNumeric": "462",
+    "slug": "maldives",
+    "nameEn": "Maldives",
+    "nameFa": "مالدیو"
+  },
+  {
+    "iso2": "MW",
+    "iso3": "MWI",
+    "isoNumeric": "454",
+    "slug": "malawi",
+    "nameEn": "Malawi",
+    "nameFa": "مالاوی"
+  },
+  {
+    "iso2": "MX",
+    "iso3": "MEX",
+    "isoNumeric": "484",
+    "slug": "mexico",
+    "nameEn": "Mexico",
+    "nameFa": "مکزیک"
+  },
+  {
+    "iso2": "MY",
+    "iso3": "MYS",
+    "isoNumeric": "458",
+    "slug": "malaysia",
+    "nameEn": "Malaysia",
+    "nameFa": "مالزی"
+  },
+  {
+    "iso2": "MZ",
+    "iso3": "MOZ",
+    "isoNumeric": "508",
+    "slug": "mozambique",
+    "nameEn": "Mozambique",
+    "nameFa": "موزامبیک"
+  },
+  {
+    "iso2": "NA",
+    "iso3": "NAM",
+    "isoNumeric": "516",
+    "slug": "namibia",
+    "nameEn": "Namibia",
+    "nameFa": "نامیبیا"
+  },
+  {
+    "iso2": "NE",
+    "iso3": "NER",
+    "isoNumeric": "562",
+    "slug": "niger",
+    "nameEn": "Niger",
+    "nameFa": "نیجر"
+  },
+  {
+    "iso2": "NG",
+    "iso3": "NGA",
+    "isoNumeric": "566",
+    "slug": "nigeria",
+    "nameEn": "Nigeria",
+    "nameFa": "نیجریه"
+  },
+  {
+    "iso2": "NI",
+    "iso3": "NIC",
+    "isoNumeric": "558",
+    "slug": "nicaragua",
+    "nameEn": "Nicaragua",
+    "nameFa": "نیکاراگوئه"
+  },
+  {
+    "iso2": "NL",
+    "iso3": "NLD",
+    "isoNumeric": "528",
+    "slug": "netherlands",
+    "nameEn": "Netherlands",
+    "nameFa": "هلند"
+  },
+  {
+    "iso2": "NO",
+    "iso3": "NOR",
+    "isoNumeric": "578",
+    "slug": "norway",
+    "nameEn": "Norway",
+    "nameFa": "نروژ"
+  },
+  {
+    "iso2": "NP",
+    "iso3": "NPL",
+    "isoNumeric": "524",
+    "slug": "nepal",
+    "nameEn": "Nepal",
+    "nameFa": "نپال"
+  },
+  {
+    "iso2": "NR",
+    "iso3": "NRU",
+    "isoNumeric": "520",
+    "slug": "nauru",
+    "nameEn": "Nauru",
+    "nameFa": "نائورو"
+  },
+  {
+    "iso2": "NZ",
+    "iso3": "NZL",
+    "isoNumeric": "554",
+    "slug": "new-zealand",
+    "nameEn": "New Zealand",
+    "nameFa": "نیوزیلند"
+  },
+  {
+    "iso2": "OM",
+    "iso3": "OMN",
+    "isoNumeric": "512",
+    "slug": "oman",
+    "nameEn": "Oman",
+    "nameFa": "عمان"
+  },
+  {
+    "iso2": "PA",
+    "iso3": "PAN",
+    "isoNumeric": "591",
+    "slug": "panama",
+    "nameEn": "Panama",
+    "nameFa": "پاناما"
+  },
+  {
+    "iso2": "PE",
+    "iso3": "PER",
+    "isoNumeric": "604",
+    "slug": "peru",
+    "nameEn": "Peru",
+    "nameFa": "پرو"
+  },
+  {
+    "iso2": "PG",
+    "iso3": "PNG",
+    "isoNumeric": "598",
+    "slug": "papua-new-guinea",
+    "nameEn": "Papua New Guinea",
+    "nameFa": "پاپوا گینهٔ نو"
+  },
+  {
+    "iso2": "PH",
+    "iso3": "PHL",
+    "isoNumeric": "608",
+    "slug": "philippines",
+    "nameEn": "Philippines",
+    "nameFa": "فیلیپین"
+  },
+  {
+    "iso2": "PK",
+    "iso3": "PAK",
+    "isoNumeric": "586",
+    "slug": "pakistan",
+    "nameEn": "Pakistan",
+    "nameFa": "پاکستان"
+  },
+  {
+    "iso2": "PL",
+    "iso3": "POL",
+    "isoNumeric": "616",
+    "slug": "poland",
+    "nameEn": "Poland",
+    "nameFa": "لهستان"
+  },
+  {
+    "iso2": "PS",
+    "iso3": "PSE",
+    "isoNumeric": "275",
+    "slug": "palestine",
+    "nameEn": "Palestine",
+    "nameFa": "فلسطین"
+  },
+  {
+    "iso2": "PT",
+    "iso3": "PRT",
+    "isoNumeric": "620",
+    "slug": "portugal",
+    "nameEn": "Portugal",
+    "nameFa": "پرتغال"
+  },
+  {
+    "iso2": "PW",
+    "iso3": "PLW",
+    "isoNumeric": "585",
+    "slug": "palau",
+    "nameEn": "Palau",
+    "nameFa": "پالائو"
+  },
+  {
+    "iso2": "PY",
+    "iso3": "PRY",
+    "isoNumeric": "600",
+    "slug": "paraguay",
+    "nameEn": "Paraguay",
+    "nameFa": "پاراگوئه"
+  },
+  {
+    "iso2": "QA",
+    "iso3": "QAT",
+    "isoNumeric": "634",
+    "slug": "qatar",
+    "nameEn": "Qatar",
+    "nameFa": "قطر"
+  },
+  {
+    "iso2": "RO",
+    "iso3": "ROU",
+    "isoNumeric": "642",
+    "slug": "romania",
+    "nameEn": "Romania",
+    "nameFa": "رومانی"
+  },
+  {
+    "iso2": "RS",
+    "iso3": "SRB",
+    "isoNumeric": "688",
+    "slug": "serbia",
+    "nameEn": "Serbia",
+    "nameFa": "صربستان"
+  },
+  {
+    "iso2": "RU",
+    "iso3": "RUS",
+    "isoNumeric": "643",
+    "slug": "russia",
+    "nameEn": "Russia",
+    "nameFa": "روسیه"
+  },
+  {
+    "iso2": "RW",
+    "iso3": "RWA",
+    "isoNumeric": "646",
+    "slug": "rwanda",
+    "nameEn": "Rwanda",
+    "nameFa": "رواندا"
+  },
+  {
+    "iso2": "SA",
+    "iso3": "SAU",
+    "isoNumeric": "682",
+    "slug": "saudi-arabia",
+    "nameEn": "Saudi Arabia",
+    "nameFa": "عربستان سعودی"
+  },
+  {
+    "iso2": "SB",
+    "iso3": "SLB",
+    "isoNumeric": "090",
+    "slug": "solomon-islands",
+    "nameEn": "Solomon Islands",
+    "nameFa": "جزایر سلیمان"
+  },
+  {
+    "iso2": "SC",
+    "iso3": "SYC",
+    "isoNumeric": "690",
+    "slug": "seychelles",
+    "nameEn": "Seychelles",
+    "nameFa": "سیشل"
+  },
+  {
+    "iso2": "SD",
+    "iso3": "SDN",
+    "isoNumeric": "729",
+    "slug": "sudan",
+    "nameEn": "Sudan",
+    "nameFa": "سودان"
+  },
+  {
+    "iso2": "SE",
+    "iso3": "SWE",
+    "isoNumeric": "752",
+    "slug": "sweden",
+    "nameEn": "Sweden",
+    "nameFa": "سوئد"
+  },
+  {
+    "iso2": "SG",
+    "iso3": "SGP",
+    "isoNumeric": "702",
+    "slug": "singapore",
+    "nameEn": "Singapore",
+    "nameFa": "سنگاپور"
+  },
+  {
+    "iso2": "SI",
+    "iso3": "SVN",
+    "isoNumeric": "705",
+    "slug": "slovenia",
+    "nameEn": "Slovenia",
+    "nameFa": "اسلوونی"
+  },
+  {
+    "iso2": "SK",
+    "iso3": "SVK",
+    "isoNumeric": "703",
+    "slug": "slovakia",
+    "nameEn": "Slovakia",
+    "nameFa": "اسلواکی"
+  },
+  {
+    "iso2": "SL",
+    "iso3": "SLE",
+    "isoNumeric": "694",
+    "slug": "sierra-leone",
+    "nameEn": "Sierra Leone",
+    "nameFa": "سیرالئون"
+  },
+  {
+    "iso2": "SM",
+    "iso3": "SMR",
+    "isoNumeric": "674",
+    "slug": "san-marino",
+    "nameEn": "San Marino",
+    "nameFa": "سان‌مارینو"
+  },
+  {
+    "iso2": "SN",
+    "iso3": "SEN",
+    "isoNumeric": "686",
+    "slug": "senegal",
+    "nameEn": "Senegal",
+    "nameFa": "سنگال"
+  },
+  {
+    "iso2": "SO",
+    "iso3": "SOM",
+    "isoNumeric": "706",
+    "slug": "somalia",
+    "nameEn": "Somalia",
+    "nameFa": "سومالی"
+  },
+  {
+    "iso2": "SR",
+    "iso3": "SUR",
+    "isoNumeric": "740",
+    "slug": "suriname",
+    "nameEn": "Suriname",
+    "nameFa": "سورینام"
+  },
+  {
+    "iso2": "SS",
+    "iso3": "SSD",
+    "isoNumeric": "728",
+    "slug": "south-sudan",
+    "nameEn": "South Sudan",
+    "nameFa": "سودان جنوبی"
+  },
+  {
+    "iso2": "ST",
+    "iso3": "STP",
+    "isoNumeric": "678",
+    "slug": "sao-tome-and-principe",
+    "nameEn": "Sao Tome and Principe",
+    "nameFa": "سائوتومه و پرینسیپ"
+  },
+  {
+    "iso2": "SV",
+    "iso3": "SLV",
+    "isoNumeric": "222",
+    "slug": "el-salvador",
+    "nameEn": "El Salvador",
+    "nameFa": "السالوادور"
+  },
+  {
+    "iso2": "SY",
+    "iso3": "SYR",
+    "isoNumeric": "760",
+    "slug": "syria",
+    "nameEn": "Syria",
+    "nameFa": "سوریه"
+  },
+  {
+    "iso2": "SZ",
+    "iso3": "SWZ",
+    "isoNumeric": "748",
+    "slug": "eswatini",
+    "nameEn": "Eswatini",
+    "nameFa": "اسواتینی"
+  },
+  {
+    "iso2": "TD",
+    "iso3": "TCD",
+    "isoNumeric": "148",
+    "slug": "chad",
+    "nameEn": "Chad",
+    "nameFa": "چاد"
+  },
+  {
+    "iso2": "TG",
+    "iso3": "TGO",
+    "isoNumeric": "768",
+    "slug": "togo",
+    "nameEn": "Togo",
+    "nameFa": "توگو"
+  },
+  {
+    "iso2": "TH",
+    "iso3": "THA",
+    "isoNumeric": "764",
+    "slug": "thailand",
+    "nameEn": "Thailand",
+    "nameFa": "تایلند"
+  },
+  {
+    "iso2": "TJ",
+    "iso3": "TJK",
+    "isoNumeric": "762",
+    "slug": "tajikistan",
+    "nameEn": "Tajikistan",
+    "nameFa": "تاجیکستان"
+  },
+  {
+    "iso2": "TL",
+    "iso3": "TLS",
+    "isoNumeric": "626",
+    "slug": "timor-leste",
+    "nameEn": "Timor-Leste",
+    "nameFa": "تیمور شرقی"
+  },
+  {
+    "iso2": "TM",
+    "iso3": "TKM",
+    "isoNumeric": "795",
+    "slug": "turkmenistan",
+    "nameEn": "Turkmenistan",
+    "nameFa": "ترکمنستان"
+  },
+  {
+    "iso2": "TN",
+    "iso3": "TUN",
+    "isoNumeric": "788",
+    "slug": "tunisia",
+    "nameEn": "Tunisia",
+    "nameFa": "تونس"
+  },
+  {
+    "iso2": "TO",
+    "iso3": "TON",
+    "isoNumeric": "776",
+    "slug": "tonga",
+    "nameEn": "Tonga",
+    "nameFa": "تونگا"
+  },
+  {
+    "iso2": "TR",
+    "iso3": "TUR",
+    "isoNumeric": "792",
+    "slug": "turkey",
+    "nameEn": "Türkiye",
+    "nameFa": "ترکیه"
+  },
+  {
+    "iso2": "TT",
+    "iso3": "TTO",
+    "isoNumeric": "780",
+    "slug": "trinidad-and-tobago",
+    "nameEn": "Trinidad and Tobago",
+    "nameFa": "ترینیداد و توباگو"
+  },
+  {
+    "iso2": "TV",
+    "iso3": "TUV",
+    "isoNumeric": "798",
+    "slug": "tuvalu",
+    "nameEn": "Tuvalu",
+    "nameFa": "تووالو"
+  },
+  {
+    "iso2": "TW",
+    "iso3": "TWN",
+    "isoNumeric": "158",
+    "slug": "taiwan",
+    "nameEn": "Taiwan",
+    "nameFa": "تایوان"
+  },
+  {
+    "iso2": "TZ",
+    "iso3": "TZA",
+    "isoNumeric": "834",
+    "slug": "tanzania",
+    "nameEn": "Tanzania",
+    "nameFa": "تانزانیا"
+  },
+  {
+    "iso2": "UA",
+    "iso3": "UKR",
+    "isoNumeric": "804",
+    "slug": "ukraine",
+    "nameEn": "Ukraine",
+    "nameFa": "اوکراین"
+  },
+  {
+    "iso2": "UG",
+    "iso3": "UGA",
+    "isoNumeric": "800",
+    "slug": "uganda",
+    "nameEn": "Uganda",
+    "nameFa": "اوگاندا"
+  },
+  {
+    "iso2": "US",
+    "iso3": "USA",
+    "isoNumeric": "840",
+    "slug": "united-states",
+    "nameEn": "United States",
+    "nameFa": "ایالات متحدهٔ آمریکا"
+  },
+  {
+    "iso2": "UY",
+    "iso3": "URY",
+    "isoNumeric": "858",
+    "slug": "uruguay",
+    "nameEn": "Uruguay",
+    "nameFa": "اروگوئه"
+  },
+  {
+    "iso2": "UZ",
+    "iso3": "UZB",
+    "isoNumeric": "860",
+    "slug": "uzbekistan",
+    "nameEn": "Uzbekistan",
+    "nameFa": "ازبکستان"
+  },
+  {
+    "iso2": "VA",
+    "iso3": "VAT",
+    "isoNumeric": "336",
+    "slug": "vatican-city",
+    "nameEn": "Vatican City",
+    "nameFa": "واتیکان"
+  },
+  {
+    "iso2": "VC",
+    "iso3": "VCT",
+    "isoNumeric": "670",
+    "slug": "saint-vincent-and-the-grenadines",
+    "nameEn": "Saint Vincent and the Grenadines",
+    "nameFa": "سنت وینسنت و گرنادین"
+  },
+  {
+    "iso2": "VE",
+    "iso3": "VEN",
+    "isoNumeric": "862",
+    "slug": "venezuela",
+    "nameEn": "Venezuela",
+    "nameFa": "ونزوئلا"
+  },
+  {
+    "iso2": "VN",
+    "iso3": "VNM",
+    "isoNumeric": "704",
+    "slug": "vietnam",
+    "nameEn": "Vietnam",
+    "nameFa": "ویتنام"
+  },
+  {
+    "iso2": "VU",
+    "iso3": "VUT",
+    "isoNumeric": "548",
+    "slug": "vanuatu",
+    "nameEn": "Vanuatu",
+    "nameFa": "وانواتو"
+  },
+  {
+    "iso2": "WS",
+    "iso3": "WSM",
+    "isoNumeric": "882",
+    "slug": "samoa",
+    "nameEn": "Samoa",
+    "nameFa": "ساموآ"
+  },
+  {
+    "iso2": "XK",
+    "iso3": "XKX",
+    "isoNumeric": null,
+    "slug": "kosovo",
+    "nameEn": "Kosovo",
+    "nameFa": "کوزوو"
+  },
+  {
+    "iso2": "YE",
+    "iso3": "YEM",
+    "isoNumeric": "887",
+    "slug": "yemen",
+    "nameEn": "Yemen",
+    "nameFa": "یمن"
+  },
+  {
+    "iso2": "ZA",
+    "iso3": "ZAF",
+    "isoNumeric": "710",
+    "slug": "south-africa",
+    "nameEn": "South Africa",
+    "nameFa": "آفریقای جنوبی"
+  },
+  {
+    "iso2": "ZM",
+    "iso3": "ZMB",
+    "isoNumeric": "894",
+    "slug": "zambia",
+    "nameEn": "Zambia",
+    "nameFa": "زامبیا"
+  },
+  {
+    "iso2": "ZW",
+    "iso3": "ZWE",
+    "isoNumeric": "716",
+    "slug": "zimbabwe",
+    "nameEn": "Zimbabwe",
+    "nameFa": "زیمبابوه"
+  }
+]

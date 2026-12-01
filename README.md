@@ -38,6 +38,17 @@ published:
 
 After changing `apps/api/src/db/schema.ts`, run `pnpm db:generate` and commit the new migration.
 
+### Web app
+
+The web app calls the API at `http://127.0.0.1:3001` in development. A production build calls its
+own origin unless `VITE_API_URL` is set at build time (see `apps/web/.env.example`).
+
+The selected country, view and filter are kept in the URL: `?country=GE&view=list&status=online`.
+
+The map (`world-atlas`) and flags (`country-flag-icons`) are self-hosted copies. After upgrading
+either package, run `pnpm --filter @iran-pass/web assets:build` and commit the result. It also
+updates the points that mark countries too small to have a shape on the map.
+
 ### Checks
 
 API tests need Postgres running. They create and drop their own `iranpass_test_*` databases and

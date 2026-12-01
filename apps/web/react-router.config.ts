@@ -5,5 +5,8 @@ export default {
   // Public pages are prerendered to static HTML. The server is still needed for the "/"
   // redirect, which reads the request's Cookie and Accept-Language headers.
   ssr: true,
+  // Send all routes with the page. By default the router asks the server about each new path
+  // first, so even selecting a country or switching language would wait for the network.
+  routeDiscovery: { mode: "initial" },
   prerender: LOCALES.map((locale) => `/${locale}`),
 } satisfies Config;

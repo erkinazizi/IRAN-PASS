@@ -1,22 +1,11 @@
 import { type Locale, LOCALES } from "@iran-pass/shared";
-import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 
 import { serializeLocaleCookie } from "~/i18n/locale-cookie";
 import { switchLocalePath } from "~/i18n/locale-path";
 import { useLocale } from "~/i18n/use-locale";
-
-const subscribeNever = () => () => {};
-
-/** False on the server and during hydration, true afterwards. */
-function useHydrated() {
-  return useSyncExternalStore(
-    subscribeNever,
-    () => true,
-    () => false,
-  );
-}
+import { useHydrated } from "~/lib/use-hydrated";
 
 function rememberLocale(locale: Locale) {
   document.cookie = serializeLocaleCookie(locale, window.location.protocol === "https:");
