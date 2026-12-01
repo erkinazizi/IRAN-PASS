@@ -1,0 +1,246 @@
+{
+  "snapshot": {
+    "periodJalali": "1405-09",
+    "periodGregorian": "2026-12",
+    "publishedAt": "2026-12-01T08:00:00.000Z"
+  },
+  "countries": [
+    {
+      "iso2": "GE",
+      "iso3": "GEO",
+      "isoNumeric": "268",
+      "slug": "georgia",
+      "nameFa": "گرجستان",
+      "nameEn": "Georgia",
+      "status": "VISA_FREE",
+      "maxStayDays": 45,
+      "notesFa": "یادداشت آزمایشی",
+      "notesEn": "Test note <b>&</b>",
+      "sourceUrl": "https://example.com/georgia",
+      "verifiedAt": "2026-11-30T08:00:00.000Z",
+      "history": [
+        {
+          "periodJalali": "1405-08",
+          "periodGregorian": "2026-11",
+          "publishedAt": "2026-11-01T08:00:00.000Z",
+          "status": "E_VISA",
+          "maxStayDays": null
+        },
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_FREE",
+          "maxStayDays": 45
+        }
+      ]
+    },
+    {
+      "iso2": "AM",
+      "iso3": "ARM",
+      "isoNumeric": "051",
+      "slug": "armenia",
+      "nameFa": "ارمنستان",
+      "nameEn": "Armenia",
+      "status": "VISA_FREE",
+      "maxStayDays": 90,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_FREE",
+          "maxStayDays": 90
+        }
+      ]
+    },
+    {
+      "iso2": "TR",
+      "iso3": "TUR",
+      "isoNumeric": "792",
+      "slug": "turkey",
+      "nameFa": "ترکیه",
+      "nameEn": "Türkiye",
+      "status": "VISA_FREE",
+      "maxStayDays": null,
+      "notesFa": "فقط فارسی",
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_FREE",
+          "maxStayDays": null
+        }
+      ]
+    },
+    {
+      "iso2": "OM",
+      "iso3": "OMN",
+      "isoNumeric": "512",
+      "slug": "oman",
+      "nameFa": "عمان",
+      "nameEn": "Oman",
+      "status": "VISA_ON_ARRIVAL",
+      "maxStayDays": 14,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_ON_ARRIVAL",
+          "maxStayDays": 14
+        }
+      ]
+    },
+    {
+      "iso2": "SG",
+      "iso3": "SGP",
+      "isoNumeric": "702",
+      "slug": "singapore",
+      "nameFa": "سنگاپور",
+      "nameEn": "Singapore",
+      "status": "E_VISA",
+      "maxStayDays": null,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "E_VISA",
+          "maxStayDays": null
+        }
+      ]
+    },
+    {
+      "iso2": "LK",
+      "iso3": "LKA",
+      "isoNumeric": "144",
+      "slug": "sri-lanka",
+      "nameFa": "سری‌لانکا",
+      "nameEn": "Sri Lanka",
+      "status": "ETA",
+      "maxStayDays": 30,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "ETA",
+          "maxStayDays": 30
+        }
+      ]
+    },
+    {
+      "iso2": "CI",
+      "iso3": "CIV",
+      "isoNumeric": "384",
+      "slug": "cote-divoire",
+      "nameFa": "ساحل عاج",
+      "nameEn": "Côte d'Ivoire",
+      "status": "VISA_REQUIRED",
+      "maxStayDays": null,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_REQUIRED",
+          "maxStayDays": null
+        }
+      ]
+    },
+    {
+      "iso2": "XK",
+      "iso3": "XKX",
+      "isoNumeric": null,
+      "slug": "kosovo",
+      "nameFa": "کوزوو",
+      "nameEn": "Kosovo",
+      "status": "VISA_REQUIRED",
+      "maxStayDays": null,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "VISA_REQUIRED",
+          "maxStayDays": null
+        }
+      ]
+    },
+    {
+      "iso2": "LY",
+      "iso3": "LBY",
+      "isoNumeric": "434",
+      "slug": "libya",
+      "nameFa": "لیبی",
+      "nameEn": "Libya",
+      "status": "NO_ADMISSION",
+      "maxStayDays": null,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "NO_ADMISSION",
+          "maxStayDays": null
+        }
+      ]
+    },
+    {
+      "iso2": "MT",
+      "iso3": "MLT",
+      "isoNumeric": "470",
+      "slug": "malta",
+      "nameFa": "مالت",
+      "nameEn": "Malta",
+      "status": "UNKNOWN",
+      "maxStayDays": null,
+      "notesFa": null,
+      "notesEn": null,
+      "sourceUrl": null,
+      "verifiedAt": null,
+      "history": [
+        {
+          "periodJalali": "1405-09",
+          "periodGregorian": "2026-12",
+          "publishedAt": "2026-12-01T08:00:00.000Z",
+          "status": "UNKNOWN",
+          "maxStayDays": null
+        }
+      ]
+    }
+  ]
+}

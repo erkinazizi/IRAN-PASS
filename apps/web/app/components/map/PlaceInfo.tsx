@@ -9,7 +9,7 @@ import { CategoryIcon } from "./CategorySymbol";
 const WITHOUT_FLAG = new Set(["EH"]);
 
 /** Decorative: always shown next to the place's name. */
-export function PlaceFlag({ place }: { place: Place }) {
+export function PlaceFlag({ place }: { place: Pick<Place, "iso2"> }) {
   if (!place.iso2 || WITHOUT_FLAG.has(place.iso2)) {
     return <span aria-hidden className="h-4 w-6 shrink-0 rounded-sm bg-raised" />;
   }
@@ -24,7 +24,7 @@ export function PlaceFlag({ place }: { place: Place }) {
 }
 
 /** Icon and exact status. A map shape that matches no place has no data. */
-export function PlaceStatus({ place }: { place: Place | null }) {
+export function PlaceStatus({ place }: { place: Pick<Place, "status"> | null }) {
   const { t } = useTranslation();
   const category = categoryOf(place);
 

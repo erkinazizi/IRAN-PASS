@@ -1,4 +1,4 @@
-import type { Locale } from "@iran-pass/shared";
+import type { Locale, SnapshotInfo } from "@iran-pass/shared";
 import { format as formatGregorian } from "date-fns";
 import { format as formatJalali } from "date-fns-jalali";
 
@@ -8,6 +8,10 @@ const NUMBER_FORMAT: Record<Locale, Intl.NumberFormat> = {
 };
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+function toPersianDigits(text: string): string {
+  return text.replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit);
+}
 
 const TEHRAN_DAY = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Tehran",
@@ -34,12 +38,15 @@ export function formatNumber(locale: Locale, value: number): string {
   return NUMBER_FORMAT[locale].format(value);
 }
 
+/** The snapshot's year: "۱۴۰۵" (fa, Jalali) or "2026" (en, Gregorian), without a separator. */
+export function formatSnapshotYear(locale: Locale, snapshot: SnapshotInfo): string {
+  if (locale === "en") return snapshot.periodGregorian.slice(0, 4);
+  return toPersianDigits(snapshot.periodJalali.slice(0, 4));
+}
+
 /** "۱۰ آذر ۱۴۰۵" (fa, Jalali) or "Dec 1, 2026" (en, Gregorian) */
 export function formatDate(locale: Locale, date: Date): string {
   const day = toTehranDay(date);
   if (locale === "en") return formatGregorian(day, "MMM d, yyyy");
-  return formatJalali(day, "d MMMM yyyy").replace(
-    /\d/g,
-    (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit,
-  );
+  return toPersianDigits(formatJalali(day, "d MMMM yyyy"));
 }

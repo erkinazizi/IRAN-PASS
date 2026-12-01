@@ -67,8 +67,40 @@ export const statsResponseSchema = z.object({
   counts: z.record(visaStatusSchema, z.int().nonnegative()),
 });
 
+/** One published snapshot in which a country's status or maximum stay was new. */
+export const visaHistoryItemSchema = snapshotInfoSchema.extend({
+  status: visaStatusSchema,
+  maxStayDays: z.int().positive().nullable(),
+});
+
+const visaNameSchema = z.string().min(1);
+const visaNotesSchema = z.string().min(1).nullable();
+
+/**
+ * Everything the website needs to prerender its pages, in both languages, in one response. Unlike
+ * the endpoints for visitors it has no `lang`, so each field says which language it is in.
+ */
+export const visaExportResponseSchema = z.object({
+  snapshot: snapshotInfoSchema,
+  countries: z.array(
+    visaCountrySchema.omit({ name: true, notes: true }).extend({
+      nameFa: visaNameSchema,
+      nameEn: visaNameSchema,
+      notesFa: visaNotesSchema,
+      notesEn: visaNotesSchema,
+      sourceUrl: z.url({ protocol: /^https?$/ }).nullable(),
+      verifiedAt: z.iso.datetime().nullable(),
+      /** Oldest first. Only published snapshots count, and only those that changed something. */
+      history: z.array(visaHistoryItemSchema),
+    }),
+  ),
+});
+
 export type SnapshotInfo = z.infer<typeof snapshotInfoSchema>;
 export type VisaCountry = z.infer<typeof visaCountrySchema>;
 export type VisaCurrentResponse = z.infer<typeof visaCurrentResponseSchema>;
 export type VisaCountryResponse = z.infer<typeof visaCountryResponseSchema>;
+export type VisaHistoryItem = z.infer<typeof visaHistoryItemSchema>;
+export type VisaExportResponse = z.infer<typeof visaExportResponseSchema>;
+export type VisaExportCountry = VisaExportResponse["countries"][number];
 export type StatsResponse = z.infer<typeof statsResponseSchema>;

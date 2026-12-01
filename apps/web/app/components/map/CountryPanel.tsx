@@ -3,6 +3,7 @@ import { useIsPresent } from "motion/react";
 import * as m from "motion/react-m";
 import { type RefObject, useEffect, useEffectEvent, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 import { inlineEndOffset } from "~/components/motion/direction";
 import { LottieIcon, type LottieIconName } from "~/components/motion/LottieIcon";
@@ -12,6 +13,7 @@ import { visaCountryUrl } from "~/lib/api";
 import { type Category, categoryOf } from "~/lib/categories";
 import { useMediaQuery } from "~/lib/device";
 import type { Place } from "~/lib/places";
+import { countryPath } from "~/lib/site-paths";
 import { loadResource, useResource } from "~/lib/resource";
 
 import { PlaceFlag, PlaceStatus } from "./PlaceInfo";
@@ -131,6 +133,18 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
         </dl>
       )}
       {place.iso2 && <SourceDetails iso2={place.iso2} />}
+      {place.slug && (
+        <p className="mt-4 text-sm">
+          <Link
+            to={countryPath(locale, place.slug)}
+            // Crawlers find these pages elsewhere, and most visitors only look at the panel.
+            prefetch="intent"
+            className="underline underline-offset-4"
+          >
+            {t("panel.fullDetails")}
+          </Link>
+        </p>
+      )}
     </m.section>
   );
 }

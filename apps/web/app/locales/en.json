@@ -68,7 +68,8 @@
     "sourceLink": "Open the official source",
     "verifiedAt": "Verified on",
     "loadingSource": "Loading source details…",
-    "sourceError": "The source details could not be loaded."
+    "sourceError": "The source details could not be loaded.",
+    "fullDetails": "All visa details"
   },
   "status": {
     "VISA_FREE": "Visa-free",
@@ -105,6 +106,62 @@
   },
   "stats": {
     "label": "Number of countries and territories by visa status"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumbs",
+    "home": "Home"
+  },
+  "countries": {
+    "metaTitle": "Visa requirements by country for Iranian passport holders ({{year}}) | IRAN-PASS",
+    "metaDescription": "Every country's visa status for Iranian passport holders, grouped from visa-free to visa required. Last updated: {{date}}.",
+    "title": "All countries",
+    "intro": "Choose a country to see its visa requirements for Iranian passport holders."
+  },
+  "country": {
+    "metaTitle": "{{name}} Visa for Iranian Passport Holders ({{year}})",
+    "title": "{{name}}: visa requirements for Iranian passport holders",
+    "summary": {
+      "VISA_FREE": "{{name}}: Iranian passport holders do not need a visa.",
+      "VISA_ON_ARRIVAL": "{{name}}: Iranian passport holders can get a visa on arrival.",
+      "E_VISA": "{{name}}: Iranian passport holders need an e-visa, which they apply for online before they travel.",
+      "ETA": "{{name}}: Iranian passport holders need an electronic travel authorization (ETA), which they apply for online before they travel.",
+      "VISA_REQUIRED": "{{name}}: Iranian passport holders need to get a visa before they travel.",
+      "NO_ADMISSION": "{{name}}: Iranian passport holders are not allowed to enter.",
+      "UNKNOWN": "{{name}}: there is no data on visa requirements for Iranian passport holders."
+    },
+    "maxStaySentence": "Maximum stay: {{days}}.",
+    "dataDate": "Data last updated: {{date}}.",
+    "unverified": "This information has not been checked against an official source yet. Confirm it with the embassy before you plan or book a trip.",
+    "unverifiedShort": "Not yet checked against an official source.",
+    "verified": "Checked against an official source on {{date}}.",
+    "viewOnMap": "View on the map",
+    "documents": {
+      "title": "Documents travelers are often asked for",
+      "note": "These are general examples, not an official list for this country. Check the exact requirements with its embassy.",
+      "passport": "A valid passport, often with at least six months left before it expires",
+      "photo": "A recent passport photo",
+      "form": "A completed application form",
+      "ticket": "A return or onward ticket",
+      "accommodation": "Proof of where you will stay",
+      "funds": "Proof that you can pay for your trip",
+      "insurance": "Travel insurance",
+      "ties": "Proof of work, study or other ties to the country where you live"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "visaQuestion": "{{name}}: do Iranian passport holders need a visa?",
+      "stayQuestion": "{{name}}: how long can Iranian passport holders stay?",
+      "stayAnswer": "The maximum stay in our data is {{days}}. Border officers may allow a shorter stay, so confirm it before you travel.",
+      "checkQuestion": "{{name}}: where can I confirm the visa requirements?",
+      "checkAnswer": "Ask the country's embassy or foreign ministry before you plan or book a trip. Requirements can change at any time."
+    },
+    "history": {
+      "title": "Changes in visa status",
+      "caption": "Changes in our published data, newest first",
+      "date": "Published"
+    },
+    "similar": "Nearest countries with a similar visa status",
+    "withPassport": "With an Iranian passport"
   },
   "error": {
     "notFoundTitle": "Page not found",

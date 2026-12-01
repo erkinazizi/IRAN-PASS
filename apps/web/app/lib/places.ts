@@ -38,6 +38,8 @@ export interface Place {
    */
   iso2: string | null;
   isoNumeric: string | null;
+  /** Null if the place has no page of its own. */
+  slug: string | null;
   /** In the page's language. */
   name: string;
   /** Null only for the home country, which has no visa status. */
@@ -66,7 +68,8 @@ export function buildPlaces(
   const { t } = getI18n(locale);
   const otherNames = new Map(otherLanguage.map(({ iso2, name }) => [iso2, name]));
   const listed = new Set(countries.map(({ iso2 }) => iso2));
-  const noData = { status: VisaStatus.UNKNOWN, maxStayDays: null, notes: null };
+  const noPage = { slug: null };
+  const noData = { ...noPage, status: VisaStatus.UNKNOWN, maxStayDays: null, notes: null };
 
   const places: Place[] = [
     ...countries
@@ -75,6 +78,7 @@ export function buildPlaces(
         id: country.iso2,
         iso2: country.iso2,
         isoNumeric: country.isoNumeric,
+        slug: country.slug,
         name: country.name,
         status: country.status,
         maxStayDays: country.maxStayDays,
@@ -103,6 +107,7 @@ export function buildPlaces(
       searchKeys: searchKeys(...LOCALES.map((lang) => getI18n(lang).t(`territories.${id}`))),
     })),
     {
+      ...noPage,
       id: HOME_COUNTRY_ISO2,
       iso2: null,
       isoNumeric: HOME_ISO_NUMERIC,

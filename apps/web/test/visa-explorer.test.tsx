@@ -214,6 +214,9 @@ describe("country panel", () => {
     expect(panel.textContent).toContain("Nov 30, 2026");
     expect(panel.querySelector("img")?.getAttribute("src")).toBe("/flags/GE.svg");
     expect(document.activeElement).toBe(within(panel).getByRole("heading", { name: "Georgia" }));
+    expect(within(panel).getByRole("link", { name: "All visa details" }).getAttribute("href")).toBe(
+      "/en/country/georgia/",
+    );
 
     await userEvent.keyboard("{Escape}");
     await waitForElementToBeRemoved(panel);
@@ -225,7 +228,7 @@ describe("country panel", () => {
     open("/en?view=list&country=SG");
     const panel = await screen.findByRole("dialog", { name: "Singapore" });
     await waitFor(() => expect(within(panel).queryByRole("status")).toBeNull());
-    expect(within(panel).queryByRole("link")).toBeNull();
+    expect(within(panel).queryByRole("link", { name: "Open the official source" })).toBeNull();
     expect(panel.textContent).not.toMatch(/Verified|Notes|Maximum stay/);
   });
 
@@ -257,7 +260,9 @@ describe("country panel", () => {
 
     failing = false;
     await userEvent.click(within(panel).getByRole("button", { name: "Try again" }));
-    expect(await within(panel).findByRole("link")).toBeTruthy();
+    expect(
+      await within(panel).findByRole("link", { name: "Open the official source" }),
+    ).toBeTruthy();
   });
 });
 
@@ -324,7 +329,7 @@ it("keeps the selected country, view and filter when the language changes", asyn
   await userEvent.click(english);
 
   const panel = await screen.findByRole("dialog", { name: "Georgia" });
-  await within(panel).findByRole("link");
+  await within(panel).findByRole("link", { name: "Open the official source" });
   const { pathname, search } = router.state.location;
   expect(pathname + search).toBe("/en?view=list&status=online&country=GE");
   expect(document.querySelector("main")?.textContent).not.toMatch(PERSIAN);

@@ -3,7 +3,12 @@ import { langQuerySchema, visaCountryParamsSchema } from "@iran-pass/shared";
 import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { z } from "zod";
 
-import { getCurrentVisas, getStats, getVisaCountry } from "../../services/visa-queries";
+import {
+  getCurrentVisas,
+  getStats,
+  getVisaCountry,
+  getVisaExport,
+} from "../../services/visa-queries";
 
 const CACHE_CONTROL = "public, max-age=3600";
 
@@ -14,8 +19,13 @@ function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
 }
 
 /** Only found data may be cached: a 404 can turn into data as soon as an admin publishes. */
-function sendCached(reply: FastifyReply, data: object | null, notFoundMessage: string) {
-  if (data) return reply.header("cache-control", CACHE_CONTROL).send(data);
+function sendCached(
+  reply: FastifyReply,
+  data: object | null,
+  notFoundMessage: string,
+  cacheControl = CACHE_CONTROL,
+) {
+  if (data) return reply.header("cache-control", cacheControl).send(data);
   return reply
     .code(404)
     .header("cache-control", "no-store")
@@ -31,6 +41,12 @@ export const visaRoutes: FastifyPluginAsync = async (app) => {
     const { lang } = parse(langQuerySchema, request.query);
     return sendCached(reply, await getCurrentVisas(app.db, lang), NOTHING_PUBLISHED);
   });
+
+  // Used by website builds, which would otherwise need a request per country and language.
+  // A build starts right after publishing, so it must never get an older cached copy.
+  app.get("/visa/export", async (_request, reply) =>
+    sendCached(reply, await getVisaExport(app.db), NOTHING_PUBLISHED, "no-cache"),
+  );
 
   app.get("/visa/:iso2", async (request, reply) => {
     const { lang } = parse(langQuerySchema, request.query);

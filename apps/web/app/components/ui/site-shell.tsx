@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { useLocale } from "~/i18n/use-locale";
 
+import { countriesPath } from "~/lib/site-paths";
 import { PageTransition } from "~/components/motion/PageTransition";
 
 import { LanguageSwitcher } from "./language-switcher";
@@ -29,7 +30,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <PageTransition>{children}</PageTransition>
       </main>
       <footer className="border-t border-line/40 py-6 text-sm text-muted">
-        {t("site.disclaimer")}
+        <p>{t("site.disclaimer")}</p>
+        <p className="mt-3">
+          <Link to={countriesPath(locale)} className="underline underline-offset-4">
+            {t("countries.title")}
+          </Link>
+        </p>
       </footer>
     </div>
   );

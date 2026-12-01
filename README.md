@@ -33,6 +33,8 @@ The public endpoints take `?lang=fa|en` (default `fa`) and return 404 until a sn
 published:
 
 - `GET /api/visa/current`: every country in the latest published snapshot
+- `GET /api/visa/export`: the whole published snapshot in both languages, for website builds
+  (no `lang`)
 - `GET /api/visa/:iso2`: one country (`UNKNOWN` if the snapshot does not cover it)
 - `GET /api/stats`: the number of countries with each status
 
@@ -43,11 +45,24 @@ After changing `apps/api/src/db/schema.ts`, run `pnpm db:generate` and commit th
 The web app calls the API at `http://127.0.0.1:3001` in development. A production build calls its
 own origin unless `VITE_API_URL` is set at build time (see `apps/web/.env.example`).
 
+`pnpm build` prerenders the home page, the country list and a page for every published country, in
+both languages. It also creates the sitemap, `robots.txt` and share images, and then checks every
+page without JavaScript. It needs the published visa data, so start the API first, or set
+`SITE_DATA_SOURCE`. Without data the build fails, because it would remove every country page.
+Rebuild after publishing new data. For production, set `VITE_SITE_URL`: until you do, `robots.txt`
+keeps search engines out.
+
+To build with made-up data and no API (never deploy this):
+
+```bash
+SITE_DATA_SOURCE=test/fixtures/site-data.json pnpm --filter @iran-pass/web build
+```
+
 The selected country, view and filter are kept in the URL: `?country=GE&view=list&status=online`.
 
 The map (`world-atlas`) and flags (`country-flag-icons`) are self-hosted copies. After upgrading
 either package, run `pnpm --filter @iran-pass/web assets:build` and commit the result. It also
-updates the points that mark countries too small to have a shape on the map.
+updates the country coordinates, and the points for countries too small to have a shape on the map.
 
 ### Checks
 

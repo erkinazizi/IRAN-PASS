@@ -46,4 +46,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      # Real builds load published data from the API. CI has none, so it uses made-up test data.
       - run: pnpm build
+        env:
+          SITE_DATA_SOURCE: test/fixtures/site-data.json

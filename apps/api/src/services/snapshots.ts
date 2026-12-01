@@ -6,7 +6,8 @@ import { diffEntries, type VisaChange } from "./diff";
 import type { SourceEntry } from "./passport-index";
 import { getPeriods } from "./period";
 
-type DatabaseOrTransaction = Database | Parameters<Parameters<Database["transaction"]>[0]>[0];
+export type DatabaseOrTransaction =
+  Database | Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 export async function findLatestPublishedSnapshot(db: DatabaseOrTransaction) {
   const [snapshot] = await db

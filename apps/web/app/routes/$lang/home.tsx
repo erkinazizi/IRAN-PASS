@@ -4,14 +4,21 @@ import { VisaExplorer } from "~/components/map/VisaExplorer";
 import { getI18n } from "~/i18n/i18n";
 import { localeFromPathname } from "~/i18n/locale-path";
 
+import { pageMeta } from "~/lib/seo";
+import { homePath, shareImagePath } from "~/lib/site-paths";
+
 import type { Route } from "./+types/home";
 
 export function meta({ location }: Route.MetaArgs) {
-  const { t } = getI18n(localeFromPathname(location.pathname));
-  return [
-    { title: t("home.metaTitle") },
-    { name: "description", content: t("home.metaDescription") },
-  ];
+  const locale = localeFromPathname(location.pathname);
+  const { t } = getI18n(locale);
+  return pageMeta({
+    locale,
+    title: t("home.metaTitle"),
+    description: t("home.metaDescription"),
+    path: homePath,
+    image: { path: shareImagePath(locale), alt: t("home.title") },
+  });
 }
 
 export default function Home() {

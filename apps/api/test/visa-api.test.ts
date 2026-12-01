@@ -1,5 +1,6 @@
 import {
   statsResponseSchema,
+  visaExportResponseSchema,
   visaCountryResponseSchema,
   visaCurrentResponseSchema,
 } from "@iran-pass/shared";
@@ -53,7 +54,7 @@ describe("before anything is published", () => {
     expect(canada).toMatchObject({ tier: "A", maxSponsorSlots: 5, nameEn: "Canada" });
   });
 
-  it.each(["/api/visa/current", "/api/visa/AM", "/api/stats"])(
+  it.each(["/api/visa/current", "/api/visa/export", "/api/visa/AM", "/api/stats"])(
     "returns an uncacheable 404 from %s, even with a draft",
     async (url) => {
       await createDraftSnapshot(testDb.db, parsePassportIndexCsv(buildCsv()));
@@ -65,7 +66,7 @@ describe("before anything is published", () => {
 
   it("saves imports as drafts with the raw source value", async () => {
     const drafts = await testDb.db.select().from(snapshots);
-    expect(drafts).toHaveLength(3);
+    expect(drafts).toHaveLength(4);
     for (const draft of drafts) {
       expect(draft).toMatchObject({ status: "DRAFT", publishedAt: null, publishedBy: null });
       expect(await testDb.db.$count(visaEntries, eq(visaEntries.snapshotId, draft.id))).toBe(198);
@@ -204,6 +205,35 @@ describe("after the first snapshot is published", () => {
     expect(response.json().country).not.toHaveProperty("hasConflict");
   });
 
+  it("exports the whole published snapshot in both languages", async () => {
+    const response = await get("/api/visa/export");
+    expect(response.headers["cache-control"]).toBe("no-cache");
+    const body = visaExportResponseSchema.parse(response.json());
+    expect(body.snapshot).toEqual(snapshot);
+    expect(body.countries).toHaveLength(198);
+    expect(body.countries.some(({ iso2 }) => iso2 === "IR")).toBe(false);
+    // Drafts already exist with a different maximum stay for Armenia. They must not show up.
+    expect(response.json().countries.find(({ iso2 }: { iso2: string }) => iso2 === "AM")).toEqual({
+      iso2: "AM",
+      iso3: "ARM",
+      isoNumeric: "051",
+      slug: "armenia",
+      nameFa: "ارمنستان",
+      nameEn: "Armenia",
+      status: "VISA_FREE",
+      maxStayDays: 90,
+      notesFa: "یادداشت ارمنستان",
+      notesEn: "Armenia note",
+      sourceUrl: "https://www.mfa.am/en/visa",
+      verifiedAt: publishedAt.toISOString(),
+      history: [{ ...snapshot, status: "VISA_FREE", maxStayDays: 90 }],
+    });
+    expect(body.countries.find(({ iso2 }) => iso2 === "AL")).toMatchObject({
+      notesFa: "فقط فارسی",
+      notesEn: null,
+    });
+  });
+
   it("returns UNKNOWN for a territory the snapshot does not cover", async () => {
     const response = await get("/api/visa/XK?lang=en");
     const { country } = visaCountryResponseSchema.parse(response.json());
@@ -249,6 +279,52 @@ describe("after the first snapshot is published", () => {
         UNKNOWN: 1,
       },
     });
+  });
+});
+
+describe("after more snapshots are published", () => {
+  const AM = "AM";
+
+  async function addSnapshot(
+    month: number,
+    status: "PUBLISHED" | "ARCHIVED",
+    entry: Pick<typeof visaEntries.$inferInsert, "status" | "maxStayDays">,
+  ) {
+    const period = `2027-${String(month).padStart(2, "0")}`;
+    const [added] = await testDb.db
+      .insert(snapshots)
+      .values({
+        periodJalali: `1405-${String(month + 9).padStart(2, "0")}`,
+        periodGregorian: period,
+        status,
+        publishedAt: new Date(`${period}-01T09:00:00.000Z`),
+      })
+      .returning();
+    await testDb.db
+      .insert(visaEntries)
+      .values({ snapshotId: added!.id, countryIso2: AM, ...entry });
+  }
+
+  it("exports only real changes, including those in archived snapshots", async () => {
+    await addSnapshot(1, "ARCHIVED", { status: "VISA_FREE", maxStayDays: 90 });
+    await addSnapshot(2, "ARCHIVED", { status: "VISA_FREE", maxStayDays: 30 });
+    await addSnapshot(3, "PUBLISHED", { status: "E_VISA", maxStayDays: null });
+
+    const body = visaExportResponseSchema.parse((await get("/api/visa/export")).json());
+    expect(body.snapshot.periodGregorian).toBe("2027-03");
+    const armenia = body.countries.find(({ iso2 }) => iso2 === AM);
+    expect(armenia?.status).toBe("E_VISA");
+    expect(
+      armenia?.history.map(({ periodGregorian, status, maxStayDays }) => [
+        periodGregorian,
+        status,
+        maxStayDays,
+      ]),
+    ).toEqual([
+      ["2026-12", "VISA_FREE", 90],
+      ["2027-02", "VISA_FREE", 30],
+      ["2027-03", "E_VISA", null],
+    ]);
   });
 });
 
