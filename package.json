@@ -13,6 +13,11 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "pnpm -r typecheck && tsc --noEmit",
     "test": "vitest run",
+    "db:generate": "pnpm --filter @iran-pass/api db:generate",
+    "db:migrate": "pnpm --filter @iran-pass/api db:migrate",
+    "db:seed": "pnpm --filter @iran-pass/api db:seed",
+    "visa:import": "pnpm --filter @iran-pass/api visa:import",
+    "visa:publish-first": "pnpm --filter @iran-pass/api visa:publish-first",
     "i18n:check": "pnpm --filter @iran-pass/web i18n:check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

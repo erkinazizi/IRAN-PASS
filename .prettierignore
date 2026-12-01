@@ -6,3 +6,4 @@ build/
 coverage/
 PLAN.md
 CLAUDE.md
+apps/api/src/db/migrations/

@@ -16,6 +16,22 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: iranpass
+          POSTGRES_PASSWORD: iranpass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U iranpass"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # API tests create and drop their own databases on this server.
+      TEST_DATABASE_URL: postgresql://iranpass:iranpass@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v5

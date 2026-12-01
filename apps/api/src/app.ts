@@ -2,8 +2,11 @@ import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastif
 
 import type { Config } from "./config";
 import { corsPlugin } from "./plugins/cors";
+import { dbPlugin } from "./plugins/db";
+import { errorHandlerPlugin } from "./plugins/error-handler";
 import { rateLimitPlugin } from "./plugins/rate-limit";
 import { healthRoutes } from "./routes/public/health";
+import { visaRoutes } from "./routes/public/visa";
 
 type LoggerStream = { write(message: string): void };
 
@@ -19,9 +22,12 @@ export async function buildApp(config: Config, logStream?: LoggerStream): Promis
 
   const app = Fastify({ logger });
 
+  await app.register(errorHandlerPlugin);
+  await app.register(dbPlugin, { url: config.DATABASE_URL });
   await app.register(corsPlugin, { origin: config.WEB_ORIGIN });
   await app.register(rateLimitPlugin);
   await app.register(healthRoutes, { prefix: "/api" });
+  await app.register(visaRoutes, { prefix: "/api" });
 
   return app;
 }

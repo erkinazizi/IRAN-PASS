@@ -5,6 +5,8 @@ import { buildApp } from "../src/app";
 import { loadConfig } from "../src/config";
 
 const WEB_ORIGIN = "http://localhost:5173";
+// Never connected to: these tests make no database queries.
+const DATABASE_URL = "postgresql://user:password@127.0.0.1:1/none";
 
 describe("api", () => {
   let app: FastifyInstance;
@@ -12,7 +14,7 @@ describe("api", () => {
 
   beforeEach(async () => {
     logs = [];
-    app = await buildApp(loadConfig({ NODE_ENV: "test", WEB_ORIGIN }), {
+    app = await buildApp(loadConfig({ NODE_ENV: "test", WEB_ORIGIN, DATABASE_URL }), {
       write: (line) => logs.push(line),
     });
   });
@@ -57,10 +59,14 @@ describe("api", () => {
 
 describe("loadConfig", () => {
   it("applies defaults", () => {
-    expect(loadConfig({})).toMatchObject({ API_PORT: 3001, WEB_ORIGIN });
+    expect(loadConfig({ DATABASE_URL })).toMatchObject({ API_PORT: 3001, WEB_ORIGIN });
   });
 
   it("rejects invalid values", () => {
-    expect(() => loadConfig({ API_PORT: "not-a-port" })).toThrow(/API_PORT/);
+    expect(() => loadConfig({ DATABASE_URL, API_PORT: "not-a-port" })).toThrow(/API_PORT/);
+  });
+
+  it.each([undefined, "", "mysql://localhost/db"])("rejects DATABASE_URL=%j", (value) => {
+    expect(() => loadConfig({ DATABASE_URL: value })).toThrow(/DATABASE_URL/);
   });
 });
