@@ -35,6 +35,17 @@ export function formatSlot(t: AgencyText, locale: Locale, position: number): str
   });
 }
 
+export function formatPurchase(
+  t: AgencyText,
+  locale: Locale,
+  { position, months }: Pick<Sponsorship, "position" | "months">,
+): string {
+  return t("slotWithMonths", {
+    slot: formatSlot(t, locale, position),
+    months: formatMonths(t, locale, months),
+  });
+}
+
 /** What visitors see, which can be different from the saved status. */
 export function getSponsorshipState(
   { status, startsAt, endsAt, isCountryEligible }: Sponsorship,

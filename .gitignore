@@ -4,6 +4,7 @@ build/
 .site-data.json
 .react-router/
 coverage/
+test-results/
 *.tsbuildinfo
 *.log
 

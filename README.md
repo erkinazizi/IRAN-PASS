@@ -64,13 +64,50 @@ pnpm admin:save you@example.com
 In development, open the website at `http://localhost:5173`, not `127.0.0.1`, or logging in will not
 work. The admin panel needs the web app's server (`pnpm start`), not only static hosting.
 
+### Sponsored slots
+
+Agencies register at `/fa/for-agencies` or `/en/for-agencies` and use `/fa/agency` or `/en/agency`.
+Admins use the pages next to the snapshots in `/admin`. Agencies and admins need the web app's
+server (`pnpm start`), like the admin panel.
+
+Nothing can be bought until an admin sets these in `/admin/sponsor-settings`:
+
+- **Prices** for each tier, slot type, duration and currency. An empty price is not for sale.
+- **Payment instructions** in both languages, for each currency that agencies can pay in.
+
+The country tiers start as in `PLAN.md` section 8.1. They can be changed on the same page.
+
+1. An agency adds its website and license. An admin checks them and verifies the agency. If it
+   later changes its public details, license number, logo or license, it is hidden until it is
+   verified again.
+2. The agency orders slots. Only countries that need a visa, an e-visa or an ETA have any. Unpaid
+   orders keep their slots for 72 hours. After that, only orders with a receipt keep them.
+3. The agency pays by hand and uploads a receipt. An admin checks that the money has arrived and
+   marks the payment as paid, which starts the full period. "Record a refund" never moves money.
+4. Visitors see the sponsor, always with its label. A sponsor whose time is over or whose agency is
+   suspended disappears at once. Visitors can report agencies to the admins.
+
+To add a payment service, implement `PaymentGateway` (`apps/api/src/services/payments/gateway.ts`)
+and add it to `DEFAULT_GATEWAYS`.
+
+`.github/workflows/daily-sponsorships.yml` calls `POST /api/internal/sponsorships/daily` every day.
+It marks ended slots, cancels overdue orders and emails reminders 7 days before a slot ends. To turn
+it on, set the repository variable `SPONSORSHIPS_URL` to the endpoint's full address, and the secret
+`SYNC_TOKEN`. Reminders also need `SMTP_URL` and `MAIL_FROM` in the API's environment.
+
+Views and clicks count once a day for each visitor, using a hash with a salt that is deleted after
+that day. IP addresses are never saved. Behind a proxy, set `TRUST_PROXY` (see `.env.example`), or
+all visitors count as one. The proxy must send both `/api/` and `/go/` to the API, unless the API
+has its own address. Uploaded files are in the database, so database backups include them and must
+be kept private.
+
 The public endpoints take `?lang=fa|en` (default `fa`) and return 404 until a snapshot is
 published:
 
 - `GET /api/visa/current`: every country in the latest published snapshot
 - `GET /api/visa/export`: the whole published snapshot in both languages, for website builds
   (no `lang`)
-- `GET /api/visa/:iso2`: one country (`UNKNOWN` if the snapshot does not cover it)
+- `GET /api/visa/:iso2`: one country and its sponsors (`UNKNOWN` if the snapshot does not cover it)
 - `GET /api/changes` and `GET /api/changes/:period`: monthly changes. A period can be in either
   calendar (`1405-09` or `2026-12`). Further publications in the same month end in `-2`, `-3`, ...
 - `GET /api/stats`: the number of countries with each status
@@ -108,5 +145,12 @@ never use `DATABASE_URL`. If your server does not use the `.env.example` credent
 set the `TEST_DATABASE_URL` environment variable (tests do not read `.env`) to a database on it
 that a user with the right to create databases can connect to.
 
+The end-to-end test opens the built website in Google Chrome, with its own temporary database. It
+never sends real emails. It needs a build with the made-up data (see above):
+
+```bash
+pnpm test:e2e
+```
+
 Checks (also run in CI): `pnpm i18n:check`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`,
-`pnpm test`, `pnpm build`.
+`pnpm test`, `pnpm build`, `pnpm test:e2e`.

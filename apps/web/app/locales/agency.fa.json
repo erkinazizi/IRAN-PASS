@@ -17,6 +17,7 @@
   "featured": "جایگاه ویژه",
   "normal": "جایگاه عادی",
   "slot": "{{type}} (شماره‌ی {{position}})",
+  "slotWithMonths": "{{slot}}، {{months}}",
   "tier": {
     "A": "سطح A",
     "B": "سطح B",

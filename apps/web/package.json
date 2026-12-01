@@ -12,10 +12,12 @@
     "start": "SITE_DATA_SOURCE=build/site-data.json react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc --noEmit",
     "i18n:check": "tsx scripts/check-i18n.ts",
-    "assets:build": "tsx scripts/build-map-assets.ts"
+    "assets:build": "tsx scripts/build-map-assets.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.65.1",
     "@react-router/dev": "^7.18.7",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",

@@ -50,3 +50,5 @@ jobs:
       - run: pnpm build
         env:
           SITE_DATA_SOURCE: test/fixtures/site-data.json
+      # Uses the build above and the Chrome that GitHub's runners already have.
+      - run: pnpm test:e2e

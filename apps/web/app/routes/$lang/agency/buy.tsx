@@ -17,7 +17,7 @@ import { formatDate, formatNumber } from "~/i18n/format";
 import { useLocale } from "~/i18n/use-locale";
 import { agencyRequest, useAgency, useAgencyData } from "~/lib/agency-api";
 import { agencyPath } from "~/lib/site-paths";
-import { formatMoney, formatMonths, formatSlot } from "~/lib/sponsorships";
+import { formatMoney, formatMonths, formatPurchase, formatSlot } from "~/lib/sponsorships";
 
 type OrderItem = OrderRequest["items"][number] & { amount: number; currency: Currency };
 
@@ -261,14 +261,12 @@ function Order({ countries, items, onChange }: OrderProps) {
         <>
           <ul className="space-y-4">
             {items.map((item) => {
-              const { countryIso2, position, months, amount } = item;
+              const { countryIso2, position, amount } = item;
               const name = countries.find(({ iso2 }) => iso2 === countryIso2)?.name ?? countryIso2;
               return (
                 <li key={`${countryIso2}-${position}`} className="border-b border-line/40 pb-3">
                   <p className="font-bold">{name}</p>
-                  <p className="text-sm text-muted">
-                    {formatSlot(t, locale, position)}, {formatMonths(t, locale, months)}
-                  </p>
+                  <p className="text-sm text-muted">{formatPurchase(t, locale, item)}</p>
                   <div className="flex items-center justify-between gap-3">
                     <span>{formatMoney(t, locale, amount, currency)}</span>
                     <button

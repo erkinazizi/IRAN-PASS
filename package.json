@@ -21,11 +21,11 @@
     "i18n:check": "pnpm --filter @iran-pass/web i18n:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "admin:save": "pnpm --filter @iran-pass/api admin:save"
+    "admin:save": "pnpm --filter @iran-pass/api admin:save",
+    "test:e2e": "pnpm --filter @iran-pass/web test:e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.7",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",

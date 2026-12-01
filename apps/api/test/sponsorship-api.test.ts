@@ -1,6 +1,3 @@
-import { createServer, type Server } from "node:net";
-import type { AddressInfo } from "node:net";
-
 import {
   adminAgencySchema,
   adminPaymentSchema,
@@ -53,6 +50,7 @@ import {
 } from "../src/services/payments/gateway";
 import { getSlotState } from "../src/services/slots";
 import { saveClick, saveImpressions } from "../src/services/tracking";
+import { startMailServer } from "./mail-server";
 import { createTestDatabase } from "./test-database";
 
 const ORIGIN = "http://localhost:5173";
@@ -68,10 +66,9 @@ const PDF = Buffer.from("%PDF-1.7 license");
 
 let testDb: Awaited<ReturnType<typeof createTestDatabase>>;
 let app: FastifyInstance;
-let smtp: Server;
+let smtp: Awaited<ReturnType<typeof startMailServer>>;
 let adminCookie = "";
 let snapshotId = 0;
-let emails: string[] = [];
 
 /** A stand-in for a real payment service. */
 let callbackResult: PaymentResult | null = null;
@@ -85,36 +82,6 @@ const testGateway: PaymentGateway = {
   },
   verifyCallback: async () => callbackResult,
 };
-
-/** Just enough SMTP to receive an email. */
-function startSmtpServer(): Promise<Server> {
-  const server = createServer((socket) => {
-    let content: string | null = null;
-    let buffer = "";
-    socket.write("220 test\r\n");
-    socket.on("data", (chunk) => {
-      buffer += chunk.toString();
-      for (let end = buffer.indexOf("\r\n"); end >= 0; end = buffer.indexOf("\r\n")) {
-        const line = buffer.slice(0, end);
-        buffer = buffer.slice(end + 2);
-        if (content !== null) {
-          if (line === ".") {
-            emails.push(content);
-            content = null;
-            socket.write("250 OK\r\n");
-          } else content += `${line}\n`;
-        } else if (line === "DATA") {
-          content = "";
-          socket.write("354 Go ahead\r\n");
-        } else if (line === "QUIT") {
-          socket.end("221 Bye\r\n");
-        } else socket.write("250 OK\r\n");
-      }
-    });
-    socket.on("error", () => {});
-  });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
-}
 
 beforeAll(async () => {
   testDb = await createTestDatabase();
@@ -140,7 +107,7 @@ beforeAll(async () => {
     { snapshotId, countryIso2: "LY", status: "NO_ADMISSION" },
   ]);
 
-  smtp = await startSmtpServer();
+  smtp = await startMailServer();
   app = await buildApp(
     loadConfig({
       NODE_ENV: "test",
@@ -148,7 +115,7 @@ beforeAll(async () => {
       DATABASE_URL: testDb.url,
       WEB_ORIGIN: ORIGIN,
       SYNC_TOKEN: TOKEN,
-      SMTP_URL: `smtp://127.0.0.1:${(smtp.address() as AddressInfo).port}/?ignoreTLS=true`,
+      SMTP_URL: smtp.url,
       MAIL_FROM: "IRAN-PASS <noreply@example.com>",
     }),
     undefined,
@@ -181,7 +148,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  emails = [];
+  smtp.emails.length = 0;
   callbackResult = null;
   startFails = false;
   // Every test starts with empty slots.
@@ -1293,9 +1260,9 @@ describe("the daily job", () => {
       remindersFailed: 0,
       remindersConfigured: true,
     });
-    expect(emails).toHaveLength(1);
-    expect(emails[0]).toContain(`To: ${agency.email}`);
-    expect(emails[0]).toContain("Canada");
+    expect(smtp.emails).toHaveLength(1);
+    expect(smtp.emails[0]).toContain(`To: ${agency.email}`);
+    expect(smtp.emails[0]).toContain("Canada");
   });
 });
 

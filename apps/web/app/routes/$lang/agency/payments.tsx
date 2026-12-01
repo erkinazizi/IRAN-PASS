@@ -9,7 +9,7 @@ import { formatDate, formatNumber, formatTime } from "~/i18n/format";
 import { useLocale } from "~/i18n/use-locale";
 import { agencyRequest, useAgencyData } from "~/lib/agency-api";
 import { API_URL } from "~/lib/api";
-import { formatMoney, formatMonths, formatSlot, getPaymentState } from "~/lib/sponsorships";
+import { formatMoney, formatPurchase, getPaymentState } from "~/lib/sponsorships";
 
 export default function Payments() {
   const { t } = useAgencyText();
@@ -67,8 +67,7 @@ function PaymentCard({ payment, reload }: PaymentProps) {
         {sponsorships.map((item) => (
           <li key={item.id} className="flex flex-wrap justify-between gap-x-4">
             <span>
-              {item.countryName}: {formatSlot(t, locale, item.position)},{" "}
-              {formatMonths(t, locale, item.months)}
+              {item.countryName}: {formatPurchase(t, locale, item)}
             </span>
             <span>{formatMoney(t, locale, item.amount, item.currency)}</span>
           </li>

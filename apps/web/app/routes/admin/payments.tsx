@@ -9,7 +9,7 @@ import { useAgencyText } from "~/i18n/agency-text";
 import { formatDate, formatNumber, formatTime } from "~/i18n/format";
 import { useAdminData } from "~/lib/admin-api";
 import { API_URL } from "~/lib/api";
-import { formatMoney, formatMonths, formatSlot, getPaymentState } from "~/lib/sponsorships";
+import { formatMoney, formatPurchase, getPaymentState } from "~/lib/sponsorships";
 
 export default function Payments() {
   const { t } = useTranslation("admin");
@@ -66,8 +66,7 @@ function PaymentCard({ payment, reload }: PaymentCardProps) {
       <ul className="mt-3 space-y-1 text-sm">
         {sponsorships.map((item) => (
           <li key={item.id}>
-            {item.countryName}: {formatSlot(tAgency, "fa", item.position)}،{" "}
-            {formatMonths(tAgency, "fa", item.months)}
+            {item.countryName}: {formatPurchase(tAgency, "fa", item)}
           </li>
         ))}
       </ul>

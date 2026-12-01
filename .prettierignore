@@ -5,6 +5,7 @@ build/
 .site-data.json
 .react-router/
 coverage/
+test-results/
 PLAN.md
 CLAUDE.md
 apps/api/src/db/migrations/

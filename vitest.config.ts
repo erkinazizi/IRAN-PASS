@@ -7,7 +7,8 @@ export default defineConfig({
       { test: { name: "api", root: "./apps/api" } },
       {
         resolve: { alias: { "~": new URL("./apps/web/app", import.meta.url).pathname } },
-        test: { name: "web", root: "./apps/web" },
+        // Playwright runs e2e/*.spec.ts.
+        test: { name: "web", root: "./apps/web", include: ["test/**/*.test.{ts,tsx}"] },
       },
     ],
   },

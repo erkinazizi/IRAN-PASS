@@ -12,7 +12,14 @@ const physicalUtilityMessage =
 
 export default tseslint.config(
   {
-    ignores: ["**/node_modules/", "**/dist/", "**/build/", "**/.react-router/", "**/coverage/"],
+    ignores: [
+      "**/node_modules/",
+      "**/dist/",
+      "**/build/",
+      "**/.react-router/",
+      "**/coverage/",
+      "**/test-results/",
+    ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,

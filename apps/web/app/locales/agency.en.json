@@ -17,6 +17,7 @@
   "featured": "Featured slot",
   "normal": "Standard slot",
   "slot": "{{type}} (no. {{position}})",
+  "slotWithMonths": "{{slot}}, {{months}}",
   "tier": {
     "A": "Tier A",
     "B": "Tier B",

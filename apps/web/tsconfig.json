@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["app", "test", "scripts", "*.config.ts", ".react-router/types/**/*"],
+  "include": ["app", "test", "e2e", "scripts", "*.config.ts", ".react-router/types/**/*"],
   "compilerOptions": {
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"],
