@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import { DEFAULT_LOCALE, LOCALES } from "./locale";
+import { AGENCY_LANGUAGES } from "./sponsorship";
 import { VisaStatus } from "./visa-status";
 
 export const localeSchema = z.enum(LOCALES);
@@ -61,12 +62,26 @@ export const visaCurrentResponseSchema = z.object({
   countries: z.array(visaCountrySchema),
 });
 
+/** A visa agency that paid for its place. Always show it with the "Sponsored" label. */
+export const sponsorSchema = z.object({
+  /** The sponsorship's id. The only link to the agency's website is /go/:id. */
+  id: z.int().positive(),
+  name: z.string().min(1),
+  /** A path on the API. */
+  logoUrl: z.string().nullable(),
+  description: z.string().min(1).nullable(),
+  languages: z.array(z.enum(AGENCY_LANGUAGES)),
+  isFeatured: z.boolean(),
+});
+
 export const visaCountryResponseSchema = z.object({
   lang: localeSchema,
   snapshot: snapshotInfoSchema,
   country: visaCountrySchema.extend({
     sourceUrl: z.url({ protocol: /^https?$/ }).nullable(),
     verifiedAt: z.iso.datetime().nullable(),
+    /** In display order. Countries that do not need a visa never have any. */
+    sponsors: z.array(sponsorSchema),
   }),
 });
 
@@ -164,6 +179,7 @@ export const visaExportResponseSchema = z.object({
 export type SnapshotInfo = z.infer<typeof snapshotInfoSchema>;
 export type VisaCountry = z.infer<typeof visaCountrySchema>;
 export type VisaCurrentResponse = z.infer<typeof visaCurrentResponseSchema>;
+export type Sponsor = z.infer<typeof sponsorSchema>;
 export type VisaCountryResponse = z.infer<typeof visaCountryResponseSchema>;
 export type VisaHistoryItem = z.infer<typeof visaHistoryItemSchema>;
 export type VisaExportResponse = z.infer<typeof visaExportResponseSchema>;

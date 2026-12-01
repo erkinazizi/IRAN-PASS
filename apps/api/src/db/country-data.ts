@@ -1,3 +1,4 @@
+import type { SlotTier } from "@iran-pass/shared";
 import isoCountries from "i18n-iso-countries";
 import en from "i18n-iso-countries/langs/en.json" with { type: "json" };
 import fa from "i18n-iso-countries/langs/fa.json" with { type: "json" };
@@ -9,6 +10,22 @@ export interface CountrySeed {
   nameFa: string;
   nameEn: string;
   slug: string;
+  tier: SlotTier;
+}
+
+// Starting tiers from PLAN.md section 8.1, the same as in migration 0002. Every other country is C.
+// Admins can change them, and seeding again keeps those changes.
+const TIER_A = new Set(
+  // The Schengen area, then Canada, the UK, the US, Australia and Japan.
+  (
+    "AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH " +
+    "CA GB US AU JP"
+  ).split(" "),
+);
+const TIER_B = new Set(["TR", "AE", "CN", "KR", "RU"]);
+
+function initialTier(iso2: string): SlotTier {
+  return TIER_A.has(iso2) ? "A" : TIER_B.has(iso2) ? "B" : "C";
 }
 
 /**
@@ -84,6 +101,7 @@ function buildCountry(iso2: string): CountrySeed {
     isoNumeric: required(isoCountries.alpha2ToNumeric(iso2), `numeric code for ${iso2}`),
     nameEn: required(namesEn[iso2], `English name for ${iso2}`),
     nameFa: required(namesFa[iso2], `Persian name for ${iso2}`),
+    tier: initialTier(iso2),
     ...OVERRIDES[iso2],
   };
   return { slug: slugify(country.nameEn), ...country };

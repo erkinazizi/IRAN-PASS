@@ -47,7 +47,8 @@ export const visaRoutes: FastifyPluginAsync = async (app) => {
     const { lang } = parse(langQuerySchema, request.query);
     const { iso2 } = parse(visaCountryParamsSchema, request.params);
     const country = await getVisaCountry(app.db, iso2, lang);
-    return sendCached(reply, country, `No published visa data for ${iso2}`);
+    // It has sponsors, and a suspended agency must disappear at once. The ETag keeps it cheap.
+    return sendCached(reply, country, `No published visa data for ${iso2}`, "no-cache");
   });
 
   app.get("/changes", async (request, reply) => {

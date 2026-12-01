@@ -15,6 +15,7 @@ import type { Database } from "../db/client";
 import { countries, visaEntries } from "../db/schema";
 import { getPublishedChanges } from "./changes";
 import { type DatabaseOrTransaction, findLatestPublishedSnapshot } from "./snapshots";
+import { getSponsors } from "./sponsors";
 
 type CountryRow = typeof countries.$inferSelect;
 type EntryRow = typeof visaEntries.$inferSelect;
@@ -102,6 +103,7 @@ export async function getVisaCountry(
       ...toVisaCountry(row.country, row.entry, lang),
       sourceUrl: row.entry?.sourceUrl ?? null,
       verifiedAt: row.entry?.verifiedAt?.toISOString() ?? null,
+      sponsors: await getSponsors(db, iso2, lang),
     },
   };
 }

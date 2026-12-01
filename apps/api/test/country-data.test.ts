@@ -32,7 +32,15 @@ describe("country data", () => {
     ["EH", "ESH", "732", "Western Sahara", "صحرای غربی", "western-sahara"],
     ["XK", "XKX", null, "Kosovo", "کوزوو", "kosovo"],
   ])("names %s neutrally", (iso2, iso3, isoNumeric, nameEn, nameFa, slug) => {
-    expect(byIso2.get(iso2)).toEqual({ iso2, iso3, isoNumeric, nameEn, nameFa, slug });
+    expect(byIso2.get(iso2)).toEqual({
+      iso2,
+      iso3,
+      isoNumeric,
+      nameEn,
+      nameFa,
+      slug,
+      tier: "C",
+    });
   });
 
   it.each([

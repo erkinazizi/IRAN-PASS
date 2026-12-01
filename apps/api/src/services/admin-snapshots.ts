@@ -10,23 +10,11 @@ import type { z } from "zod";
 
 import type { Database } from "../db/client";
 import { countries, snapshots, visaEntries } from "../db/schema";
+import { AppError } from "./errors";
 import { type DatabaseOrTransaction, findLatestPublishedSnapshot } from "./snapshots";
 
 type SnapshotRow = typeof snapshots.$inferSelect;
 type EntryRow = typeof visaEntries.$inferSelect;
-
-/** Something an admin can fix. The code tells the admin pages which message to show. */
-export class AdminError extends Error {
-  readonly statusCode: 404 | 409;
-
-  constructor(
-    readonly code:
-      "NOT_FOUND" | "NOT_A_DRAFT" | "OUTDATED" | "NEEDS_REVIEW" | "COUNTRIES_REMOVED" | "EMPTY",
-  ) {
-    super(code);
-    this.statusCode = code === "NOT_FOUND" ? 404 : 409;
-  }
-}
 
 const toAdminSnapshot = (row: SnapshotRow): AdminSnapshot => ({
   id: row.id,
@@ -146,7 +134,7 @@ export async function getSnapshotDetail(db: Database, id: number): Promise<Admin
   return db.transaction(
     async (tx) => {
       const [snapshot] = await tx.select().from(snapshots).where(eq(snapshots.id, id));
-      if (!snapshot) throw new AdminError("NOT_FOUND");
+      if (!snapshot) throw new AppError("NOT_FOUND");
       return loadDetail(tx, snapshot);
     },
     { isolationLevel: "repeatable read", accessMode: "read only" },
@@ -159,8 +147,8 @@ export async function getSnapshotDetail(db: Database, id: number): Promise<Admin
  */
 async function lockDraft(tx: DatabaseOrTransaction, id: number): Promise<SnapshotRow> {
   const [snapshot] = await tx.select().from(snapshots).where(eq(snapshots.id, id)).for("update");
-  if (!snapshot) throw new AdminError("NOT_FOUND");
-  if (snapshot.status !== "DRAFT") throw new AdminError("NOT_A_DRAFT");
+  if (!snapshot) throw new AppError("NOT_FOUND");
+  if (snapshot.status !== "DRAFT") throw new AppError("NOT_A_DRAFT");
   return snapshot;
 }
 
@@ -188,7 +176,7 @@ export async function updateEntry(
       .select({ snapshotId: visaEntries.snapshotId })
       .from(visaEntries)
       .where(eq(visaEntries.id, id));
-    if (!entry) throw new AdminError("NOT_FOUND");
+    if (!entry) throw new AppError("NOT_FOUND");
     await lockDraft(tx, entry.snapshotId);
     await tx
       .update(visaEntries)
@@ -223,10 +211,10 @@ export async function publishSnapshot(
     const snapshot = await lockDraft(tx, id);
 
     const { entries, removed, isOutdated } = await loadDetail(tx, snapshot);
-    if (isOutdated) throw new AdminError("OUTDATED");
-    if (entries.length === 0) throw new AdminError("EMPTY");
-    if (removed.length > 0) throw new AdminError("COUNTRIES_REMOVED");
-    if (entries.some(({ needsReview }) => needsReview)) throw new AdminError("NEEDS_REVIEW");
+    if (isOutdated) throw new AppError("OUTDATED");
+    if (entries.length === 0) throw new AppError("EMPTY");
+    if (removed.length > 0) throw new AppError("COUNTRIES_REMOVED");
+    if (entries.some(({ needsReview }) => needsReview)) throw new AppError("NEEDS_REVIEW");
 
     await tx.update(snapshots).set({ status: "ARCHIVED" }).where(eq(snapshots.status, "PUBLISHED"));
     await tx

@@ -19,7 +19,7 @@ import { buildApp } from "../src/app";
 import { loadConfig } from "../src/config";
 import { sessions, snapshots, users } from "../src/db/schema";
 import { seedCountries } from "../src/db/seed";
-import { findAdmin, logIn, saveAdmin } from "../src/services/auth";
+import { findUser, logIn, saveAdmin } from "../src/services/auth";
 import { hashPassword, verifyPassword } from "../src/services/passwords";
 import { buildCsv } from "./csv-fixture";
 import { createTestDatabase } from "./test-database";
@@ -137,7 +137,7 @@ describe("passwords", () => {
       .insert(users)
       .values({ email: "agency@example.com", passwordHash: "x", role: "AGENCY" });
     await expect(saveAdmin(testDb.db, "agency@example.com", PASSWORD)).rejects.toThrow(/non-admin/);
-    expect(await logIn(testDb.db, "agency@example.com", PASSWORD)).toBeNull();
+    expect(await logIn(testDb.db, "ADMIN", "agency@example.com", PASSWORD)).toBeNull();
   });
 });
 
@@ -227,10 +227,10 @@ describe("logging in", () => {
 
   it("ends sessions when they expire, at logout and after a password change", async () => {
     const start = new Date();
-    const expiring = await logIn(testDb.db, EMAIL, PASSWORD, start);
+    const expiring = await logIn(testDb.db, "ADMIN", EMAIL, PASSWORD, start);
     const later = new Date(start.getTime() + 12 * 60 * 60 * 1000 + 1);
-    expect(await findAdmin(testDb.db, expiring!.token)).toMatchObject({ email: EMAIL });
-    expect(await findAdmin(testDb.db, expiring!.token, later)).toBeNull();
+    expect(await findUser(testDb.db, "ADMIN", expiring!.token)).toMatchObject({ email: EMAIL });
+    expect(await findUser(testDb.db, "ADMIN", expiring!.token, later)).toBeNull();
 
     const saved = cookie;
     cookie = String((await login(EMAIL, PASSWORD)).headers["set-cookie"]).split(";")[0] ?? "";

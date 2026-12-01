@@ -8,7 +8,7 @@ export const VERIFICATION_MAX_AGE_DAYS = 60;
 const snapshotStatusSchema = z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]);
 const httpUrlSchema = z.url({ protocol: /^https?$/ }).max(2000);
 /** Empty text means there is none. */
-const optionalText = (max: number) =>
+export const optionalText = (max: number) =>
   z
     .string()
     .trim()
@@ -19,7 +19,7 @@ const optionalText = (max: number) =>
 // Requests
 
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
-export const adminPasswordSchema = z.string().min(12).max(200);
+export const passwordSchema = z.string().min(12).max(200);
 
 export const loginRequestSchema = z.object({
   email: emailSchema,

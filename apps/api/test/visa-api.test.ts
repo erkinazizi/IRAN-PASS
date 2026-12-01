@@ -175,23 +175,25 @@ describe("after the first snapshot is published", () => {
     expect(detail.json().country).toMatchObject({ name: "Albania", notes: null });
   });
 
-  it.each(["/api/visa/current", "/api/visa/AM", "/api/stats"])(
-    "caches %s for an hour and supports revalidation",
-    async (url) => {
-      const first = await get(url);
-      expect(first.headers["cache-control"]).toBe("public, max-age=3600");
-      const etag = first.headers.etag as string;
-      expect(etag).toBeTruthy();
+  it.each([
+    ["/api/visa/current", "public, max-age=3600"],
+    ["/api/stats", "public, max-age=3600"],
+    // It includes sponsors, which must be able to disappear at once.
+    ["/api/visa/AM", "no-cache"],
+  ])("caches %s with %s and supports revalidation", async (url, cacheControl) => {
+    const first = await get(url);
+    expect(first.headers["cache-control"]).toBe(cacheControl);
+    const etag = first.headers.etag as string;
+    expect(etag).toBeTruthy();
 
-      const second = await get(url, { "if-none-match": etag });
-      expect(second.statusCode).toBe(304);
-      expect(second.body).toBe("");
-      expect(second.headers["cache-control"]).toBe("public, max-age=3600");
+    const second = await get(url, { "if-none-match": etag });
+    expect(second.statusCode).toBe(304);
+    expect(second.body).toBe("");
+    expect(second.headers["cache-control"]).toBe(cacheControl);
 
-      const english = await get(`${url}?lang=en`, { "if-none-match": etag });
-      expect(english.statusCode).toBe(200);
-    },
-  );
+    const english = await get(`${url}?lang=en`, { "if-none-match": etag });
+    expect(english.statusCode).toBe(200);
+  });
 
   it("returns one country with its source, without internal review fields", async () => {
     const response = await get("/api/visa/am?lang=en");
