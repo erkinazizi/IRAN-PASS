@@ -46,9 +46,9 @@
     "hint": "Select a country to see its details.",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "stopRotation": "Stop rotation",
-    "startRotation": "Start rotation",
-    "globeUnavailable": "The 3D globe is not available in this browser, so the flat map is shown instead."
+    "globeUnavailable": "The 3D globe is not available in this browser, so the flat map is shown instead.",
+    "stopAnimation": "Stop animation",
+    "startAnimation": "Start animation"
   },
   "list": {
     "caption": "Visa requirements by country for Iranian passport holders",
@@ -98,6 +98,13 @@
     "TF": "French Southern Territories",
     "northern-cyprus": "Northern Cyprus",
     "somaliland": "Somaliland"
+  },
+  "theme": {
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
+  },
+  "stats": {
+    "label": "Number of countries and territories by visa status"
   },
   "error": {
     "notFoundTitle": "Page not found",

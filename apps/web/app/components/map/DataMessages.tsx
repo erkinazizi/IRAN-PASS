@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 export function LoadingMessage() {
   const { t } = useTranslation();
   return (
-    <p role="status" className="py-24 text-center text-slate-300">
+    <p role="status" className="py-24 text-center text-muted">
       {t("data.loading")}
     </p>
   );
@@ -17,7 +17,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 min-h-11 cursor-pointer rounded-full border border-slate-600 px-6 hover:bg-slate-800"
+        className="mt-4 min-h-11 cursor-pointer rounded-full border border-line px-6 hover:bg-raised"
       >
         {t("data.retry")}
       </button>

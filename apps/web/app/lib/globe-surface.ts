@@ -10,6 +10,7 @@ import {
   PATTERN_SIZE,
 } from "./category-visuals";
 import type { Category } from "./categories";
+import type { Theme } from "./theme";
 import type { MapLayout } from "./world-map";
 
 const WIDTH = 4096;
@@ -25,6 +26,7 @@ interface GlobeSurfaceState {
   layout: MapLayout;
   filter: StatusGroup | null;
   selectedId: string | null;
+  theme: Theme;
 }
 
 function createPatternTile(category: Category): HTMLCanvasElement {
@@ -82,9 +84,10 @@ export function createGlobeSurface() {
   return {
     material,
 
-    paint({ layout, filter, selectedId }: GlobeSurfaceState) {
+    paint({ layout, filter, selectedId, theme }: GlobeSurfaceState) {
+      const colors = MAP_COLORS[theme];
       ctx.globalAlpha = 1;
-      ctx.fillStyle = MAP_COLORS.ocean;
+      ctx.fillStyle = colors.ocean;
       ctx.fillRect(0, 0, WIDTH, HEIGHT);
       ctx.lineJoin = "round";
 
@@ -95,7 +98,7 @@ export function createGlobeSurface() {
         ctx.fillStyle = fillFor(categoryOf(place));
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = MAP_COLORS.border;
+        ctx.strokeStyle = colors.border;
         ctx.stroke();
       }
 
@@ -105,7 +108,7 @@ export function createGlobeSurface() {
         ctx.beginPath();
         draw(feature);
         ctx.lineWidth = 8;
-        ctx.strokeStyle = MAP_COLORS.selection;
+        ctx.strokeStyle = colors.selection;
         ctx.stroke();
       }
 
@@ -128,7 +131,7 @@ export function createGlobeSurface() {
         ctx.fillStyle = fillFor(categoryOf(place));
         ctx.fill();
         ctx.lineWidth = selected ? 8 : 2;
-        ctx.strokeStyle = selected ? MAP_COLORS.selection : MAP_COLORS.markerBorder;
+        ctx.strokeStyle = selected ? colors.selection : colors.markerBorder;
         ctx.stroke();
       }
 

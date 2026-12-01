@@ -20,7 +20,7 @@ export function ViewSwitch({ value, onChange }: ViewSwitchProps) {
     <div
       role="group"
       aria-label={t("view.label")}
-      className="flex rounded-full border border-slate-600 p-1"
+      className="flex rounded-full border border-line p-1"
     >
       {VIEWS.map((view) => (
         <button
@@ -28,7 +28,7 @@ export function ViewSwitch({ value, onChange }: ViewSwitchProps) {
           type="button"
           aria-pressed={value === view}
           onClick={() => onChange(view)}
-          className="min-h-9 flex-1 cursor-pointer rounded-full px-4 text-sm whitespace-nowrap hover:bg-slate-800 aria-pressed:bg-slate-50 aria-pressed:text-slate-950"
+          className="min-h-9 flex-1 cursor-pointer rounded-full px-4 text-sm whitespace-nowrap hover:bg-raised aria-pressed:bg-ink aria-pressed:text-canvas"
         >
           {t(`view.${view}`)}
         </button>

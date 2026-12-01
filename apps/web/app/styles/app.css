@@ -6,8 +6,53 @@
   --font-sans: "Inter Variable", "Vazirmatn Variable", system-ui, sans-serif;
 }
 
+/* The map's own theme colors are in lib/category-visuals.ts, because a canvas cannot read CSS. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
 @layer base {
+  /* Night sky, with the gold of a passport cover. */
+  :root {
+    color-scheme: dark;
+    --canvas: #0b1238;
+    --surface: #141d50;
+    --raised: #222d6b;
+    --line: #7581bd;
+    --ink: #f1f4ff;
+    --muted: #b3bce3;
+    --accent: #f0c75e;
+  }
+
+  /* Daylight, with the burgundy of a passport cover. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --canvas: #e6edfb;
+    --surface: #ffffff;
+    --raised: #d3def6;
+    --line: #6673ad;
+    --ink: #101a45;
+    --muted: #46518a;
+    --accent: #7d1f3f;
+  }
+
   :root:lang(fa) {
     --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  }
+
+  /* Eight-pointed khatam stars, as in Persian tilework. */
+  :root:not([data-theme="light"]) body {
+    background-image: url("./stars.svg");
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }

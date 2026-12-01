@@ -10,6 +10,7 @@ import { getI18n } from "~/i18n/i18n";
 import { buildPlaces } from "~/lib/places";
 import { buildMapLayout } from "~/lib/world-map";
 
+import { stubMedia } from "./browser-stubs";
 import { visaCountries } from "./fixtures/api";
 import { topology } from "./fixtures/topology";
 
@@ -17,24 +18,27 @@ interface FakeGlobeProps {
   ref: RefObject<unknown>;
   onGlobeReady: () => void;
   onGlobeClick: (position: { lat: number; lng: number }) => void;
+  ringsData: object[];
 }
 
 const fake = vi.hoisted(() => ({
   controls: { autoRotate: false, enableZoom: true },
   pointOfView: vi.fn(() => ({ altitude: 2 })),
   paint: vi.fn(),
+  rings: [] as object[],
   click: (() => {}) as FakeGlobeProps["onGlobeClick"],
 }));
 
 // jsdom has neither WebGL nor canvas.
 vi.mock("react-globe.gl", () => ({
-  default: function FakeGlobe({ ref, onGlobeReady, onGlobeClick }: FakeGlobeProps) {
+  default: function FakeGlobe({ ref, onGlobeReady, onGlobeClick, ringsData }: FakeGlobeProps) {
     useImperativeHandle(ref, () => ({
       controls: () => fake.controls,
       pointOfView: fake.pointOfView,
     }));
     useEffect(() => {
       fake.click = onGlobeClick;
+      fake.rings = ringsData;
     });
     // Once, like the real globe
     useEffect(() => onGlobeReady(), []);
@@ -63,16 +67,8 @@ function globe(selectedId: string | null) {
   );
 }
 
-function stubReducedMotion(reducedMotion: boolean) {
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: reducedMotion && query === "(prefers-reduced-motion: reduce)",
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  }));
-}
-
 beforeEach(() => {
-  stubReducedMotion(false);
+  stubMedia();
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);
   vi.stubGlobal(
     "ResizeObserver",
@@ -96,22 +92,30 @@ afterEach(() => {
 it("rotates slowly until stopped, and starts at Iran", async () => {
   render(globe(null));
   expect(fake.controls).toMatchObject({ autoRotate: true, enableZoom: false });
+  expect(fake.rings).toHaveLength(1);
   expect(fake.pointOfView).toHaveBeenCalledOnce();
   expect(fake.pointOfView).toHaveBeenCalledWith(
     expect.objectContaining({ lat: expect.closeTo(32.6, 0), lng: expect.closeTo(54.3, 0) }),
     0,
   );
-  expect(fake.paint).toHaveBeenCalledWith({ layout, filter: "online", selectedId: null });
+  expect(fake.paint).toHaveBeenCalledWith({
+    layout,
+    filter: "online",
+    selectedId: null,
+    theme: "dark",
+  });
 
-  await userEvent.click(screen.getByRole("button", { name: "Stop rotation" }));
+  await userEvent.click(screen.getByRole("button", { name: "Stop animation" }));
   expect(fake.controls.autoRotate).toBe(false);
+  expect(fake.rings).toEqual([]);
 });
 
 it("never rotates or animates with reduced motion", () => {
-  stubReducedMotion(true);
+  stubMedia({ reducedMotion: true });
   const { rerender } = render(globe(null));
   expect(fake.controls.autoRotate).toBe(false);
-  expect(screen.queryByRole("button", { name: /rotation/ })).toBeNull();
+  expect(fake.rings).toEqual([]);
+  expect(screen.queryByRole("button", { name: /animation/ })).toBeNull();
 
   rerender(globe("GE"));
   expect(fake.pointOfView).toHaveBeenCalledTimes(2);

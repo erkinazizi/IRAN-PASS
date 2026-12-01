@@ -54,7 +54,7 @@ export default function MapStage({ view, places, ...viewState }: MapStageProps) 
         <GlobeErrorBoundary
           fallback={
             <>
-              <p role="status" className="mb-3 text-sm text-slate-300">
+              <p role="status" className="mb-3 text-sm text-muted">
                 {t("map.globeUnavailable")}
               </p>
               {flatMap}
@@ -77,7 +77,7 @@ export default function MapStage({ view, places, ...viewState }: MapStageProps) 
             <PlaceStatus place={hovered.place} />
           </>
         ) : (
-          <span className="text-slate-400">{t("map.hint")}</span>
+          <span className="text-muted">{t("map.hint")}</span>
         )}
       </div>
     </div>

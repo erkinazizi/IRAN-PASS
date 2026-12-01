@@ -1,13 +1,19 @@
+import { HOME_COUNTRY_COLOR, HOME_COUNTRY_ISO2 } from "@iran-pass/shared";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
-import { memo, useEffect, useId, useRef } from "react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { type Category, categoryOf, matchesFilter, STATUS_GROUPS } from "~/lib/categories";
 import { DIMMED_OPACITY, MAP_COLORS } from "~/lib/category-visuals";
-import { type CountryFeature, locatePlace } from "~/lib/world-map";
+import { isLowEndDevice, usePrefersReducedMotion } from "~/lib/device";
+import { useTheme } from "~/lib/theme";
+import { type CountryFeature, locatePlace, type MapShape } from "~/lib/world-map";
 
+import { BorderDrawing } from "./BorderDrawing";
 import { CategoryPattern } from "./CategorySymbol";
 import type { MapViewProps } from "./map-view-props";
 import { MapControls } from "./MapControls";
@@ -41,6 +47,8 @@ function countryPath(feature: CountryFeature): string {
   return path;
 }
 
+const shapePath = ({ feature }: MapShape) => countryPath(feature);
+
 export const FlatMap = memo(function FlatMap({
   layout,
   filter,
@@ -49,6 +57,13 @@ export const FlatMap = memo(function FlatMap({
   onHover,
 }: MapViewProps) {
   const { t } = useTranslation();
+  const colors = MAP_COLORS[useTheme()];
+  const reducedMotion = usePrefersReducedMotion();
+  // Animating 177 paths would be too much for a slow device.
+  const [drawing, setDrawing] = useState(() => !isLowEndDevice());
+  const finishDrawing = useCallback(() => setDrawing(false), []);
+  const home = locatePlace(layout, HOME_COUNTRY_ISO2);
+  const homePoint = home && projection(home);
   const patternPrefix = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const contentRef = useRef<SVGGElement>(null);
@@ -138,16 +153,17 @@ export const FlatMap = memo(function FlatMap({
           ))}
         </defs>
         <g ref={contentRef}>
-          <path d={spherePath} fill={MAP_COLORS.ocean} onPointerEnter={() => onHover(null)} />
+          <path d={spherePath} fill={colors.ocean} onPointerEnter={() => onHover(null)} />
           {layout.shapes.map(({ key, feature, place }) => (
-            <path
+            <m.path
               key={key}
               data-shape={key}
               data-category={categoryOf(place)}
               d={countryPath(feature)}
               fill={fill(categoryOf(place))}
-              opacity={matchesFilter(place, filter) ? 1 : DIMMED_OPACITY}
-              stroke={MAP_COLORS.border}
+              initial={false}
+              animate={{ opacity: matchesFilter(place, filter) ? 1 : DIMMED_OPACITY }}
+              stroke={colors.border}
               strokeWidth={0.5}
               vectorEffect="non-scaling-stroke"
               className={place ? "cursor-pointer hover:brightness-125" : undefined}
@@ -162,7 +178,7 @@ export const FlatMap = memo(function FlatMap({
                 key={key}
                 d={countryPath(feature)}
                 fill="none"
-                stroke={MAP_COLORS.selection}
+                stroke={colors.selection}
                 strokeWidth={2}
                 vectorEffect="non-scaling-stroke"
                 className="pointer-events-none"
@@ -172,7 +188,7 @@ export const FlatMap = memo(function FlatMap({
             const [x, y] = projection(coordinates) ?? [0, 0];
             const selected = place.id === selectedId;
             return (
-              <circle
+              <m.circle
                 key={place.id}
                 data-marker={place.id}
                 data-category={categoryOf(place)}
@@ -180,8 +196,9 @@ export const FlatMap = memo(function FlatMap({
                 cy={y}
                 r={MARKER_RADIUS}
                 fill={fill(categoryOf(place))}
-                opacity={matchesFilter(place, filter) ? 1 : DIMMED_OPACITY}
-                stroke={selected ? MAP_COLORS.selection : MAP_COLORS.markerBorder}
+                initial={false}
+                animate={{ opacity: matchesFilter(place, filter) ? 1 : DIMMED_OPACITY }}
+                stroke={selected ? colors.selection : colors.markerBorder}
                 strokeWidth={selected ? 3 : 0.75}
                 vectorEffect="non-scaling-stroke"
                 className="cursor-pointer hover:brightness-125"
@@ -190,6 +207,32 @@ export const FlatMap = memo(function FlatMap({
               />
             );
           })}
+          {homePoint && !reducedMotion && (
+            <m.circle
+              cx={homePoint[0]}
+              cy={homePoint[1]}
+              fill="none"
+              stroke={HOME_COUNTRY_COLOR}
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+              initial={{ r: 6, opacity: 0 }}
+              animate={{ r: [6, 40], opacity: [1, 0] }}
+              // Stops by itself within 5 seconds, so it needs no stop button.
+              transition={{ duration: 1.5, repeat: 2, ease: "easeOut" }}
+              className="pointer-events-none"
+            />
+          )}
+          <AnimatePresence>
+            {drawing && !reducedMotion && home && (
+              <BorderDrawing
+                shapes={layout.shapes}
+                origin={home}
+                color={colors.markerBorder}
+                pathOf={shapePath}
+                onDone={finishDrawing}
+              />
+            )}
+          </AnimatePresence>
         </g>
       </svg>
       <MapControls onZoom={(direction) => zoomBy(direction === "in" ? 2 : 0.5)} />

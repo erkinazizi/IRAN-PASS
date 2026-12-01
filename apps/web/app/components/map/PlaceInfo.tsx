@@ -11,7 +11,7 @@ const WITHOUT_FLAG = new Set(["EH"]);
 /** Decorative: always shown next to the place's name. */
 export function PlaceFlag({ place }: { place: Place }) {
   if (!place.iso2 || WITHOUT_FLAG.has(place.iso2)) {
-    return <span aria-hidden className="h-4 w-6 shrink-0 rounded-sm bg-slate-700" />;
+    return <span aria-hidden className="h-4 w-6 shrink-0 rounded-sm bg-raised" />;
   }
   return (
     <img

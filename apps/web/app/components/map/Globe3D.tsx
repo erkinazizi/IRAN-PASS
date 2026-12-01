@@ -1,27 +1,33 @@
-import { HOME_COUNTRY_ISO2 } from "@iran-pass/shared";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { HOME_COUNTRY_COLOR, HOME_COUNTRY_ISO2 } from "@iran-pass/shared";
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 
 import { usePrefersReducedMotion } from "~/lib/device";
+import { MAP_COLORS } from "~/lib/category-visuals";
 import { createGlobeSurface, GLOBE_MARKER_RADIUS } from "~/lib/globe-surface";
 import type { Place } from "~/lib/places";
+import { useTheme } from "~/lib/theme";
 import { findPlaceAt, locatePlace } from "~/lib/world-map";
 
 import type { MapViewProps } from "./map-view-props";
 import { MapControls } from "./MapControls";
 
-const OVERVIEW_ALTITUDE = 2.2;
-const FOCUS_ALTITUDE = 1.5;
+const OVERVIEW_ALTITUDE = 1.8;
+const FOCUS_ALTITUDE = 1.6;
 const MIN_ALTITUDE = 0.3;
 const MAX_ALTITUDE = 4;
 const MOVE_MS = 1000;
 /** Easier to hit than the marker's visible size. */
 const MARKER_HIT_RADIUS = GLOBE_MARKER_RADIUS * 1.5;
 
+/** Fades out as the ring grows. */
+const ringColor = () => [HOME_COUNTRY_COLOR, `${HOME_COUNTRY_COLOR}00`];
+
 /** Loads three.js, so import it only dynamically, in the browser. */
 export default function Globe3D({ layout, filter, selectedId, onSelect, onHover }: MapViewProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<GlobeMethods>(undefined);
@@ -33,12 +39,17 @@ export default function Globe3D({ layout, filter, selectedId, onSelect, onHover 
   const [surface] = useState(createGlobeSurface);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [ready, setReady] = useState(false);
-  const [rotationWanted, setRotationWanted] = useState(true);
-  const rotating = rotationWanted && !reducedMotion && selectedId === null;
+  const [motionWanted, setMotionWanted] = useState(true);
+  /** Rotation and the ring around Iran start and stop together, with one button. */
+  const moving = motionWanted && !reducedMotion && selectedId === null;
+  const rings = useMemo(() => {
+    const home = moving ? locatePlace(layout, HOME_COUNTRY_ISO2) : null;
+    return home ? [{ lng: home[0], lat: home[1] }] : [];
+  }, [moving, layout]);
 
   useEffect(
-    () => surface.paint({ layout, filter, selectedId }),
-    [surface, layout, filter, selectedId],
+    () => surface.paint({ layout, filter, selectedId, theme }),
+    [surface, layout, filter, selectedId, theme],
   );
   useEffect(() => () => surface.dispose(), [surface]);
   useEffect(() => () => cancelAnimationFrame(hoverFrameRef.current), []);
@@ -59,9 +70,9 @@ export default function Globe3D({ layout, filter, selectedId, onSelect, onHover 
     const controls = globe.controls();
     // Scrolling must still scroll the page, so only touch screens get pinch-to-zoom.
     controls.enableZoom = window.matchMedia("(pointer: coarse)").matches;
-    controls.autoRotate = rotating;
+    controls.autoRotate = moving;
     controls.autoRotateSpeed = 0.4;
-  }, [ready, rotating]);
+  }, [ready, moving]);
 
   useEffect(() => {
     const globe = globeRef.current;
@@ -114,13 +125,13 @@ export default function Globe3D({ layout, filter, selectedId, onSelect, onHover 
         aria-label={t("map.label")}
         // The canvas measures from its left edge in both languages.
         dir="ltr"
-        onPointerDown={() => setRotationWanted(false)}
+        onPointerDown={() => setMotionWanted(false)}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => {
           cancelAnimationFrame(hoverFrameRef.current);
           onHover(null);
         }}
-        className="h-[min(100vw,70dvh,40rem)] w-full overflow-hidden"
+        className="h-[min(100cqw,75dvh,44rem)] w-full overflow-hidden"
       >
         {size.width > 0 && (
           <Globe
@@ -129,7 +140,14 @@ export default function Globe3D({ layout, filter, selectedId, onSelect, onHover 
             height={size.height}
             backgroundColor="rgba(0,0,0,0)"
             globeMaterial={surface.material}
+            atmosphereColor={MAP_COLORS[theme].atmosphere}
             atmosphereAltitude={0.12}
+            ringsData={rings}
+            ringColor={ringColor}
+            ringAltitude={0.004}
+            ringMaxRadius={14}
+            ringPropagationSpeed={5}
+            ringRepeatPeriod={1600}
             animateIn={false}
             showPointerCursor={false}
             onGlobeReady={() => setReady(true)}
@@ -144,10 +162,10 @@ export default function Globe3D({ layout, filter, selectedId, onSelect, onHover 
       </div>
       <MapControls
         onZoom={(direction) => zoomBy(direction === "in" ? 0.6 : 1 / 0.6)}
-        rotation={
+        animation={
           reducedMotion || selectedId !== null
             ? undefined
-            : { active: rotating, onToggle: () => setRotationWanted((wanted) => !wanted) }
+            : { active: moving, onToggle: () => setMotionWanted((wanted) => !wanted) }
         }
       />
     </div>

@@ -16,7 +16,7 @@ export function Legend({ floating }: { floating: boolean }) {
   return (
     <section
       aria-label={t("legend.title")}
-      className={`mt-2 rounded-xl bg-slate-900/90 p-3 text-xs ${floating ? "@4xl:absolute @4xl:start-0 @4xl:bottom-10" : ""}`}
+      className={`mt-2 rounded-xl bg-surface/90 p-3 text-xs ${floating ? "@4xl:absolute @4xl:start-0 @4xl:bottom-10" : ""}`}
     >
       <ul
         className={`grid grid-cols-2 gap-x-4 gap-y-2 @xl:grid-cols-3 ${floating ? "@4xl:grid-cols-1" : "@4xl:grid-cols-4"}`}

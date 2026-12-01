@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" fill="#B3BCE3" opacity=".22">
+  <defs>
+    <path id="khatam" d="M0-8 2.3-5.7H5.7V-2.3L8 0 5.7 2.3V5.7H2.3L0 8-2.3 5.7H-5.7V2.3L-8 0-5.7-2.3V-5.7H-2.3Z" />
+  </defs>
+  <use href="#khatam" transform="translate(612 92) scale(.9)" />
+  <use href="#khatam" transform="translate(268 356) scale(.6)" />
+  <use href="#khatam" transform="translate(520 612) scale(.75)" />
+</svg>

@@ -18,12 +18,11 @@ export default function Home() {
   const { t } = useTranslation();
 
   return (
-    <>
-      <h1 className="text-3xl font-bold sm:text-5xl">{t("home.title")}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-slate-300">{t("home.intro")}</p>
-      <div className="mt-8">
-        <VisaExplorer />
-      </div>
-    </>
+    <VisaExplorer>
+      <h1 className="text-4xl leading-tight font-extrabold text-balance ltr:tracking-tight sm:text-5xl sm:leading-tight xl:text-[2.5rem]">
+        {t("home.title")}
+      </h1>
+      <p className="mt-4 max-w-2xl text-muted sm:text-lg">{t("home.intro")}</p>
+    </VisaExplorer>
   );
 }

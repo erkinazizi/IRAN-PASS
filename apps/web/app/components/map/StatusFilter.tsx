@@ -1,23 +1,19 @@
 import { useTranslation } from "react-i18next";
 
-import { formatNumber } from "~/i18n/format";
-import { useLocale } from "~/i18n/use-locale";
 import { STATUS_GROUPS, type StatusGroup } from "~/lib/categories";
 
 import { CategoryIcon } from "./CategorySymbol";
 
 const CHIP =
-  "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-slate-600 px-4 text-sm hover:bg-slate-800 aria-pressed:border-slate-50 aria-pressed:bg-slate-50 aria-pressed:text-slate-950";
+  "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-line px-4 text-sm hover:bg-raised aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas";
 
 interface StatusFilterProps {
-  counts: Record<StatusGroup, number>;
   value: StatusGroup | null;
   onChange: (value: StatusGroup | null) => void;
 }
 
-export function StatusFilter({ counts, value, onChange }: StatusFilterProps) {
+export function StatusFilter({ value, onChange }: StatusFilterProps) {
   const { t } = useTranslation();
-  const locale = useLocale();
 
   return (
     <div
@@ -42,7 +38,7 @@ export function StatusFilter({ counts, value, onChange }: StatusFilterProps) {
           className={CHIP}
         >
           <CategoryIcon category={group} />
-          {t(`categories.${group}`)} <span>({formatNumber(locale, counts[group])})</span>
+          {t(`categories.${group}`)}
         </button>
       ))}
     </div>

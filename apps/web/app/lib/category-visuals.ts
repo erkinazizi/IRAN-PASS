@@ -1,6 +1,7 @@
 import { HOME_COUNTRY_COLOR, VISA_COLORS } from "@iran-pass/shared";
 
 import type { Category } from "./categories";
+import type { Theme } from "./theme";
 
 /** Width and height of a pattern tile. */
 export const PATTERN_SIZE = 8;
@@ -67,11 +68,31 @@ export const PATTERN_INK = {
   light: "rgb(248 250 252 / 0.45)",
 };
 
-export const MAP_COLORS = {
-  ocean: "#0f172a",
-  border: "#0f172a",
-  markerBorder: "#f8fafc",
-  selection: "#ffffff",
+interface MapColors {
+  ocean: string;
+  border: string;
+  markerBorder: string;
+  selection: string;
+  /** Glow around the globe. */
+  atmosphere: string;
+}
+
+/** Everything on the map that is not a status. These match the themes in styles/app.css. */
+export const MAP_COLORS: Record<Theme, MapColors> = {
+  dark: {
+    ocean: "#182260",
+    border: "#0b1238",
+    markerBorder: "#f1f4ff",
+    selection: "#ffffff",
+    atmosphere: "#8ea2ff",
+  },
+  light: {
+    ocean: "#bfd3f5",
+    border: "#101a45",
+    markerBorder: "#101a45",
+    selection: "#101a45",
+    atmosphere: "#5f86d9",
+  },
 };
 
 /** Opacity of places that the active filter excludes. */

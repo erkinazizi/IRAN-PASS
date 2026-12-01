@@ -1,15 +1,15 @@
 import { useTranslation } from "react-i18next";
 
 const BUTTON =
-  "flex size-11 cursor-pointer items-center justify-center rounded-full border border-slate-600 bg-slate-900/90 hover:bg-slate-800";
+  "flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/90 hover:bg-raised";
 
 interface MapControlsProps {
   onZoom: (direction: "in" | "out") => void;
   /** Globe only. Anything that moves on its own needs a way to stop it. */
-  rotation?: { active: boolean; onToggle: () => void };
+  animation?: { active: boolean; onToggle: () => void };
 }
 
-export function MapControls({ onZoom, rotation }: MapControlsProps) {
+export function MapControls({ onZoom, animation }: MapControlsProps) {
   const { t } = useTranslation();
 
   return (
@@ -30,14 +30,14 @@ export function MapControls({ onZoom, rotation }: MapControlsProps) {
       >
         <Icon d="M2 8h12" />
       </button>
-      {rotation && (
+      {animation && (
         <button
           type="button"
-          aria-label={rotation.active ? t("map.stopRotation") : t("map.startRotation")}
-          onClick={rotation.onToggle}
+          aria-label={animation.active ? t("map.stopAnimation") : t("map.startAnimation")}
+          onClick={animation.onToggle}
           className={BUTTON}
         >
-          <Icon d={rotation.active ? "M5 3v10M11 3v10" : "M4 3l9 5-9 5z"} />
+          <Icon d={animation.active ? "M5 3v10M11 3v10" : "M4 3l9 5-9 5z"} />
         </button>
       )}
     </div>

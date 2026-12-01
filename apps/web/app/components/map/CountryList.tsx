@@ -23,12 +23,12 @@ export function CountryList({ places, filter, selectedId, onSelect }: CountryLis
 
   return (
     <>
-      <p role="status" className="mb-3 text-sm text-slate-300">
+      <p role="status" className="mb-3 text-sm text-muted">
         {t("list.count", total)}
       </p>
       <table className="w-full text-start text-sm">
         <caption className="sr-only">{t("list.caption")}</caption>
-        <thead className="border-b border-slate-600 text-slate-300">
+        <thead className="border-b border-line text-muted">
           <tr>
             <th scope="col" className="py-2 pe-3 text-start font-medium">
               {t("list.country")}
@@ -45,14 +45,14 @@ export function CountryList({ places, filter, selectedId, onSelect }: CountryLis
           {visible.map((place) => (
             <tr
               key={place.id}
-              className={`border-b border-slate-800 ${place.id === selectedId ? "bg-slate-800" : ""}`}
+              className={`border-b border-line/40 ${place.id === selectedId ? "bg-raised" : ""}`}
             >
               <th scope="row" className="pe-3 text-start font-normal">
                 <button
                   type="button"
                   aria-current={place.id === selectedId ? "true" : undefined}
                   onClick={() => onSelect(place.id)}
-                  className="flex min-h-11 w-full cursor-pointer items-center gap-3 text-start underline decoration-slate-500 underline-offset-4 hover:decoration-slate-50"
+                  className="flex min-h-11 w-full cursor-pointer items-center gap-3 text-start underline decoration-line underline-offset-4 hover:decoration-ink"
                 >
                   <PlaceFlag place={place} />
                   {place.name}
@@ -63,7 +63,7 @@ export function CountryList({ places, filter, selectedId, onSelect }: CountryLis
               </td>
               <td>
                 {place.maxStayDays === null ? (
-                  <span className="text-slate-400">{t("list.notSpecified")}</span>
+                  <span className="text-muted">{t("list.notSpecified")}</span>
                 ) : (
                   t("panel.days", {
                     count: place.maxStayDays,

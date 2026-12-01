@@ -1,6 +1,15 @@
 // @vitest-environment jsdom
 import { isLocale, VISA_COLORS } from "@iran-pass/shared";
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -9,17 +18,21 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VisaExplorer } from "~/components/map/VisaExplorer";
+import { MotionRoot } from "~/components/motion/MotionRoot";
 import { LanguageSwitcher } from "~/components/ui/language-switcher";
 import { getI18n } from "~/i18n/i18n";
 import { useLocale } from "~/i18n/use-locale";
 import { DIMMED_OPACITY } from "~/lib/category-visuals";
 import { clearResources } from "~/lib/resource";
 
+import { stubMedia, stubVisibility } from "./browser-stubs";
 import { countryResponse, currentResponse, visaCountries } from "./fixtures/api";
 import { topology } from "./fixtures/topology";
 
-// jsdom has no WebGL. Globe3D has its own test.
+// jsdom has no WebGL or canvas. Both of these have their own tests.
 vi.mock("~/components/map/Globe3D", () => ({ default: () => <div>Globe</div> }));
+
+vi.mock("~/components/motion/LottieIcon", () => ({ LottieIcon: () => null }));
 
 const PERSIAN = /\p{Script=Arabic}/u;
 
@@ -37,11 +50,8 @@ const fetchMock = vi.fn<(url: string) => Promise<Response>>();
 const requested = () => fetchMock.mock.calls.map(([url]) => url);
 
 function stubDevice({ reducedMotion = false, cores = 8 } = {}) {
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: reducedMotion && query === "(prefers-reduced-motion: reduce)",
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  }));
+  stubMedia({ reducedMotion });
+  stubVisibility();
   vi.spyOn(navigator, "hardwareConcurrency", "get").mockReturnValue(cores);
 }
 
@@ -62,10 +72,12 @@ afterEach(() => {
 function Page() {
   return (
     <I18nextProvider i18n={getI18n(useLocale())}>
-      <LanguageSwitcher />
-      <main>
-        <VisaExplorer />
-      </main>
+      <MotionRoot>
+        <LanguageSwitcher />
+        <main>
+          <VisaExplorer />
+        </main>
+      </MotionRoot>
     </I18nextProvider>
   );
 }
@@ -119,7 +131,7 @@ describe("flat map", () => {
       const id = /^url\(#(.+)\)$/.exec(element.getAttribute("fill") ?? "")?.[1] ?? "";
       const pattern = map.querySelector(`pattern[id="${id}"]`);
       expect(pattern?.querySelector("rect")?.getAttribute("fill")).toMatch(/^#[0-9A-F]{6}$/);
-      expect(Number(element.getAttribute("opacity"))).toBe(
+      expect(Number(getComputedStyle(element).opacity)).toBe(
         element.getAttribute("data-category") === "online" ? 1 : DIMMED_OPACITY,
       );
     }
@@ -204,7 +216,7 @@ describe("country panel", () => {
     expect(document.activeElement).toBe(within(panel).getByRole("heading", { name: "Georgia" }));
 
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitForElementToBeRemoved(panel);
     expect(document.activeElement).toBe(opener);
     expect(router.state.location.search).toBe("?view=list");
   });
@@ -286,7 +298,7 @@ describe("search", () => {
     expect(screen.queryByRole("option")).toBeNull();
     expect(screen.getByRole("dialog", { name: "Georgia" })).toBeTruthy();
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("says when nothing matches", async () => {
@@ -294,6 +306,14 @@ describe("search", () => {
     await userEvent.type(await screen.findByRole("combobox"), "zzzz");
     expect(screen.getByText("No country found.")).toBeTruthy();
   });
+});
+
+it("removes the panel at once with reduced motion", async () => {
+  stubDevice({ reducedMotion: true });
+  open("/en?view=list&country=GE");
+  await screen.findByRole("dialog");
+  await userEvent.click(screen.getByRole("button", { name: "Close" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 100 });
 });
 
 it("keeps the selected country, view and filter when the language changes", async () => {

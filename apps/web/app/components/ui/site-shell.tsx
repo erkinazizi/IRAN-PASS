@@ -4,24 +4,45 @@ import { Link } from "react-router";
 
 import { useLocale } from "~/i18n/use-locale";
 
+import { PageTransition } from "~/components/motion/PageTransition";
+
 import { LanguageSwitcher } from "./language-switcher";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const locale = useLocale();
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-4">
+    <div className="mx-auto flex min-h-dvh max-w-[90rem] flex-col overflow-x-clip px-4 sm:px-6">
       <header className="flex items-center justify-between py-4">
-        <Link to={`/${locale}`} className="font-bold">
+        <Link to={`/${locale}`} className="flex items-center gap-2 font-bold">
+          <KhatamStar />
           {t("site.name")}
         </Link>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <LanguageSwitcher />
+        </div>
       </header>
-      <main className="grow py-8 sm:py-12">{children}</main>
-      <footer className="border-t border-slate-800 py-6 text-sm text-slate-300">
+      <main className="grow py-6 sm:py-8">
+        <PageTransition>{children}</PageTransition>
+      </main>
+      <footer className="border-t border-line/40 py-6 text-sm text-muted">
         {t("site.disclaimer")}
       </footer>
     </div>
+  );
+}
+
+/** The same eight-pointed star as in the night sky behind the page. */
+function KhatamStar() {
+  return (
+    <svg aria-hidden viewBox="-8 -8 16 16" width={18} height={18} className="text-accent">
+      <path
+        d="M0-8 2.3-5.7H5.7V-2.3L8 0 5.7 2.3V5.7H2.3L0 8-2.3 5.7H-5.7V2.3L-8 0-5.7-2.3V-5.7H-2.3Z"
+        fill="currentColor"
+      />
+    </svg>
   );
 }

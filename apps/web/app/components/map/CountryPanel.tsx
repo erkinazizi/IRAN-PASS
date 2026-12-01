@@ -1,16 +1,30 @@
 import type { VisaCountryResponse } from "@iran-pass/shared";
+import { useIsPresent } from "motion/react";
+import * as m from "motion/react-m";
 import { type RefObject, useEffect, useEffectEvent, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
+import { inlineEndOffset } from "~/components/motion/direction";
+import { LottieIcon, type LottieIconName } from "~/components/motion/LottieIcon";
 import { formatDate, formatNumber } from "~/i18n/format";
 import { useLocale } from "~/i18n/use-locale";
 import { visaCountryUrl } from "~/lib/api";
+import { type Category, categoryOf } from "~/lib/categories";
+import { useMediaQuery } from "~/lib/device";
 import type { Place } from "~/lib/places";
 import { loadResource, useResource } from "~/lib/resource";
 
 import { PlaceFlag, PlaceStatus } from "./PlaceInfo";
 
-const DETAILS = "mt-4 grid gap-4 text-sm [&_dt]:mb-1 [&_dt]:text-slate-400";
+const DETAILS = "mt-4 grid gap-4 text-sm [&_dt]:mb-1 [&_dt]:text-muted";
+
+/** An icon for what comes next: go, land, or get your passport ready. */
+const ICONS: Partial<Record<Category, LottieIconName>> = {
+  "visa-free": "check",
+  "on-arrival": "plane",
+  online: "passport",
+  required: "passport",
+};
 
 interface CountryPanelProps {
   place: Place;
@@ -29,6 +43,14 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
 
+  // Stays in the page while it animates out, but must no longer react to anything.
+  const isPresent = useIsPresent();
+  const isSidePanel = useMediaQuery("(min-width: 64rem)");
+  const hidden = isSidePanel
+    ? { opacity: 0, x: inlineEndOffset(locale, 48), y: 0 }
+    : { opacity: 1, x: 0, y: "100%" };
+  const icon = ICONS[categoryOf(place)];
+
   // No dependencies: selecting the place that is already open must also move focus here.
   useEffect(() => {
     if (!focusRequestRef.current) return;
@@ -38,7 +60,7 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
 
   const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
     // The search box handles Escape itself while its results are open.
-    if (event.key === "Escape" && !event.defaultPrevented) onClose();
+    if (isPresent && event.key === "Escape" && !event.defaultPrevented) onClose();
   });
   useEffect(() => {
     const listener = (event: KeyboardEvent) => closeOnEscape(event);
@@ -47,10 +69,14 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
   }, []);
 
   return (
-    <section
+    <m.section
       role="dialog"
       aria-labelledby={titleId}
-      className="fixed inset-x-0 bottom-0 z-20 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-slate-600 bg-slate-900 p-5 shadow-2xl lg:sticky lg:inset-x-auto lg:top-4 lg:bottom-auto lg:max-h-[calc(100dvh-2rem)] lg:rounded-2xl"
+      inert={!isPresent}
+      initial={hidden}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      exit={hidden}
+      className="fixed inset-x-0 bottom-0 z-20 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-t-2xl border border-line bg-surface p-5 shadow-2xl lg:sticky lg:inset-x-auto lg:self-start lg:top-4 lg:col-start-2 lg:row-start-2 xl:col-start-3 xl:row-span-2 xl:row-start-1 lg:bottom-auto lg:max-h-[calc(100dvh-2rem)] lg:rounded-2xl"
     >
       <div className="flex items-start gap-3">
         <span className="flex h-7 items-center">
@@ -63,7 +89,7 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
           type="button"
           aria-label={t("panel.close")}
           onClick={onClose}
-          className="-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-slate-800"
+          className="-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-raised"
         >
           <svg aria-hidden viewBox="0 0 16 16" width={16} height={16}>
             <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth={2} />
@@ -79,8 +105,10 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
         <dl className={DETAILS}>
           <div>
             <dt>{t("list.status")}</dt>
-            <dd>
+            <dd className="flex min-h-12 items-center justify-between gap-3">
               <PlaceStatus place={place} />
+              {/* The key replays the icon for each country. */}
+              {icon && <LottieIcon key={place.id} name={icon} />}
             </dd>
           </div>
           {place.maxStayDays !== null && (
@@ -103,7 +131,7 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
         </dl>
       )}
       {place.iso2 && <SourceDetails iso2={place.iso2} />}
-    </section>
+    </m.section>
   );
 }
 
@@ -116,7 +144,7 @@ function SourceDetails({ iso2 }: { iso2: string }) {
 
   if (details.status === "loading") {
     return (
-      <p role="status" className="mt-4 text-sm text-slate-400">
+      <p role="status" className="mt-4 text-sm text-muted">
         {t("panel.loadingSource")}
       </p>
     );

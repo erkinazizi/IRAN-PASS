@@ -13,9 +13,11 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { MotionRoot } from "./components/motion/MotionRoot";
 import { SiteShell } from "./components/ui/site-shell";
 import { getI18n } from "./i18n/i18n";
 import { useLocale } from "./i18n/use-locale";
+import { THEME_SCRIPT } from "./lib/theme";
 import "./styles/app.css";
 
 /** Only the active language's font is preloaded. */
@@ -28,7 +30,8 @@ export function Layout({ children }: { children: ReactNode }) {
   const locale = useLocale();
 
   return (
-    <html lang={locale} dir={LOCALE_DIRECTION[locale]}>
+    // THEME_SCRIPT may set data-theme before React starts.
+    <html lang={locale} dir={LOCALE_DIRECTION[locale]} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,12 +42,15 @@ export function Layout({ children }: { children: ReactNode }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <Meta />
         <Links />
       </head>
-      <body className="bg-slate-950 text-slate-50 antialiased">
-        <I18nextProvider i18n={getI18n(locale)}>{children}</I18nextProvider>
+      <body className="bg-canvas text-ink antialiased">
+        <I18nextProvider i18n={getI18n(locale)}>
+          <MotionRoot>{children}</MotionRoot>
+        </I18nextProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -65,7 +71,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     <SiteShell>
       <title>{title}</title>
       <h1 className="text-3xl font-bold">{title}</h1>
-      <p className="mt-4 text-slate-300">
+      <p className="mt-4 text-muted">
         {notFound ? t("error.notFoundBody") : t("error.genericBody")}
       </p>
     </SiteShell>

@@ -18,7 +18,7 @@ export function CategoryPattern({ id, category }: { id: string; category: Catego
 export function CategorySwatch({ category }: { category: Category }) {
   const id = useId();
   return (
-    <svg aria-hidden width={24} height={16} className="shrink-0 rounded-sm ring-1 ring-slate-500">
+    <svg aria-hidden width={24} height={16} className="shrink-0 rounded-sm ring-1 ring-line">
       <defs>
         <CategoryPattern id={id} category={category} />
       </defs>
@@ -37,7 +37,7 @@ export function CategoryIcon({ category }: { category: Category }) {
       width={20}
       height={20}
       style={{ backgroundColor: color }}
-      className={`shrink-0 rounded-full ring-1 ring-slate-500 ${ink === "dark" ? "text-slate-950" : "text-white"}`}
+      className={`shrink-0 rounded-full ring-1 ring-line ${ink === "dark" ? "text-slate-950" : "text-white"}`}
     >
       <path
         d={icon}

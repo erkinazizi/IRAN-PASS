@@ -20,7 +20,8 @@ export function CountrySearch({ places, onSelect }: CountrySearchProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const results = searchPlaces(places, text);
-  const hasQuery = text.trim() !== "";
+  // While the places are still loading, no match means nothing.
+  const hasQuery = places.length > 0 && text.trim() !== "";
   const expanded = open && results.length > 0;
   const active = expanded ? results[activeIndex] : undefined;
   const optionId = (place: Place) => `${listId}-${place.id}`;
@@ -50,7 +51,7 @@ export function CountrySearch({ places, onSelect }: CountrySearchProps) {
   }
 
   return (
-    <div className="relative w-full sm:max-w-xs">
+    <div className="relative w-full sm:max-w-xs xl:max-w-none">
       <input
         type="text"
         role="combobox"
@@ -72,14 +73,14 @@ export function CountrySearch({ places, onSelect }: CountrySearchProps) {
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={handleKeyDown}
-        className="min-h-11 w-full rounded-full border border-slate-600 bg-slate-900 px-4 text-start placeholder:text-slate-400"
+        className="min-h-11 w-full rounded-full border border-line bg-surface px-4 text-start placeholder:text-muted"
       />
       <ul
         id={listId}
         role="listbox"
         aria-label={t("search.results")}
         hidden={!expanded}
-        className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-900 shadow-xl"
+        className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-xl"
       >
         {results.map((place, index) => (
           <li
@@ -90,7 +91,7 @@ export function CountrySearch({ places, onSelect }: CountrySearchProps) {
             // Keeps focus in the input, so the list does not close before the click.
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => choose(place)}
-            className="flex min-h-11 cursor-pointer items-center gap-3 px-4 text-sm hover:bg-slate-800 aria-selected:bg-slate-800"
+            className="flex min-h-11 cursor-pointer items-center gap-3 px-4 text-sm hover:bg-raised aria-selected:bg-raised"
           >
             <PlaceFlag place={place} />
             <span className="grow">{place.name}</span>

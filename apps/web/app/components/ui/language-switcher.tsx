@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
           aria-current={locale === activeLocale ? "true" : undefined}
           preventScrollReset
           onClick={() => rememberLocale(locale)}
-          className="rounded-md px-3 py-1.5 text-sm hover:bg-slate-800 aria-[current]:bg-slate-800 aria-[current]:font-semibold"
+          className="rounded-md px-3 py-1.5 text-sm hover:bg-raised aria-[current]:bg-raised aria-[current]:font-semibold"
         >
           {t(`languageSwitcher.${locale}`)}
         </Link>
