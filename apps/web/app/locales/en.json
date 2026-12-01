@@ -1,0 +1,22 @@
+{
+  "site": {
+    "name": "IRAN-PASS"
+  },
+  "languageSwitcher": {
+    "label": "Choose language",
+    "fa": "فارسی",
+    "en": "English"
+  },
+  "home": {
+    "metaTitle": "Where can you go with an Iranian passport? | IRAN-PASS",
+    "metaDescription": "Visa requirements around the world for Iranian passport holders.",
+    "title": "Where can you go with an Iranian passport?",
+    "intro": "A world map of visa requirements for Iranian passport holders is coming here soon."
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "genericTitle": "Something went wrong",
+    "genericBody": "Please try again in a little while."
+  }
+}

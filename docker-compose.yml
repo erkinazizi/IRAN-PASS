@@ -1,0 +1,30 @@
+# Local development services only.
+#   docker compose up -d                   -> Postgres
+#   docker compose --profile redis up -d   -> Postgres + Redis (optional in the MVP)
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-iranpass}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iranpass}
+      POSTGRES_DB: ${POSTGRES_DB:-iranpass}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+
+volumes:
+  postgres-data:

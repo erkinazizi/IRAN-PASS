@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", "Vazirmatn Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  :root:lang(fa) {
+    --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  }
+}

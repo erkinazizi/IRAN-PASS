@@ -1,0 +1,25 @@
+import { useTranslation } from "react-i18next";
+
+import { getI18n } from "~/i18n/i18n";
+import { localeFromPathname } from "~/i18n/locale-path";
+
+import type { Route } from "./+types/home";
+
+export function meta({ location }: Route.MetaArgs) {
+  const { t } = getI18n(localeFromPathname(location.pathname));
+  return [
+    { title: t("home.metaTitle") },
+    { name: "description", content: t("home.metaDescription") },
+  ];
+}
+
+export default function Home() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold sm:text-5xl">{t("home.title")}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-slate-300">{t("home.intro")}</p>
+    </>
+  );
+}
