@@ -59,6 +59,33 @@ export function formatPeriod(locale: Locale, slug: string): string {
   return toPersianDigits(formatJalali(date, "MMMM yyyy")) + suffix;
 }
 
+const TEHRAN_TIME: Record<Locale, Intl.DateTimeFormat> = {
+  fa: tehranTime("fa-IR"),
+  en: tehranTime("en-GB"),
+};
+
+function tehranTime(locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: "Asia/Tehran",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+}
+
+/** The time in Tehran: "۱۴:۳۰" (fa) or "14:30" (en) */
+export function formatTime(locale: Locale, date: Date): string {
+  return TEHRAN_TIME[locale].format(date);
+}
+
+/** 0.125 -> "۱۲٫۵٪" (fa) or "12.5%" (en) */
+export function formatPercent(locale: Locale, value: number): string {
+  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US", {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 /** "۱۰ آذر ۱۴۰۵" (fa, Jalali) or "Dec 1, 2026" (en, Gregorian) */
 export function formatDate(locale: Locale, date: Date): string {
   const day = toTehranDay(date);

@@ -19,6 +19,15 @@ export function changesListPath(locale: Locale): string {
   return `/${locale}/changes/`;
 }
 
+export function forAgenciesPath(locale: Locale): string {
+  return `/${locale}/for-agencies/`;
+}
+
+/** Not prerendered, so it has no trailing slash. */
+export function agencyPath(locale: Locale, page?: "profile" | "buy" | "payments"): string {
+  return page ? `/${locale}/agency/${page}` : `/${locale}/agency`;
+}
+
 /** The slug is different in each language: "1405-09" (fa) and "2026-12" (en). */
 export function changesPath(locale: Locale, slug: string): string {
   return `/${locale}/changes/${slug}/`;

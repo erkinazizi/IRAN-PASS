@@ -2,10 +2,12 @@ import { DEFAULT_LOCALE, type Locale, LOCALES, type VisaExportResponse } from "@
 
 import {
   absoluteUrl,
+  agencyPath,
   changesListPath,
   changesPath,
   countriesPath,
   countryPath,
+  forAgenciesPath,
   homePath,
 } from "../app/lib/site-paths";
 
@@ -17,6 +19,7 @@ export function listPages({ countries, changes }: VisaExportResponse): PagePath[
     homePath,
     countriesPath,
     changesListPath,
+    forAgenciesPath,
     ...changes.map(
       ({ slugFa, slugEn }): PagePath =>
         (locale) =>
@@ -72,5 +75,7 @@ export function buildSitemap(siteData: VisaExportResponse, siteUrl: string | nul
 /** Without a real site URL, every canonical URL would be wrong, so nothing may be crawled. */
 export function buildRobots(siteUrl: string | null): string {
   if (!siteUrl) return "User-agent: *\nDisallow: /\n";
-  return `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\n`;
+  const hidden = ["/admin", "/go/", ...LOCALES.map((locale) => agencyPath(locale))];
+  const rules = ["Allow: /", ...hidden.map((path) => `Disallow: ${path}`)].join("\n");
+  return `User-agent: *\n${rules}\n\nSitemap: ${absoluteUrl("/sitemap.xml", siteUrl)}\n`;
 }

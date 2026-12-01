@@ -182,6 +182,11 @@
     "latest": "Latest changes",
     "seeAll": "See all changes"
   },
+  "forAgencies": {
+    "title": "For visa agencies",
+    "cta": "Are you a visa agency? Be seen here",
+    "ctaLink": "Find out more and register"
+  },
   "error": {
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you are looking for does not exist or has moved.",

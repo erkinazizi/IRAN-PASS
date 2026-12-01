@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { AdminApiError } from "~/lib/admin-api";
+import { ApiError } from "~/lib/private-api";
 
 export const BUTTON =
   "min-h-11 cursor-pointer rounded-lg border border-line px-4 text-sm hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50";
@@ -16,13 +16,18 @@ const CODES = [
   "COUNTRIES_REMOVED",
   "EMPTY",
   "NOT_FOUND",
+  "PROFILE_INCOMPLETE",
+  "PROFILE_CHANGED",
+  "INVALID_STATUS",
+  "PAYMENT_NOT_OPEN",
+  "AGENCY_NOT_VERIFIED",
+  "COUNTRY_NOT_ELIGIBLE",
 ] as const;
 
 export function ErrorText({ error }: { error: unknown }) {
   const { t } = useTranslation("admin");
   if (!error) return null;
-  const code =
-    error instanceof AdminApiError && CODES.find((candidate) => candidate === error.code);
+  const code = error instanceof ApiError && CODES.find((candidate) => candidate === error.code);
   return (
     <p role="alert" className="mt-3 font-bold text-accent">
       {code ? t(`errors.${code}`) : t("error")}

@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { PlaceFlag, PlaceStatus } from "~/components/map/PlaceInfo";
 import { formatDate } from "~/i18n/format";
-import { AdminApiError, adminRequest } from "~/lib/admin-api";
+import { adminRequest } from "~/lib/admin-api";
+import { ApiError } from "~/lib/private-api";
 import { isStale } from "~/lib/admin-entries";
 import { formatDays } from "~/lib/country-content";
 
@@ -268,7 +269,7 @@ function EntryForm({ entry, onClose, onSaved }: EntryFormProps) {
         </button>
       </div>
       <div className="sm:col-span-2">
-        {error instanceof AdminApiError && error.status === 400 ? (
+        {error instanceof ApiError && error.status === 400 ? (
           <p role="alert" className="font-bold text-accent">
             {t("form.invalid")}
           </p>

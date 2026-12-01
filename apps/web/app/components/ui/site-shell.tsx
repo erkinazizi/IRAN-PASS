@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 import { useLocale } from "~/i18n/use-locale";
 
-import { changesListPath, countriesPath } from "~/lib/site-paths";
+import { changesListPath, countriesPath, forAgenciesPath } from "~/lib/site-paths";
 import { PageTransition } from "~/components/motion/PageTransition";
 
 import { LanguageSwitcher } from "./language-switcher";
@@ -44,6 +44,9 @@ export function SiteShell({ paths, children }: SiteShellProps) {
           </Link>
           <Link to={changesListPath(locale)} className="underline underline-offset-4">
             {t("changes.title")}
+          </Link>
+          <Link to={forAgenciesPath(locale)} className="underline underline-offset-4">
+            {t("forAgencies.title")}
           </Link>
         </p>
       </footer>

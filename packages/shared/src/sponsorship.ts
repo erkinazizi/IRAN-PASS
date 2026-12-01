@@ -55,3 +55,20 @@ export const SPONSORED_STATUSES: readonly VisaStatus[] = [
   VisaStatus.E_VISA,
   VisaStatus.ETA,
 ];
+
+export function isFeaturedPosition(position: number): boolean {
+  return position === FEATURED_POSITION;
+}
+
+/**
+ * What an admin checks before verifying an agency, besides its files. Changing any of it needs a
+ * new review: otherwise, a verified agency could turn into a different one.
+ */
+export const REVIEWED_AGENCY_FIELDS = [
+  "nameFa",
+  "nameEn",
+  "websiteUrl",
+  "licenseNumber",
+  "descriptionFa",
+  "descriptionEn",
+] as const;

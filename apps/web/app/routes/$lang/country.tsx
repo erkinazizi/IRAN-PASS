@@ -5,6 +5,7 @@ import { data, Link } from "react-router";
 
 import { PlaceFlag, PlaceStatus } from "~/components/map/PlaceInfo";
 import { PAGE_SLIDE } from "~/components/motion/PageTransition";
+import { LazySponsors } from "~/components/sponsors/LazySponsors";
 import { Breadcrumbs } from "~/components/ui/breadcrumbs";
 import { CountryLinks } from "~/components/ui/country-links";
 import { formatDate, formatSnapshotYear } from "~/i18n/format";
@@ -125,6 +126,15 @@ export default function Country({ loaderData: { country } }: Route.ComponentProp
           {t("country.viewOnMap")}
         </Link>
       </p>
+
+      <LazySponsors
+        key={iso2}
+        iso2={iso2}
+        name={name}
+        status={status}
+        heading="h2"
+        className="mt-12 border-y border-line/40 py-6"
+      />
 
       {documents.length > 0 && (
         <Section title={t("country.documents.title")}>

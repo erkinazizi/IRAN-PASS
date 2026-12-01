@@ -22,6 +22,15 @@ export function changesUrl(slug: string, locale: Locale): string {
   return `${API_URL}/api/changes/${slug}?lang=${locale}`;
 }
 
+export const impressionUrl = `${API_URL}/api/events/impression`;
+export const reportUrl = `${API_URL}/api/reports`;
+export const pricesUrl = `${API_URL}/api/sponsorship-prices`;
+
+/** The only link to a sponsor's website. It counts the click. */
+export function sponsorLinkUrl(sponsorshipId: number): string {
+  return `${API_URL}/go/${sponsorshipId}`;
+}
+
 export function visaCountryUrl(iso2: string, locale: Locale): string {
   return `${API_URL}/api/visa/${iso2}?lang=${locale}`;
 }

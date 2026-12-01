@@ -1,6 +1,6 @@
 import {
   type Currency,
-  FEATURED_POSITION,
+  isFeaturedPosition,
   type Locale,
   SPONSORED_STATUSES,
   type SlotsResponse,
@@ -17,8 +17,6 @@ import type { PaymentGateway } from "./payments/gateway";
 import { type DatabaseOrTransaction, findLatestPublishedSnapshot } from "./snapshots";
 
 type CountryRow = typeof countries.$inferSelect;
-
-export const isFeatured = (position: number) => position === FEATURED_POSITION;
 
 /** The countries that have sponsors, according to the published snapshot. */
 export async function findEligibleCountries(db: DatabaseOrTransaction): Promise<Set<string>> {
@@ -178,7 +176,7 @@ export async function getSlots(
       );
       return {
         position,
-        isFeatured: isFeatured(position),
+        isFeatured: isFeaturedPosition(position),
         state,
         availableFrom: availableFrom?.toISOString() ?? null,
       };

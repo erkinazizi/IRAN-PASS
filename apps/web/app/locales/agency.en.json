@@ -1,0 +1,230 @@
+{
+  "loading": "Loading…",
+  "retry": "Try again",
+  "save": "Save",
+  "saving": "Saving…",
+  "saved": "Saved.",
+  "currency": {
+    "IRR": "{{amount}} rials",
+    "USDT": "{{amount}} USDT"
+  },
+  "currencyName": {
+    "IRR": "Iranian rials",
+    "USDT": "USDT"
+  },
+  "months_one": "{{formatted}} month",
+  "months_other": "{{formatted}} months",
+  "featured": "Featured slot",
+  "normal": "Standard slot",
+  "slot": "{{type}} (no. {{position}})",
+  "tier": {
+    "A": "Tier A",
+    "B": "Tier B",
+    "C": "Tier C"
+  },
+  "agencyStatus": {
+    "PENDING": "Waiting for review",
+    "VERIFIED": "Verified",
+    "SUSPENDED": "Suspended",
+    "REJECTED": "Rejected"
+  },
+  "sponsorshipStatus": {
+    "PENDING_PAYMENT": "Waiting for payment",
+    "ACTIVE": "Active",
+    "SCHEDULED": "Starts later",
+    "EXPIRED": "Ended",
+    "CANCELLED": "Cancelled",
+    "HIDDEN": "Active, not shown"
+  },
+  "paymentStatus": {
+    "PENDING": "Waiting for payment",
+    "REVIEW": "Receipt under review",
+    "PAID": "Paid",
+    "FAILED": "Cancelled",
+    "REFUNDED": "Refunded"
+  },
+  "prices": {
+    "caption": "Slot prices",
+    "tier": "Country tier",
+    "type": "Slot type",
+    "none": "No prices have been published yet. You can already register.",
+    "error": "The prices could not be loaded."
+  },
+  "account": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Password (at least 12 characters)",
+    "loginTitle": "Agency login",
+    "login": "Log in",
+    "logout": "Log out",
+    "noAccount": "No account yet? Register",
+    "hasAccount": "Already have an account? Log in",
+    "registerTitle": "Register",
+    "register": "Register",
+    "wrong": "The email or password is wrong.",
+    "invalid": "Some details are not valid. Check the email, password and names."
+  },
+  "landing": {
+    "metaTitle": "Sponsored slots for visa agencies | IRAN-PASS",
+    "metaDescription": "Your name, logo and link on the pages of countries where Iranian passport holders need a visa.",
+    "title": "Your agency, next to each country’s visa information",
+    "intro": "Your name, logo and link appear on the map and on the pages of the countries you choose.",
+    "benefits": {
+      "where": {
+        "title": "In the right place",
+        "text": "Slots are only for countries that need a visa, an e-visa or an ETA."
+      },
+      "languages": {
+        "title": "Persian and English",
+        "text": "One slot at one price, in both languages of the site."
+      },
+      "report": {
+        "title": "Daily reports",
+        "text": "See views, clicks and click rates for every country and day."
+      },
+      "trust": {
+        "title": "Checked first",
+        "text": "We check every agency’s details and documents before it is shown. Every slot has the “Sponsored” label."
+      }
+    },
+    "howTitle": "How it works",
+    "how": {
+      "1": "Register, complete your profile and upload your license.",
+      "2": "Wait for us to check your agency.",
+      "3": "Choose countries, slots and a duration, then pay.",
+      "4": "Your slots start once we confirm the payment."
+    },
+    "pricesTitle": "Prices",
+    "pricesIntro": "The price of a slot depends on the country’s tier, the slot type and the duration. You see each country’s tier when you buy."
+  },
+  "nav": {
+    "label": "Agency pages",
+    "overview": "Dashboard",
+    "profile": "Profile",
+    "buy": "Buy slots",
+    "payments": "Invoices and payments"
+  },
+  "metaTitle": "Agency dashboard | IRAN-PASS",
+  "notice": {
+    "PENDING": "Your agency is waiting for review. Complete your profile and upload your license. Until it is verified, you cannot buy slots, and any slots you have are not shown.",
+    "REJECTED": "Your application was rejected. If you correct your profile or documents, we will review it again.",
+    "SUSPENDED": "Your account is suspended, and your slots are not shown."
+  },
+  "profile": {
+    "title": "Agency profile",
+    "reviewWarning": "If you change a name, the website, the license number, a description, the logo or the license file, we have to check your agency again. Until then, your slots are not shown, and their time is not extended.",
+    "confirm": "Your agency will be checked again, and your slots will not be shown until then. Continue?",
+    "nameFa": "Name in Persian",
+    "nameEn": "Name in English",
+    "websiteUrl": "Website (needed for verification)",
+    "phone": "Phone",
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "city": "City",
+    "licenseNumber": "License number",
+    "descriptionFa": "Description in Persian (up to 300 characters)",
+    "descriptionEn": "Description in English (up to 300 characters)",
+    "missingEn": "Without an English description, the English site only shows your name and logo.",
+    "languages": "Languages you support",
+    "locale": "Language of emails",
+    "publicTitle": "Public details",
+    "privateTitle": "Contact and license details (private)",
+    "invalid": "Some details are not valid. The website needs its full address (such as https://example.com), and the English fields cannot contain Persian text."
+  },
+  "files": {
+    "title": "Files",
+    "logo": "Logo (PNG or JPG, up to 1 MB)",
+    "license": "License (PDF, PNG or JPG, up to 5 MB, needed for verification)",
+    "licenseNote": "Only you and the site’s admins can see your license.",
+    "receipt": "Payment receipt (PDF, PNG or JPG, up to 5 MB)",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "uploaded": "The file was uploaded.",
+    "view": "View the current file",
+    "none": "No file yet."
+  },
+  "overview": {
+    "title": "Your slots",
+    "empty": "You do not have any slots yet.",
+    "country": "Country",
+    "slot": "Slot",
+    "period": "Period",
+    "status": "Status",
+    "dates": "{{start}} to {{end}}",
+    "unpaidPeriod": "{{months}} from when the payment is confirmed",
+    "renew": "Your slot for {{country}} ends on {{date}}.",
+    "renewLink": "Renew it",
+    "hidden": "Your slot for {{country}} is not shown, because its visa status changed and it no longer has sponsored slots. Please contact us."
+  },
+  "stats": {
+    "title": "Views and clicks",
+    "note": "Each visitor counts only once a day for each slot. Days are in Tehran time.",
+    "period": "Period",
+    "days": "Last {{formatted}} days",
+    "country": "Country",
+    "allCountries": "All countries",
+    "date": "Day",
+    "impressions": "Views",
+    "clicks": "Clicks",
+    "ctr": "Click rate",
+    "byCountry": "By country",
+    "byDay": "By day",
+    "total": "Total",
+    "empty": "There are no views or clicks in this period."
+  },
+  "buy": {
+    "title": "Buy slots",
+    "notVerified": "You can buy slots once your agency is verified.",
+    "country": "Country",
+    "chooseCountry": "Choose a country",
+    "noCountries": "No country has any slots right now.",
+    "slot": "Slot",
+    "duration": "Duration and price",
+    "state": {
+      "free": "Free",
+      "renewal": "Your current slot; the new period starts on {{date}}",
+      "taken": "Taken",
+      "takenUntil": "Taken until {{date}}"
+    },
+    "noPrice": "This slot has no price yet, so it cannot be bought.",
+    "noSlots": "This country has no slots.",
+    "add": "Add to order",
+    "remove": "Remove",
+    "order": "Your order",
+    "emptyOrder": "You have not chosen anything yet.",
+    "total": "Total",
+    "currencyNote": "To change the currency, empty your order.",
+    "submit": "Place order",
+    "dueNote": "We keep the slots for you for {{hours}} hours. Pay and upload your receipt before then."
+  },
+  "payments": {
+    "title": "Invoices and payments",
+    "empty": "You do not have any orders yet.",
+    "number": "Order {{number}}",
+    "created": "Ordered on {{date}}",
+    "due": "Pay and upload your receipt by {{date}} at {{time}}, Tehran time",
+    "paidAt": "Paid on {{date}}",
+    "howToPay": "How to pay",
+    "noInstructions": "Payment details are not available right now. Contact us before you pay.",
+    "review": "We have your receipt. Your slots start once we have checked the payment.",
+    "cancel": "Cancel order",
+    "cancelConfirm": "This cancels the order and frees its slots. If you have already paid, upload the receipt instead. Continue?",
+    "receipt": "View the receipt"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "tooMany": "Too many attempts. Please try again in a minute.",
+    "EMAIL_TAKEN": "There is already an account with this email.",
+    "FILE_INVALID": "This file cannot be used. Check its type and size.",
+    "AGENCY_NOT_VERIFIED": "Your agency is not verified yet.",
+    "COUNTRY_NOT_ELIGIBLE": "One of these countries no longer has sponsored slots.",
+    "SLOT_TAKEN": "One of these slots is no longer free. Remove it and choose another one.",
+    "PRICE_MISSING": "One of these slots no longer has a price.",
+    "CURRENCY_UNAVAILABLE": "This currency cannot be used right now.",
+    "TOO_MANY_ORDERS": "You have too many unpaid orders. Pay or cancel one first.",
+    "PAYMENT_NOT_OPEN": "This order is no longer open. Reload the page.",
+    "RECEIPT_UPLOADED": "You cannot cancel an order after uploading a receipt.",
+    "GATEWAY_FAILED": "The payment could not be started. Please try again.",
+    "NOT_FOUND": "Not found."
+  }
+}

@@ -47,6 +47,7 @@ export function countryResponse(iso2: string, lang: Locale): VisaCountryResponse
       ...country,
       sourceUrl: isGeorgia ? "https://example.com/georgia" : null,
       verifiedAt: isGeorgia ? "2026-11-30T08:00:00.000Z" : null,
+      sponsors: [],
     },
   };
 }

@@ -2,7 +2,7 @@ import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router";
 
-import { AdminApiError, type AdminData } from "~/lib/admin-api";
+import { ApiError, type RemoteData } from "~/lib/private-api";
 
 import { BUTTON, ErrorText } from "./ui";
 
@@ -12,7 +12,7 @@ export interface AdminContext {
 }
 
 interface AdminQueryProps<T> {
-  result: AdminData<T>;
+  result: RemoteData<T>;
   reload: () => Promise<void>;
   children: (data: T) => ReactNode;
 }
@@ -22,9 +22,7 @@ export function AdminQuery<T>({ result, reload, children }: AdminQueryProps<T>) 
   const { t } = useTranslation("admin");
   const { onSessionEnd } = useOutletContext<AdminContext>();
   const sessionEnded =
-    result.status === "error" &&
-    result.error instanceof AdminApiError &&
-    result.error.status === 401;
+    result.status === "error" && result.error instanceof ApiError && result.error.status === 401;
 
   useEffect(() => {
     if (sessionEnded) void onSessionEnd();

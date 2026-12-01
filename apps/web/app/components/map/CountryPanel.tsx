@@ -7,6 +7,7 @@ import { Link } from "react-router";
 
 import { inlineEndOffset } from "~/components/motion/direction";
 import { LottieIcon, type LottieIconName } from "~/components/motion/LottieIcon";
+import { LazySponsors } from "~/components/sponsors/LazySponsors";
 import { formatDate, formatNumber } from "~/i18n/format";
 import { useLocale } from "~/i18n/use-locale";
 import { visaCountryUrl } from "~/lib/api";
@@ -133,6 +134,17 @@ export function CountryPanel({ place, focusRequestRef, onClose }: CountryPanelPr
         </dl>
       )}
       {place.iso2 && <SourceDetails iso2={place.iso2} />}
+      {place.iso2 && place.status && (
+        <LazySponsors
+          // Otherwise, a half-written report could move to the next country's sponsor.
+          key={place.iso2}
+          iso2={place.iso2}
+          name={place.name}
+          status={place.status}
+          heading="h3"
+          className="mt-6 border-t border-line/40 pt-4"
+        />
+      )}
       {place.slug && (
         <p className="mt-4 text-sm">
           <Link

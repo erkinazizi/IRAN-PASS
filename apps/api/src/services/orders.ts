@@ -5,6 +5,7 @@ import {
   type AgencyPayment,
   type Currency,
   currencySchema,
+  isFeaturedPosition,
   type Locale,
   MAX_OPEN_ORDERS,
   type OrderRequest,
@@ -30,14 +31,7 @@ import { AppError } from "./errors";
 import { saveFile, toFileUrl } from "./files";
 import type { PaymentGateway, PaymentResult } from "./payments/gateway";
 import { MANUAL_GATEWAY_ID } from "./payments/manual";
-import {
-  findEligibleCountries,
-  findGateway,
-  findHolders,
-  getSlotState,
-  isFeatured,
-  listPrices,
-} from "./slots";
+import { findEligibleCountries, findGateway, findHolders, getSlotState, listPrices } from "./slots";
 import type { DatabaseOrTransaction } from "./snapshots";
 
 // Two agencies must never get the same slot, so everything that takes or frees one first locks its
@@ -141,7 +135,7 @@ export async function createOrder(
       const price = prices.find(
         (candidate) =>
           candidate.tier === country.tier &&
-          candidate.isFeatured === isFeatured(position) &&
+          candidate.isFeatured === isFeaturedPosition(position) &&
           candidate.months === months,
       );
       if (!price) throw new AppError("PRICE_MISSING");
@@ -149,7 +143,7 @@ export async function createOrder(
         agencyId,
         countryIso2,
         position,
-        isFeatured: isFeatured(position),
+        isFeatured: isFeaturedPosition(position),
         months,
         startsAt: availableFrom,
         endsAt: addMonths(availableFrom, months),

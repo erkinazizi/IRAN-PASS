@@ -1,0 +1,36 @@
+{
+  "title": "Visa agencies: {{name}}",
+  "label": "Sponsored",
+  "featured": "Featured",
+  "note": "These agencies paid to be shown here.",
+  "languages": "Languages: {{languages}}",
+  "newTab": "(opens in a new tab)",
+  "language": {
+    "fa": "Persian",
+    "en": "English",
+    "ar": "Arabic",
+    "tr": "Turkish",
+    "ru": "Russian",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "zh": "Chinese"
+  },
+  "report": {
+    "open": "Report this agency",
+    "reason": "What is the problem?",
+    "reasons": {
+      "fraud": "Fraud or a scam",
+      "false-information": "False information",
+      "broken-link": "The link does not work",
+      "other": "Something else"
+    },
+    "details": "Details (optional)",
+    "detailsHint": "Please do not write passport or payment details here.",
+    "send": "Send report",
+    "cancel": "Cancel",
+    "sent": "Thank you. We will look at your report.",
+    "error": "Your report could not be sent. Please try again in a minute."
+  }
+}

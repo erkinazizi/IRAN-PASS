@@ -1,12 +1,13 @@
 import type { AdminUser } from "@iran-pass/shared";
 import { type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 
 import { BUTTON, ErrorText, INPUT, PRIMARY_BUTTON } from "~/components/admin/ui";
 import { ThemeToggle } from "~/components/ui/theme-toggle";
 import { getI18n } from "~/i18n/i18n";
-import { AdminApiError, adminRequest, useAdminData } from "~/lib/admin-api";
+import { adminRequest, useAdminData } from "~/lib/admin-api";
+import { ApiError } from "~/lib/private-api";
 import admin from "~/locales/admin.fa.json";
 
 // The admin pages are only in Persian (PLAN.md section 7.3), and only they load this text. It
@@ -18,14 +19,21 @@ export function meta() {
   return [{ title: i18n.t("admin:title") }, { name: "robots", content: "noindex, nofollow" }];
 }
 
+const PAGES = [
+  ["snapshots", "snapshots"],
+  ["agencies", "agencies"],
+  ["payments", "payments"],
+  ["sponsorships", "sponsorships"],
+  ["reports", "reports"],
+  ["settings", "sponsor-settings"],
+] as const;
+
 /** Everything inside loads in the browser and needs a session, so the HTML has no private data. */
 export default function AdminLayout() {
   const { t } = useTranslation("admin");
   const { result, reload } = useAdminData<AdminUser>("/me");
   const loggedOut =
-    result.status === "error" &&
-    result.error instanceof AdminApiError &&
-    result.error.status === 401;
+    result.status === "error" && result.error instanceof ApiError && result.error.status === 401;
 
   async function logOut() {
     try {
@@ -51,6 +59,22 @@ export default function AdminLayout() {
           </>
         )}
       </header>
+      {result.status === "ready" && (
+        <nav
+          aria-label={t("nav.label")}
+          className="flex gap-1 overflow-x-auto border-b border-line/40"
+        >
+          {PAGES.map(([name, path]) => (
+            <NavLink
+              key={name}
+              to={`/admin/${path}`}
+              className="flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm whitespace-nowrap aria-[current]:border-accent aria-[current]:font-bold"
+            >
+              {t(`nav.${name}`)}
+            </NavLink>
+          ))}
+        </nav>
+      )}
       <main className="py-6">
         {result.status === "loading" && <p role="status">{t("loading")}</p>}
         {loggedOut && <LoginForm onLogin={reload} />}
@@ -75,7 +99,7 @@ function LoginForm({ onLogin }: { onLogin: () => Promise<void> }) {
   const [password, setPassword] = useState("");
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
-  const status = error instanceof AdminApiError ? error.status : null;
+  const status = error instanceof ApiError ? error.status : null;
 
   async function logIn(event: FormEvent) {
     event.preventDefault();

@@ -181,7 +181,7 @@ describe("sitemap and robots.txt", () => {
       contentType: "application/xml",
     }).window;
     const urls = [...document.getElementsByTagName("url")];
-    const pages = 3 + siteData.changes.length + siteData.countries.length;
+    const pages = 4 + siteData.changes.length + siteData.countries.length;
     expect(urls).toHaveLength(pages * 2);
 
     for (const url of urls) {
@@ -201,7 +201,12 @@ describe("sitemap and robots.txt", () => {
 
   it("only lets search engines in once there is a real site URL", () => {
     expect(buildRobots(SITE)).toContain(`Sitemap: ${SITE}/sitemap.xml`);
-    expect(buildRobots(SITE).match(/Disallow.*/g)).toEqual(["Disallow: /admin"]);
+    expect(buildRobots(SITE).match(/Disallow.*/g)).toEqual([
+      "Disallow: /admin",
+      "Disallow: /go/",
+      "Disallow: /fa/agency",
+      "Disallow: /en/agency",
+    ]);
     expect(buildRobots(null)).toBe("User-agent: *\nDisallow: /\n");
   });
 });

@@ -7,6 +7,7 @@ import {
   type agencyRegisterRequestSchema,
   type AgencyProfile,
   agencySchema,
+  REVIEWED_AGENCY_FIELDS,
 } from "@iran-pass/shared";
 import { and, asc, count, desc, eq, isNull, sql } from "drizzle-orm";
 import type { z } from "zod";
@@ -22,19 +23,6 @@ import { hashPassword } from "./passwords";
 import type { DatabaseOrTransaction } from "./snapshots";
 
 type AgencyRow = typeof agencies.$inferSelect;
-
-/**
- * What an admin checks. Changing any of it sends the agency back for review, which hides its
- * sponsorships: otherwise, a verified agency could turn into a different one.
- */
-const REVIEWED_FIELDS = [
-  "nameFa",
-  "nameEn",
-  "websiteUrl",
-  "licenseNumber",
-  "descriptionFa",
-  "descriptionEn",
-] as const satisfies (keyof AgencyProfile & keyof AgencyRow)[];
 
 /** A suspended agency stays suspended, whatever it changes. */
 function reviewAgain(agency: AgencyRow) {
@@ -101,7 +89,8 @@ export async function updateAgency(
 ): Promise<void> {
   await db.transaction(async (tx) => {
     const agency = await lockAgency(tx, id);
-    const needsReview = REVIEWED_FIELDS.some((field) => agency[field] !== values[field]);
+    // This hides its sponsorships until an admin has checked it again.
+    const needsReview = REVIEWED_AGENCY_FIELDS.some((field) => agency[field] !== values[field]);
     await tx
       .update(agencies)
       .set({ ...values, ...(needsReview ? reviewAgain(agency) : {}) })
