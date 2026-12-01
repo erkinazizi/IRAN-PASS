@@ -10,6 +10,11 @@ export default defineConfig({
         // Playwright runs e2e/*.spec.ts.
         test: { name: "web", root: "./apps/web", include: ["test/**/*.test.{ts,tsx}"] },
       },
+      {
+        // The video uses the website's code.
+        resolve: { alias: { "~": new URL("./apps/web/app", import.meta.url).pathname } },
+        test: { name: "video", root: "./apps/video" },
+      },
     ],
   },
 });

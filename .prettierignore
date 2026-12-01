@@ -6,6 +6,7 @@ build/
 .react-router/
 coverage/
 test-results/
+apps/video/out/
 PLAN.md
 CLAUDE.md
 apps/api/src/db/migrations/

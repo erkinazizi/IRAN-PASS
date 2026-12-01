@@ -101,6 +101,38 @@ all visitors count as one. The proxy must send both `/api/` and `/go/` to the AP
 has its own address. Uploaded files are in the database, so database backups include them and must
 be kept private.
 
+### Monthly video and Telegram post
+
+After publishing a month's changes, start the API and run:
+
+```bash
+pnpm video:render
+```
+
+It makes a silent 15-second video (1080x1920) in Persian and in English, in `apps/video/out`. Add
+`--lang fa` or `--lang en` for one language, `--period 1405-09` for an older month, or `--gif` for
+smaller, shareable GIFs. The video shows up to 6 changes, in the order of the changes page, and says
+how many more there are. It never uses drafts, and it stops if there are no changes.
+
+The first run downloads the browser that Remotion renders with (about 150 MB). Remotion is free for
+individuals and small companies only, so check [its license](https://www.remotion.dev/docs/license)
+before using it for a company.
+
+To post on Telegram, copy `apps/video/.env.example` to `apps/video/.env` and fill it in. Then:
+
+```bash
+pnpm video:telegram --lang fa --video          # only shows the post
+pnpm video:telegram --lang fa --video --send   # posts it in public
+```
+
+Without `--video`, it only posts text. It never posts without `--send`, and never tries again by
+itself. If there was no answer, check the channel before sending again. Running it twice posts twice.
+
+`pnpm video:studio` opens a preview for editing the video. Other devices on your network can reach
+the Studio while it is open, so do not use it on public Wi-Fi.
+
+If you render with made-up data, delete the result: its file name looks like a real month's.
+
 The public endpoints take `?lang=fa|en` (default `fa`) and return 404 until a snapshot is
 published:
 

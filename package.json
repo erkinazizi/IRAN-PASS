@@ -18,11 +18,14 @@
     "db:seed": "pnpm --filter @iran-pass/api db:seed",
     "visa:import": "pnpm --filter @iran-pass/api visa:import",
     "visa:publish-first": "pnpm --filter @iran-pass/api visa:publish-first",
-    "i18n:check": "pnpm --filter @iran-pass/web i18n:check",
+    "i18n:check": "pnpm -r i18n:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "admin:save": "pnpm --filter @iran-pass/api admin:save",
-    "test:e2e": "pnpm --filter @iran-pass/web test:e2e"
+    "test:e2e": "pnpm --filter @iran-pass/web test:e2e",
+    "video:render": "pnpm --filter @iran-pass/video run render",
+    "video:telegram": "pnpm --filter @iran-pass/video run telegram",
+    "video:studio": "pnpm --filter @iran-pass/video run studio"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

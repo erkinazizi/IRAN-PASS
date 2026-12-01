@@ -1,0 +1,14 @@
+{
+  "kicker": "Iranian passport",
+  "title": "Visa changes",
+  "more_one": "+ {{formatted}} more change on the site",
+  "more_other": "+ {{formatted}} more changes on the site",
+  "seeAll": "See every country on the map",
+  "disclaimer": "This is only a guide. Check with the embassy before you travel.",
+  "post": {
+    "title": "Visa changes for Iranian passport holders: {{period}}",
+    "item": "{{name}}: {{before}} → {{after}}",
+    "state": "{{status}} ({{stay}})",
+    "link": "All changes: {{url}}"
+  }
+}

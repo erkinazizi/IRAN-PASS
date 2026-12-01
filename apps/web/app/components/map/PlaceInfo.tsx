@@ -1,16 +1,14 @@
 import { useTranslation } from "react-i18next";
 
 import { categoryOf } from "~/lib/categories";
+import { hasFlag } from "~/lib/flags";
 import type { Place } from "~/lib/places";
 
 import { CategoryIcon } from "./CategorySymbol";
 
-/** The available Western Sahara flag belongs to one side of the dispute, so none is shown. */
-const WITHOUT_FLAG = new Set(["EH"]);
-
 /** Decorative: always shown next to the place's name. */
 export function PlaceFlag({ place }: { place: Pick<Place, "iso2"> }) {
-  if (!place.iso2 || WITHOUT_FLAG.has(place.iso2)) {
+  if (!hasFlag(place.iso2)) {
     return <span aria-hidden className="h-4 w-6 shrink-0 rounded-sm bg-raised" />;
   }
   return (
