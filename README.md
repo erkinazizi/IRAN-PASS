@@ -87,6 +87,13 @@ The country tiers start as in `PLAN.md` section 8.1. They can be changed on the 
 4. Visitors see the sponsor, always with its label. A sponsor whose time is over or whose agency is
    suspended disappears at once. Visitors can report agencies to the admins.
 
+Sign-ups need no email confirmation, so the API limits accounts that nobody has checked yet. Up to
+`MAX_DAILY_SIGNUPS` new agency accounts a day are allowed in total (default 50). Agencies that are
+not verified can store up to `MAX_UNVERIFIED_STORAGE_MB` of logos and licenses together (default
+500). When a limit is reached, agencies see a message to try again later. Someone creating many
+accounts can still use up the day's sign-ups, so check the agency list if real agencies say they
+cannot register.
+
 To add a payment service, implement `PaymentGateway` (`apps/api/src/services/payments/gateway.ts`)
 and add it to `DEFAULT_GATEWAYS`.
 

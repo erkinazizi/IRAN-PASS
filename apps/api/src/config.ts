@@ -3,6 +3,11 @@ import { z } from "zod";
 /** Copying .env.example leaves unused settings empty, which means not set. */
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+const positiveInt = (fallback: number) =>
+  z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.coerce.number().int().positive().max(1_000_000).default(fallback),
+  );
 const httpsUrl = z.url({ protocol: /^https$/ });
 /** Plain http is fine only on this machine, e.g. for tests. */
 const sourceUrl = z.union([
@@ -39,6 +44,13 @@ const configSchema = z
     /** For renewal reminders, e.g. smtps://user:password@smtp.example.com. Needs MAIL_FROM too. */
     SMTP_URL: optional(z.url({ protocol: /^smtps?$/ })),
     MAIL_FROM: optional(z.string()),
+    /**
+     * New agency accounts allowed per day (Tehran time), from all visitors together. Sign-ups need
+     * no email confirmation, so this stops anyone from creating accounts without limit.
+     */
+    MAX_DAILY_SIGNUPS: positiveInt(50),
+    /** Megabytes of logos and licenses that agencies that are not verified can store, in total. */
+    MAX_UNVERIFIED_STORAGE_MB: positiveInt(500),
   })
   .refine((config) => (config.SMTP_URL === undefined) === (config.MAIL_FROM === undefined), {
     path: ["MAIL_FROM"],

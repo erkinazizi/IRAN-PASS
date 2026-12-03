@@ -8,7 +8,9 @@ import { ApiError, type RemoteData } from "~/lib/private-api";
 
 const CODES = [
   "EMAIL_TAKEN",
+  "SIGNUPS_PAUSED",
   "FILE_INVALID",
+  "STORAGE_FULL",
   "AGENCY_NOT_VERIFIED",
   "COUNTRY_NOT_ELIGIBLE",
   "SLOT_TAKEN",

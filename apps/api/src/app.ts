@@ -48,6 +48,10 @@ export async function buildApp(
     prefix: "/api/agency",
     webOrigin: config.WEB_ORIGIN,
     gateways,
+    limits: {
+      maxDailySignups: config.MAX_DAILY_SIGNUPS,
+      maxUnverifiedBytes: config.MAX_UNVERIFIED_STORAGE_MB * 1024 * 1024,
+    },
   });
   await app.register(paymentRoutes, { prefix: "/api/payments", gateways });
   await app.register(adminRoutes, {

@@ -8,7 +8,9 @@ export type AppErrorCode =
   | "EMPTY"
   // Agencies
   | "EMAIL_TAKEN"
+  | "SIGNUPS_PAUSED"
   | "FILE_INVALID"
+  | "STORAGE_FULL"
   | "PROFILE_INCOMPLETE"
   | "PROFILE_CHANGED"
   | "INVALID_STATUS"
@@ -26,6 +28,9 @@ export type AppErrorCode =
 const STATUS_CODES: Partial<Record<AppErrorCode, number>> = {
   NOT_FOUND: 404,
   FILE_INVALID: 400,
+  // The site's own limits, not something the person did wrong.
+  SIGNUPS_PAUSED: 503,
+  STORAGE_FULL: 503,
   GATEWAY_FAILED: 502,
 };
 

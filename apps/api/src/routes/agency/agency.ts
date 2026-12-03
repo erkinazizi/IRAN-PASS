@@ -12,6 +12,7 @@ import {
 import type { FastifyPluginAsync, FastifyRequest } from "fastify";
 
 import {
+  type AgencyLimits,
   findAgencyId,
   getAgency,
   registerAgency,
@@ -35,11 +36,12 @@ import { SessionManager } from "../session";
 interface AgencyRoutesOptions {
   webOrigin: string;
   gateways: readonly PaymentGateway[];
+  limits: AgencyLimits;
 }
 
 export const agencyRoutes: FastifyPluginAsync<AgencyRoutesOptions> = async (
   app,
-  { webOrigin, gateways },
+  { webOrigin, gateways, limits },
 ) => {
   const session = new SessionManager(app.db, "AGENCY", "agency", webOrigin);
   app.addHook("onRequest", session.checkOrigin);
@@ -49,7 +51,7 @@ export const agencyRoutes: FastifyPluginAsync<AgencyRoutesOptions> = async (
   app.post("/login", passwordLimit, session.logIn);
   app.post("/register", passwordLimit, async (request, reply) => {
     const values = parse(agencyRegisterRequestSchema, request.body);
-    const { token, user } = await registerAgency(app.db, values);
+    const { token, user } = await registerAgency(app.db, values, limits);
     return session.setToken(reply, token).code(201).send(user);
   });
 
@@ -124,13 +126,13 @@ export const agencyRoutes: FastifyPluginAsync<AgencyRoutesOptions> = async (
 
       uploads.post("/documents", uploadLimit, async (request, reply) => {
         const agencyId = await getAgencyId(request);
-        await replaceAgencyFile(app.db, agencyId, "LICENSE", getFile(request));
+        await replaceAgencyFile(app.db, agencyId, "LICENSE", getFile(request), limits);
         return reply.code(204).send();
       });
 
       uploads.post("/logo", uploadLimit, async (request, reply) => {
         const agencyId = await getAgencyId(request);
-        await replaceAgencyFile(app.db, agencyId, "LOGO", getFile(request));
+        await replaceAgencyFile(app.db, agencyId, "LOGO", getFile(request), limits);
         return reply.code(204).send();
       });
 

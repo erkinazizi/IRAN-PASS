@@ -239,6 +239,11 @@ describe("accounts", () => {
     await submit();
     expect((await screen.findByRole("alert")).textContent).toContain("پیش‌تر");
     expect(onRegister).not.toHaveBeenCalled();
+    // The site's daily limit is not the generic error.
+    fail = () => Response.json({ code: "SIGNUPS_PAUSED" }, { status: 503 });
+    await submit();
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("فردا"));
+    expect(onRegister).not.toHaveBeenCalled();
     fail = () => undefined;
     await submit();
     await waitFor(() => expect(onRegister).toHaveBeenCalledOnce());

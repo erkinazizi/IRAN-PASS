@@ -16,7 +16,7 @@ import {
   sponsorCountrySchema,
   visaCountryResponseSchema,
 } from "@iran-pass/shared";
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import type { FastifyInstance, InjectOptions } from "fastify";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -38,6 +38,7 @@ import {
 } from "../src/db/schema";
 import { seedCountries } from "../src/db/seed";
 import { runDailySponsorships } from "../src/jobs/daily-sponsorships";
+import { registerAgency, replaceAgencyFile } from "../src/services/agencies";
 import { saveAdmin } from "../src/services/auth";
 import { addDays, addMonths, getTehranDay } from "../src/services/dates";
 import { detectType } from "../src/services/files";
@@ -117,6 +118,8 @@ beforeAll(async () => {
       SYNC_TOKEN: TOKEN,
       SMTP_URL: smtp.url,
       MAIL_FROM: "IRAN-PASS <noreply@example.com>",
+      // These tests register more agencies than one real day allows.
+      MAX_DAILY_SIGNUPS: "100000",
     }),
     undefined,
     [...DEFAULT_GATEWAYS, testGateway],
@@ -430,6 +433,108 @@ describe("agency accounts", () => {
     const agency = await register();
     const response = await agency.request("PUT", "/me", { ...PROFILE, ...values });
     expect(response.statusCode).toBe(400);
+  });
+});
+
+describe("limits for accounts that nobody has checked", () => {
+  const signUp = (email: string, maxDailySignups: number, now: Date) =>
+    registerAgency(
+      testDb.db,
+      { email, password: PASSWORD, locale: "fa", nameFa: "آژانس", nameEn: "Agency" },
+      { maxDailySignups },
+      now,
+    );
+
+  /** Bytes stored by agencies that are not verified, from every test so far. */
+  const storedUnverified = async () => {
+    const [row] = await testDb.db
+      .select({ bytes: sql<number>`coalesce(sum(octet_length(${files.data})), 0)`.mapWith(Number) })
+      .from(files)
+      .innerJoin(agencies, eq(agencies.id, files.agencyId))
+      .where(ne(agencies.status, "VERIFIED"));
+    return row?.bytes ?? 0;
+  };
+
+  it("pauses sign-ups for the rest of the Tehran day at the daily limit", async () => {
+    // A day with no other accounts. 23:00 in Tehran is still the same day there.
+    const morning = new Date("2030-03-01T06:00:00+03:30");
+    const night = new Date("2030-03-01T23:00:00+03:30");
+    await signUp("limit1@example.com", 2, morning);
+    await signUp("limit2@example.com", 2, night);
+    await expect(signUp("limit3@example.com", 2, night)).rejects.toMatchObject({
+      code: "SIGNUPS_PAUSED",
+      statusCode: 503,
+    });
+    const [saved] = await testDb.db
+      .select()
+      .from(users)
+      .where(eq(users.email, "limit3@example.com"));
+    expect(saved).toBeUndefined();
+    // Midnight in Tehran starts a new day.
+    await signUp("limit3@example.com", 2, new Date("2030-03-02T00:00:00+03:30"));
+  });
+
+  it("sends the code to the website when sign-ups are paused", async () => {
+    await register();
+    const limited = await buildApp(
+      loadConfig({
+        NODE_ENV: "test",
+        LOG_LEVEL: "silent",
+        DATABASE_URL: testDb.url,
+        WEB_ORIGIN: ORIGIN,
+        MAX_DAILY_SIGNUPS: "1",
+      }),
+    );
+    try {
+      const response = await limited.inject({
+        method: "POST",
+        url: "/api/agency/register",
+        headers: { origin: ORIGIN },
+        payload: {
+          email: "paused@example.com",
+          password: PASSWORD,
+          locale: "en",
+          nameFa: "آژانس",
+          nameEn: "Agency",
+        },
+      });
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toMatchObject({ code: "SIGNUPS_PAUSED" });
+    } finally {
+      await limited.close();
+    }
+  });
+
+  it("limits the files of agencies that are not verified, in total", async () => {
+    const agency = await register();
+    const limits = { maxUnverifiedBytes: (await storedUnverified()) + PDF.length };
+
+    await replaceAgencyFile(testDb.db, agency.id, "LICENSE", PDF, limits);
+    // Replacing a file frees the old one first, so it still fits.
+    await replaceAgencyFile(testDb.db, agency.id, "LICENSE", PDF, limits);
+    const before = await findAgency(agency.id);
+    await expect(
+      replaceAgencyFile(testDb.db, agency.id, "LOGO", PNG, limits),
+    ).rejects.toMatchObject({ code: "STORAGE_FULL", statusCode: 503 });
+    const after = await findAgency(agency.id);
+    expect(after).toEqual(before);
+    expect(after.logoUrl).toBeNull();
+    expect(await storedUnverified()).toBe(limits.maxUnverifiedBytes);
+
+    // A failed replacement keeps the old file.
+    await expect(
+      replaceAgencyFile(testDb.db, agency.id, "LICENSE", Buffer.concat([PDF, PDF]), limits),
+    ).rejects.toMatchObject({ code: "STORAGE_FULL" });
+    expect((await findAgency(agency.id)).licenseDocUrl).toBe(before.licenseDocUrl);
+    const license = await send({
+      url: before.licenseDocUrl ?? "",
+      headers: { cookie: agency.cookie },
+    });
+    expect(license.statusCode).toBe(200);
+
+    // Verified agencies are checked already, so they are not limited.
+    const verified = await registerVerified();
+    await replaceAgencyFile(testDb.db, verified.id, "LOGO", PNG, limits);
   });
 });
 

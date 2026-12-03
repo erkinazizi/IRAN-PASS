@@ -9,13 +9,14 @@ import {
   agencySchema,
   REVIEWED_AGENCY_FIELDS,
 } from "@iran-pass/shared";
-import { and, asc, count, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, isNull, lt, ne, sql } from "drizzle-orm";
 import type { z } from "zod";
 
 import { slugify } from "../db/country-data";
 import type { Database } from "../db/client";
 import { agencies, agencyReports, files, users } from "../db/schema";
 import { createSession, type SessionUser } from "./auth";
+import { getTehranDay } from "./dates";
 import { AppError } from "./errors";
 import { saveFile, toFileUrl } from "./files";
 import { lockAgency } from "./orders";
@@ -38,16 +39,44 @@ const toAgency = (
   { email, locale }: Pick<typeof users.$inferSelect, "email" | "locale">,
 ) => agencySchema.parse({ ...row, email, locale });
 
+/** Limits for accounts that nobody has checked yet. They come from the API's settings. */
+export interface AgencyLimits {
+  /** New agency accounts per day in Tehran, from all visitors together. */
+  maxDailySignups: number;
+  /** Bytes of files that agencies that are not verified can store, in total. */
+  maxUnverifiedBytes: number;
+}
+
+// Each limit is checked and used in one transaction, so that requests at the same time cannot both
+// get the last place. These keys only have to be different from each other.
+const SIGNUP_LOCK = 7_310_001;
+const UNVERIFIED_FILES_LOCK = 7_310_002;
+
+const lock = (tx: DatabaseOrTransaction, key: number) =>
+  tx.execute(sql`SELECT pg_advisory_xact_lock(${key})`);
+
 /** Creates an agency and its account, and logs it in. An admin still has to verify it. */
 export async function registerAgency(
   db: Database,
   { email, password, locale, nameFa, nameEn }: z.output<typeof agencyRegisterRequestSchema>,
+  { maxDailySignups }: Pick<AgencyLimits, "maxDailySignups">,
+  now = new Date(),
 ): Promise<{ token: string; user: SessionUser }> {
   const passwordHash = await hashPassword(password);
   return db.transaction(async (tx) => {
+    await lock(tx, SIGNUP_LOCK);
+    const day = getTehranDay(now);
+    const start = sql`(${day}::date::timestamp AT TIME ZONE 'Asia/Tehran')`;
+    const end = sql`((${day}::date + 1)::timestamp AT TIME ZONE 'Asia/Tehran')`;
+    const [today] = await tx
+      .select({ count: count() })
+      .from(users)
+      .where(and(eq(users.role, "AGENCY"), gte(users.createdAt, start), lt(users.createdAt, end)));
+    if ((today?.count ?? 0) >= maxDailySignups) throw new AppError("SIGNUPS_PAUSED");
+
     const [user] = await tx
       .insert(users)
-      .values({ email, passwordHash, role: "AGENCY", locale })
+      .values({ email, passwordHash, role: "AGENCY", locale, createdAt: now })
       .onConflictDoNothing({ target: users.email })
       .returning();
     if (!user) throw new AppError("EMAIL_TAKEN");
@@ -105,9 +134,30 @@ export async function replaceAgencyFile(
   id: number,
   kind: "LOGO" | "LICENSE",
   data: Buffer,
+  { maxUnverifiedBytes }: Pick<AgencyLimits, "maxUnverifiedBytes">,
 ): Promise<void> {
   await db.transaction(async (tx) => {
     const agency = await lockAgency(tx, id);
+    // First, so that replacing a file never counts both. Undone if anything below fails.
+    const oldUrl = kind === "LOGO" ? agency.logoUrl : agency.licenseDocUrl;
+    if (oldUrl) {
+      await tx
+        .delete(files)
+        .where(and(eq(files.agencyId, id), eq(sql`${toFileUrl("")} || ${files.id}`, oldUrl)));
+    }
+    if (agency.status !== "VERIFIED") {
+      await lock(tx, UNVERIFIED_FILES_LOCK);
+      const [stored] = await tx
+        .select({
+          bytes: sql<number>`coalesce(sum(octet_length(${files.data})), 0)`.mapWith(Number),
+        })
+        .from(files)
+        .innerJoin(agencies, eq(agencies.id, files.agencyId))
+        .where(ne(agencies.status, "VERIFIED"));
+      if ((stored?.bytes ?? 0) + data.length > maxUnverifiedBytes) {
+        throw new AppError("STORAGE_FULL");
+      }
+    }
     const url = toFileUrl(await saveFile(tx, id, kind, data));
     await tx
       .update(agencies)
@@ -116,12 +166,6 @@ export async function replaceAgencyFile(
         ...reviewAgain(agency),
       })
       .where(eq(agencies.id, id));
-    const oldUrl = kind === "LOGO" ? agency.logoUrl : agency.licenseDocUrl;
-    if (oldUrl) {
-      await tx
-        .delete(files)
-        .where(and(eq(files.agencyId, id), eq(sql`${toFileUrl("")} || ${files.id}`, oldUrl)));
-    }
   });
 }
 
